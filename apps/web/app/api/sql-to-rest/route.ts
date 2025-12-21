@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server"
-import { processSql, renderHttp } from "@supabase/sql-to-rest"
 
 /**
  * API Route pour convertir SQL en endpoint REST Supabase.
@@ -15,6 +14,7 @@ import { processSql, renderHttp } from "@supabase/sql-to-rest"
  */
 export async function POST(request: NextRequest) {
   try {
+    const { processSql, renderHttp } = await import("@supabase/sql-to-rest")
     const body = await request.json()
     const { query } = body as { query: string }
 
