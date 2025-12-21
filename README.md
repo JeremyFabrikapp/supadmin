@@ -33,7 +33,7 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/supadmin.git
+git clone https://github.com/JeremyFabrikapp/supadmin.git
 cd supadmin
 
 # Install dependencies
