@@ -1,16 +1,16 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Button } from "@supadmin/ui/button"
+import { Input } from "@supadmin/ui/input"
+import { Alert, AlertDescription } from "@supadmin/ui/alert"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select"
+} from "@supadmin/ui/select"
 import {
   Bot,
   Save,

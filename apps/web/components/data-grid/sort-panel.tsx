@@ -2,16 +2,16 @@ import React from "react"
 import { ArrowUpDown, X, Plus } from "lucide-react"
 import { TableDefinition } from "@supadmin/types"
 import { SortState } from "@supadmin/types"
-import { Button } from "../ui/button"
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
+import { Button } from "@supadmin/ui/button"
+import { Popover, PopoverContent, PopoverTrigger } from "@supadmin/ui/popover"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../ui/select"
-import { Badge } from "../ui/badge"
+} from "@supadmin/ui/select"
+import { Badge } from "@supadmin/ui/badge"
 
 interface SortPanelProps {
   table: TableDefinition

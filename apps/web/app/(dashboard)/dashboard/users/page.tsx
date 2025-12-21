@@ -6,21 +6,21 @@
  */
 
 import { useUsers } from "@supadmin/hooks/auth"
-import { Button } from "../../../../components/ui/button"
+import { Button } from "@supadmin/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "../../../../components/ui/card"
+} from "@supadmin/ui/card"
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "../../../../components/ui/sheet"
+} from "@supadmin/ui/sheet"
 import {
   Shield,
   Mail,

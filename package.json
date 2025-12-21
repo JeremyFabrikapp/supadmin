@@ -5,6 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "turbo run dev",
+    "dev:web": "turbo run dev --filter=@supadmin/web",
+    "dev:landing": "turbo run dev --filter=@supadmin/landing",
+    "dev:docs": "turbo run dev --filter=@supadmin/docs",
     "build": "turbo run build",
     "start": "turbo run start",
     "lint": "turbo run lint",

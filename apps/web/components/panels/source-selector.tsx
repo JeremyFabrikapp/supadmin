@@ -2,11 +2,11 @@
 
 import { useState } from "react"
 import { SourceType, View, RpcFunction } from "@supadmin/types"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Card } from "@/components/ui/card"
+import { Button } from "@supadmin/ui/button"
+import { Input } from "@supadmin/ui/input"
+import { Label } from "@supadmin/ui/label"
+import { ScrollArea } from "@supadmin/ui/scroll-area"
+import { Card } from "@supadmin/ui/card"
 import {
   Eye,
   FunctionSquare,

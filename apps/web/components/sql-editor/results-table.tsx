@@ -1,6 +1,6 @@
 import React from "react"
 import { QueryResult } from "@supadmin/types"
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 import { Download } from "lucide-react"
 
 interface ResultsTableProps {

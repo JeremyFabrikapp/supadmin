@@ -6,8 +6,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
+} from "@supadmin/ui/table"
+import { ScrollArea, ScrollBar } from "@supadmin/ui/scroll-area"
 
 interface ViewDataTableProps {
   data: ViewData

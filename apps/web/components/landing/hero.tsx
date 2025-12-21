@@ -1,5 +1,6 @@
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 import { Github, Zap } from "lucide-react"
+import { BRANDING } from "@supadmin/lib"
 
 interface HeroProps {
   onConnectClick?: () => void
@@ -10,21 +11,9 @@ export function Hero({ onConnectClick }: HeroProps) {
     <section className="relative overflow-hidden py-16 md:py-24 lg:py-32">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col items-center text-center space-y-8 max-w-4xl mx-auto">
-          <div className="inline-flex items-center rounded-full border px-3 py-1 text-sm font-medium bg-secondary text-secondary-foreground">
-            <span className="flex h-2 w-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
-            AI-Powered Analytics
-          </div>
-
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-400">
-            The Missing Analytics Dashboard <br />
-            for Supabase
+            {BRANDING.APP_NAME}
           </h1>
-
-          <p className="text-xl text-muted-foreground max-w-2xl">
-            Ask your database anything, no SQL required. Get instant insights
-            with AI-powered queries and beautiful visualizations. Works with
-            cloud and self-hosted.
-          </p>
 
           <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
             <Button

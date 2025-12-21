@@ -8,8 +8,8 @@ import {
   CardTitle,
   CardContent,
   CardDescription,
-} from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+} from "@supadmin/ui/card"
+import { Button } from "@supadmin/ui/button"
 import {
   AlertCircle,
   Database,
@@ -32,7 +32,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+} from "@supadmin/ui/alert-dialog"
 
 export default function RpcSettingsPage() {
   const { data: rpcFunctionsData, isLoading, refetch } = useListRpcFunctions()

@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation"
 import { Database, Loader2, AlertCircle } from "lucide-react"
 import { useSchema } from "@supadmin/hooks/database"
 import { DataGrid } from "../../../components/data-grid/data-grid"
-import { Button } from "../../../components/ui/button"
+import { Button } from "@supadmin/ui/button"
 
 export default function DashboardPage() {
   const searchParams = useSearchParams()

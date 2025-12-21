@@ -4,10 +4,10 @@ import React from "react"
 import { useSchema } from "@supadmin/hooks/database"
 import { useNavigationStore } from "@supadmin/lib/stores"
 import { Table, Database, Key, Hash, Type, Loader2, Grid } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@supadmin/ui/card"
 import { DataGrid } from "./data-grid/data-grid"
 import { useState } from "react"
-import { Button } from "./ui/button"
+import { Button } from "@supadmin/ui/button"
 
 export function SchemaExplorer() {
   const { data: schema, isLoading, error } = useSchema()

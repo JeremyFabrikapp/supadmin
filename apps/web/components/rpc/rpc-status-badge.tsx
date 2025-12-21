@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge } from "../ui/badge"
+import { Badge } from "@supadmin/ui/badge"
 import { CheckCircle2, AlertCircle, Clock } from "lucide-react"
 
 type RpcFunctionStatus = "pending" | "created" | "outdated"

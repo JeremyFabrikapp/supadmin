@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@supadmin/ui/card"
 import { Database, Shield, Terminal, Zap } from "lucide-react"
 
 const features = [

@@ -7,11 +7,11 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Badge } from "@/components/ui/badge"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+} from "@supadmin/ui/dialog"
+import { Button } from "@supadmin/ui/button"
+import { ScrollArea } from "@supadmin/ui/scroll-area"
+import { Badge } from "@supadmin/ui/badge"
+import { Alert, AlertDescription } from "@supadmin/ui/alert"
 import { Panel, VizType, View } from "@supadmin/types"
 import { DEMO_PANELS_V2, getMissingViews } from "@supadmin/lib"
 import {

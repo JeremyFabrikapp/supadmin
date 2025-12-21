@@ -2,17 +2,17 @@ import React, { useEffect } from "react"
 import { Filter, X, Plus, Check } from "lucide-react"
 import { TableDefinition } from "@supadmin/types"
 import { FilterState, FilterOperator } from "@supadmin/types"
-import { Button } from "../ui/button"
-import { Input } from "../ui/input"
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
+import { Button } from "@supadmin/ui/button"
+import { Input } from "@supadmin/ui/input"
+import { Popover, PopoverContent, PopoverTrigger } from "@supadmin/ui/popover"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../ui/select"
-import { Badge } from "../ui/badge"
+} from "@supadmin/ui/select"
+import { Badge } from "@supadmin/ui/badge"
 
 interface FilterPanelProps {
   table: TableDefinition

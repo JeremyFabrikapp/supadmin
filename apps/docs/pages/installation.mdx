@@ -1,0 +1,51 @@
+# Installation
+
+## Prerequisites
+
+- Node.js 18.17 or later
+- pnpm 8.0 or later
+- A Supabase project
+
+## Install from Source
+
+```bash
+git clone https://github.com/JeremyFabrikapp/supadmin
+cd supadmin
+pnpm install
+```
+
+## Environment Setup
+
+Create a `.env.local` file in `apps/web`:
+
+```bash
+# No environment variables needed for local development
+# All credentials are stored client-side
+```
+
+## Development
+
+Start the development server:
+
+```bash
+pnpm dev
+```
+
+This starts:
+- Dashboard: `http://localhost:3030`
+- Landing: `http://localhost:3000`
+- Docs: `http://localhost:3001`
+
+## Production Build
+
+```bash
+pnpm build
+pnpm start
+```
+
+## Docker Deployment
+
+```bash
+docker build -f deploy/Dockerfile -t supadmin .
+docker run -p 3030:3030 supadmin
+```

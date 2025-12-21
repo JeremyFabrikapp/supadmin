@@ -14,9 +14,9 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+} from "@supadmin/ui/dialog"
+import { Button } from "@supadmin/ui/button"
+import { Alert, AlertDescription } from "@supadmin/ui/alert"
 import {
   ThreadPrimitive,
   ComposerPrimitive,
@@ -97,7 +97,7 @@ const MarkdownText = () => {
             {...props}
           />
         ),
-        pre: ({ className, children, ...props }: any) => {
+        pre: ({ children }: any) => {
           // Extract code element to check for language
           const codeElement = children?.props
           const match = /language-(\w+)/.exec(codeElement?.className || "")
@@ -169,7 +169,7 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 import { useCreateView } from "@supadmin/hooks/data-sources"
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@supadmin/ui/badge"
 import { formatSQL } from "@supadmin/lib/utils"
 import { PanelExecutor } from "@supadmin/lib/panels"
 import { SupabaseCredentials } from "@supadmin/types"

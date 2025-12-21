@@ -5,8 +5,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogFooter,
-} from "../ui/dialog" // Need to check if Dialog component exists in ui folder
-import { Button } from "../ui/button"
+} from "@supadmin/ui/dialog" // Need to check if Dialog component exists in ui folder
+import { Button } from "@supadmin/ui/button"
 import { Maximize2, Minimize2 } from "lucide-react"
 
 interface MarkdownEditorDialogProps {

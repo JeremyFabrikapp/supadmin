@@ -4,11 +4,6 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { LandingLayout } from "../components/landing/landing-layout"
 import { Hero } from "../components/landing/hero"
-import { Problems } from "../components/landing/problems"
-import { UseCases } from "../components/landing/use-cases"
-import { Features } from "../components/landing/features"
-import { Security } from "../components/landing/security"
-import { Footer } from "../components/landing/footer"
 import { useConnectionStore } from "@supadmin/lib/stores"
 
 export default function HomePage() {
@@ -49,11 +44,6 @@ export default function HomePage() {
   return (
     <LandingLayout>
       <Hero onConnectClick={() => router.push("/login")} />
-      <Problems />
-      <UseCases />
-      <Features />
-      <Security />
-      <Footer />
     </LandingLayout>
   )
 }

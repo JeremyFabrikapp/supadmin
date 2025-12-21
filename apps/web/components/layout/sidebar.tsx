@@ -16,7 +16,7 @@ import {
   Eye,
   FolderOpen,
 } from "lucide-react"
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 import { useConnectionStore } from "@supadmin/lib/stores"
 import { cn } from "@supadmin/lib/utils"
 

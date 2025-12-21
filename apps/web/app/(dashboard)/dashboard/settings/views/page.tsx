@@ -8,8 +8,8 @@ import {
   CardTitle,
   CardContent,
   CardDescription,
-} from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+} from "@supadmin/ui/card"
+import { Button } from "@supadmin/ui/button"
 import {
   AlertCircle,
   Eye,
@@ -34,7 +34,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+} from "@supadmin/ui/alert-dialog"
 import { ViewDemoModal } from "@/components/views/view-demo-modal"
 
 export default function ViewsSettingsPage() {

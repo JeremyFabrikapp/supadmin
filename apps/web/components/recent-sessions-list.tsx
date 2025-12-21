@@ -8,14 +8,14 @@
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Clock, Trash2, Key, Shield } from "lucide-react"
-import { Button } from "./ui/button"
+import { Button } from "@supadmin/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "./ui/card"
+} from "@supadmin/ui/card"
 import { useSessionsStore } from "@supadmin/lib/stores"
 import { useConnectionStore } from "@supadmin/lib/stores"
 import type { SavedSession } from "@supadmin/types"

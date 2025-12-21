@@ -6,23 +6,23 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Button } from "./ui/button"
-import { Input } from "./ui/input"
-import { Label } from "./ui/label"
+import { Button } from "@supadmin/ui/button"
+import { Input } from "@supadmin/ui/input"
+import { Label } from "@supadmin/ui/label"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "./ui/select"
+} from "@supadmin/ui/select"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "./ui/card"
+} from "@supadmin/ui/card"
 import { useConnectionStore } from "@supadmin/lib/stores"
 import { useConnectionsListStore } from "@supadmin/lib/stores"
 import {

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react"
-import { Input } from "../ui/input"
+import { Input } from "@supadmin/ui/input"
 import { ColumnDefinition } from "@supadmin/types"
 import {
   validateColumnValue,

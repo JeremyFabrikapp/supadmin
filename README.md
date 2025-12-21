@@ -8,6 +8,20 @@
 
 > 🚀 **SupAdmin** is a modern, interactive dashboard for exploring and managing your Supabase databases with support for multiple authentication modes and AI-powered assistance.
 
+## 📁 Monorepo Structure
+
+```
+supadmin/
+├── apps/
+│   ├── web/        # Dashboard app (localhost:3030)
+│   ├── landing/    # Marketing site (localhost:3000)
+│   └── docs/       # Documentation (localhost:3001)
+└── packages/
+    ├── lib/        # Shared utilities
+    ├── hooks/      # React hooks
+    └── types/      # TypeScript types
+```
+
 ## ✨ Features
 
 - 🔐 **Flexible Authentication** - Supports both anon key and service_role key modes
@@ -39,11 +53,19 @@ cd supadmin
 # Install dependencies
 pnpm install
 
-# Start development server
+# Start all apps (dashboard, landing, docs)
 pnpm dev
+
+# Or start specific app
+pnpm dev:web      # Dashboard only (port 3030)
+pnpm dev:landing  # Landing page only (port 3000)
+pnpm dev:docs     # Documentation only (port 3001)
 ```
 
-Open [http://localhost:3030](http://localhost:3030) to view the dashboard.
+Access points:
+- **Dashboard**: [http://localhost:3030](http://localhost:3030)
+- **Landing**: [http://localhost:3000](http://localhost:3000)
+- **Docs**: [http://localhost:3001](http://localhost:3001)
 
 ## 🔑 Authentication Modes
 
@@ -223,7 +245,7 @@ We love contributions! Please read our [Contributing Guide](CONTRIBUTING.md) for
    - Verify Supabase project status
    - Validate API keys
 
-For more troubleshooting, check our [Wiki](https://github.com/your-username/supadmin/wiki).
+For more troubleshooting, check our [Wiki](https://github.com/JeremyFabrikapp/supadmin/wiki).
 
 ## 📄 License
 
@@ -238,10 +260,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- 📖 [Documentation](https://github.com/your-username/supadmin/wiki)
-- 🐛 [Report Issues](https://github.com/your-username/supadmin/issues)
-- 💬 [Discussions](https://github.com/your-username/supadmin/discussions)
-- 📧 [Email Support](mailto:support@supadmin.dev)
+- 📖 [Documentation](https://github.com/JeremyFabrikapp/supadmin/wiki)
+- 🐛 [Report Issues](https://github.com/JeremyFabrikapp/supadmin/issues)
+- 💬 [Discussions](https://github.com/JeremyFabrikapp/supadmin/discussions)
+- 📧 [Email Support](mailto:support@supadmin.co)
 
 ---
 

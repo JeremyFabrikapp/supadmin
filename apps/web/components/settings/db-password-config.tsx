@@ -1,10 +1,10 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { Eye, EyeOff, Save, AlertCircle, CheckCircle2, XCircle, Loader2, Info } from "lucide-react"
 import { useConnectionStore } from "@supadmin/lib/stores"
 import { useNetworkType } from "@supadmin/hooks"
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 import { validatePostgresConnectionAction } from "@/app/actions/validate-postgres-connection"
 import { detectConnectionType } from "@supadmin/lib"
 

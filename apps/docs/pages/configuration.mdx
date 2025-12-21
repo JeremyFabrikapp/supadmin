@@ -1,0 +1,48 @@
+# Configuration
+
+## Connection Types
+
+SupAdmin supports three types of PostgreSQL connections:
+
+### Direct Connection
+
+```
+postgresql://postgres:password@db.xxxxx.supabase.co:5432/postgres
+```
+
+**Use for:**
+- Long-running applications
+- Virtual machines
+- Containers with persistent connections
+
+### Transaction Pooler
+
+```
+postgresql://postgres.xxxxx:password@aws-0-eu-central-1.pooler.supabase.com:6543/postgres
+```
+
+**Use for:**
+- Serverless functions
+- Short-lived connections
+- Stateless applications
+
+### Session Pooler
+
+```
+postgresql://postgres.xxxxx:password@aws-0-eu-central-1.pooler.supabase.com:5432/postgres
+```
+
+**Use for:**
+- IPv4 networks only
+- Alternative to direct connection
+
+## Network Detection
+
+SupAdmin automatically detects your network type (IPv4/IPv6) and recommends the optimal connection method.
+
+## Security
+
+All credentials are stored client-side only:
+- localStorage (if "Remember Me" is checked)
+- Session storage (temporary)
+- Never sent to any server except your Supabase instance

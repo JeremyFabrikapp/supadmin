@@ -5,7 +5,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
+} from "@supadmin/ui/card"
 import { BarChart } from "lucide-react"
 
 interface ViewDataChartProps {

@@ -8,8 +8,8 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "../ui/dialog"
-import { Button } from "../ui/button"
+} from "@supadmin/ui/dialog"
+import { Button } from "@supadmin/ui/button"
 
 interface RpcFunction {
   name: string

@@ -17,7 +17,7 @@ import {
   ArrowDown,
   RefreshCw,
 } from "lucide-react"
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 
 interface DataGridProps {
   table: TableDefinition

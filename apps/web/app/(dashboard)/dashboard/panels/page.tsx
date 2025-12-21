@@ -1,14 +1,14 @@
 "use client"
 
 import { useState, useRef } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { Button } from "@supadmin/ui/button"
+import { Input } from "@supadmin/ui/input"
+import { Card, CardHeader, CardTitle, CardContent } from "@supadmin/ui/card"
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
-} from "@/components/ui/popover"
+} from "@supadmin/ui/popover"
 import {
   Database,
   Sparkles,

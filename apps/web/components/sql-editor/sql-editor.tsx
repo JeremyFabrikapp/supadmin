@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { useSqlQuery } from "@supadmin/hooks/database"
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 import { Play, Loader2, AlertTriangle } from "lucide-react"
 import { ResultsTable } from "./results-table"
 import { QueryHistory } from "./query-history"

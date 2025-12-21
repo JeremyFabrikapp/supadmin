@@ -3,7 +3,7 @@
 import { PanelGroup, Panel, PanelResizeHandle } from "react-resizable-panels"
 import { Panel as PanelType } from "@supadmin/types"
 import { PanelCard } from "@/components/panels/panel-card"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import { ScrollArea } from "@supadmin/ui/scroll-area"
 import { cn } from "@supadmin/lib/utils"
 import React from "react"
 

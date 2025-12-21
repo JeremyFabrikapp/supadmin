@@ -8,7 +8,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from "@supadmin/ui/dialog"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -18,10 +18,10 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
-import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Badge } from "@/components/ui/badge"
+} from "@supadmin/ui/alert-dialog"
+import { Button } from "@supadmin/ui/button"
+import { ScrollArea } from "@supadmin/ui/scroll-area"
+import { Badge } from "@supadmin/ui/badge"
 import { Panel, VizType } from "@supadmin/types"
 import {
   DEMO_PANELS_CLEAN,

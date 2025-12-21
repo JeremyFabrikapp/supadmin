@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { Eye, EyeOff, LogOut, RefreshCcw, Save } from "lucide-react"
 import { useConnectionStore } from "@supadmin/lib/stores"
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 import {
   isServiceRoleKey,
 } from "@supadmin/lib/validation"

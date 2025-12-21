@@ -1,14 +1,14 @@
 "use client"
 
 import { useState } from "react"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@supadmin/ui/tabs"
 import {
   Card,
   CardContent,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
+} from "@supadmin/ui/card"
+import { Input } from "@supadmin/ui/input"
 import { Eye, FunctionSquare, FileText, Search } from "lucide-react"
 import { useListViews } from "@supadmin/hooks/data-sources"
 import { useListRpcFunctions } from "@supadmin/hooks/data-sources"

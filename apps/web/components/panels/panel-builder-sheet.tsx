@@ -9,11 +9,11 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@/components/ui/sheet"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
+} from "@supadmin/ui/sheet"
+import { Button } from "@supadmin/ui/button"
+import { Input } from "@supadmin/ui/input"
+import { Label } from "@supadmin/ui/label"
+import { Textarea } from "@supadmin/ui/textarea"
 import {
   BarChart3,
   LineChart,

@@ -8,8 +8,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+} from "@supadmin/ui/card"
+import { Button } from "@supadmin/ui/button"
 import {
   Eye,
   RefreshCw,
@@ -31,7 +31,7 @@ import {
   AlertDialogFooter,
   AlertDialogHeader,
   AlertDialogTitle,
-} from "@/components/ui/alert-dialog"
+} from "@supadmin/ui/alert-dialog"
 
 interface ViewsTabProps {
   searchQuery: string

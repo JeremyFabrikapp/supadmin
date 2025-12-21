@@ -8,10 +8,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
-import { ScrollArea } from "@/components/ui/scroll-area"
+} from "@supadmin/ui/dialog"
+import { Button } from "@supadmin/ui/button"
+import { Checkbox } from "@supadmin/ui/checkbox"
+import { ScrollArea } from "@supadmin/ui/scroll-area"
 import { useCreateBatchViews } from "@supadmin/hooks/data-sources"
 import { DEMO_VIEWS } from "@supadmin/lib"
 import { toast } from "sonner"
@@ -22,7 +22,7 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion"
+} from "@supadmin/ui/accordion"
 
 interface ViewDemoModalProps {
   isOpen: boolean

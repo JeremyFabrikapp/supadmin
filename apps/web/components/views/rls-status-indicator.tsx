@@ -1,13 +1,13 @@
 "use client"
 
 import { Lock, Unlock, AlertTriangle } from "lucide-react"
-import { Badge } from "../ui/badge"
+import { Badge } from "@supadmin/ui/badge"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../ui/tooltip"
+} from "@supadmin/ui/tooltip"
 
 interface RlsStatusIndicatorProps {
   rlsEnabled: boolean

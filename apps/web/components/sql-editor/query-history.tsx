@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import { useQueryStore } from "@supadmin/lib/stores"
-import { Button } from "../ui/button"
-import { Input } from "../ui/input"
+import { Button } from "@supadmin/ui/button"
+import { Input } from "@supadmin/ui/input"
 import { Star, Clock, Search, Trash2, Play } from "lucide-react"
 import { cn, formatSQL } from "@supadmin/lib/utils"
 

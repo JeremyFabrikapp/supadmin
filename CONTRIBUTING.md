@@ -17,7 +17,7 @@ Thank you for your interest in contributing to SupAdmin! This guide will help yo
 1. **Fork the Repository**
    ```bash
    # Fork the repository on GitHub, then clone your fork
-   git clone https://github.com/your-username/supadmin.git
+   git clone https://github.com/JeremyFabrikapp/supadmin.git
    cd supadmin
    ```
 

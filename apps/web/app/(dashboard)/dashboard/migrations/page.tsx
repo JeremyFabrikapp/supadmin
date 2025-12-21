@@ -6,8 +6,8 @@
  */
 
 import { useMigrations } from "@supadmin/hooks/storage"
-import { Button } from "../../../../components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../../../components/ui/card"
+import { Button } from "@supadmin/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@supadmin/ui/card"
 import { FileCode, Calendar, RefreshCw, AlertCircle, Database } from "lucide-react"
 
 export default function MigrationsPage() {

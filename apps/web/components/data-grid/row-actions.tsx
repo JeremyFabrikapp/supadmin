@@ -1,6 +1,6 @@
 import React from "react"
 import { Trash2, Edit, Eye } from "lucide-react"
-import { Button } from "../ui/button"
+import { Button } from "@supadmin/ui/button"
 // import {
 //   DropdownMenu,
 //   DropdownMenuContent,
