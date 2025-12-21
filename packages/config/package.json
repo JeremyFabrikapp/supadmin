@@ -1,0 +1,10 @@
+{
+  "name": "@supadmin/config",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./typescript/base.json",
+  "files": ["typescript"],
+  "scripts": {
+    "clean": "rm -rf .turbo node_modules"
+  }
+}

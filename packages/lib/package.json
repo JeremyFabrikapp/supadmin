@@ -1,0 +1,45 @@
+{
+  "name": "@supadmin/lib",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./stores": "./src/stores/index.ts",
+    "./supabase": "./src/supabase/index.ts",
+    "./introspection": "./src/introspection/index.ts",
+    "./api": "./src/api/index.ts",
+    "./api/server": "./src/api/server.ts",
+    "./errors": "./src/errors/index.ts",
+    "./utils": "./src/utils/index.ts",
+    "./validation": "./src/validation/index.ts",
+    "./contexts": "./src/contexts/index.ts",
+    "./panels": "./src/panels/index.ts",
+    "./middleware": "./src/middleware/index.ts"
+  },
+  "scripts": {
+    "lint": "echo 'lint lib'",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "next": "^15.0.0"
+  },
+  "dependencies": {
+    "@supadmin/types": "workspace:*",
+    "@supabase/supabase-js": "^2.39.0",
+    "zustand": "^4.5.0",
+    "zod": "^3.24.1",
+    "sonner": "^1.7.0",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^2.5.2",
+    "sql-formatter": "^15.4.4"
+  },
+  "devDependencies": {
+    "@types/pg": "8.11.0",
+    "@types/react": "^19.1.0",
+    "typescript": "^5.9.2"
+  }
+}
