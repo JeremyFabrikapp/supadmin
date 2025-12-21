@@ -10,10 +10,7 @@ export function LandingLayout({ children }: LandingLayoutProps) {
       <header className="border-b sticky top-0 bg-background/95 backdrop-blur z-50">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 font-bold text-xl">
-            <span className="text-primary">Agentik</span>
-            <span className="font-mono text-muted-foreground">
-              DB Dashboard
-            </span>
+            <span className="text-primary">Sup</span>Admin
           </div>
 
           <nav className="flex items-center gap-4">

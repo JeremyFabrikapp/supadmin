@@ -97,11 +97,31 @@ const MarkdownText = () => {
             {...props}
           />
         ),
+        pre: ({ className, children, ...props }: any) => {
+          // Extract code element to check for language
+          const codeElement = children?.props
+          const match = /language-(\w+)/.exec(codeElement?.className || "")
+          const language = match?.[1]
+
+          return (
+            <pre className="relative my-4 overflow-hidden rounded-lg border bg-zinc-950 text-zinc-50 dark:bg-zinc-900 dark:border-zinc-800">
+              {language && (
+                <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-4 py-2">
+                  <span className="text-xs font-medium text-zinc-400 uppercase">
+                    {language}
+                  </span>
+                </div>
+              )}
+              <div className="overflow-x-auto p-4">{children}</div>
+            </pre>
+          )
+        },
         code: ({ className, inline, children, ...props }: any) => {
           const match = /language-(\w+)/.exec(className || "")
           const language = match?.[1]
           const isSql = language === "sql"
 
+          // Inline code
           if (inline) {
             return (
               <code
@@ -113,26 +133,16 @@ const MarkdownText = () => {
             )
           }
 
+          // Block code (will be wrapped by <pre> above)
           return (
-            <pre className="relative my-4 overflow-hidden rounded-lg border bg-zinc-950 text-zinc-50 dark:bg-zinc-900 dark:border-zinc-800">
-              {language && (
-                <div className="flex items-center justify-between border-b border-zinc-800 bg-zinc-900/50 px-4 py-2">
-                  <span className="text-xs font-medium text-zinc-400 uppercase">
-                    {language}
-                  </span>
-                </div>
-              )}
-              <div className="overflow-x-auto p-4">
-                <code
-                  className={`text-sm font-mono leading-relaxed ${
-                    isSql ? "text-blue-300" : "text-zinc-300"
-                  }`}
-                  {...props}
-                >
-                  {children}
-                </code>
-              </div>
-            </pre>
+            <code
+              className={`text-sm font-mono leading-relaxed ${
+                isSql ? "text-blue-300" : "text-zinc-300"
+              }`}
+              {...props}
+            >
+              {children}
+            </code>
           )
         },
       }}

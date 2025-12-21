@@ -65,7 +65,7 @@ export function Sidebar() {
       <div className="flex items-center justify-between p-4 h-16 border-b">
         {!isCollapsed && (
           <div className="overflow-hidden whitespace-nowrap">
-            <h2 className="text-lg font-bold tracking-tight">DB Dashboard</h2>
+            <h2 className="text-lg font-bold tracking-tight">SupAdmin</h2>
           </div>
         )}
         <Button

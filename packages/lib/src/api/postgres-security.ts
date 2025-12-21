@@ -60,14 +60,18 @@ export class SecurePostgresConnection {
       connectionTimeoutMillis: this.config.connectionTimeoutMillis,
     }
 
-    if (this.config.connectionString) {
-      poolConfig.connectionString = this.config.connectionString
-    } else {
+    // Prioritize individual fields over connectionString for better reliability
+    // with special characters in passwords
+    if (this.config.host && this.config.user && this.config.password) {
       poolConfig.host = this.config.host
       poolConfig.port = this.config.port
       poolConfig.database = this.config.database
       poolConfig.user = this.config.user
       poolConfig.password = this.config.password
+    } else if (this.config.connectionString) {
+      poolConfig.connectionString = this.config.connectionString
+    } else {
+      throw new Error("Missing connection configuration (host/user/password or connectionString)")
     }
 
     this.pool = new Pool(poolConfig)

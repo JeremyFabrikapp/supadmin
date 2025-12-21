@@ -35,7 +35,8 @@
     "sonner": "^1.7.0",
     "clsx": "^2.1.1",
     "tailwind-merge": "^2.5.2",
-    "sql-formatter": "^15.4.4"
+    "sql-formatter": "^15.4.4",
+    "pg": "^8.13.0"
   },
   "devDependencies": {
     "@types/pg": "8.11.0",
