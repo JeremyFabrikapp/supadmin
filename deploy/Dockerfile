@@ -6,6 +6,9 @@ ARG APP_PATH=apps/web
 
 WORKDIR /app
 
+# Make APP_PATH available at runtime
+ENV APP_PATH=${APP_PATH}
+
 # Install necessary tools for production
 RUN apk --no-cache add curl
 

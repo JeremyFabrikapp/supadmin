@@ -103,6 +103,11 @@ echo -e "${GREEN}Project:${NC} $PROJECT_ID"
 echo -e "${GREEN}Region:${NC} $REGION"
 echo -e "${GREEN}Service:${NC} $SERVICE_NAME"
 echo -e "${GREEN}Image:${NC} $FULL_IMAGE_NAME"
+if [ -n "$VPC_CONNECTOR_NAME" ]; then
+  echo -e "${GREEN}VPC Connector:${NC} $VPC_CONNECTOR_NAME (egress: all-traffic)"
+else
+  echo -e "${GREEN}VPC Connector:${NC} Not configured (public internet only)"
+fi
 
 # Verify we are in project root
 if [ ! -f "$APP_PATH/package.json" ]; then
@@ -192,12 +197,24 @@ if [ "$SERVICE_EXISTS" -eq 0 ]; then
 else
     echo -e "${YELLOW}Updating existing Cloud Run service...${NC}"
     
-    # Update existing service
-    gcloud run deploy $SERVICE_NAME \
+    # Build update command
+    UPDATE_CMD="gcloud run deploy $SERVICE_NAME \
         --image=$FULL_IMAGE_NAME \
         --region=$REGION \
         --platform=managed \
-        --port=8080
+        --port=8080"
+    
+    # Handle VPC configuration
+    if [ -n "$VPC_CONNECTOR_NAME" ]; then
+        # VPC connector is configured, add it
+        UPDATE_CMD="$UPDATE_CMD --vpc-connector=$VPC_CONNECTOR_NAME --vpc-egress=all-traffic"
+    else
+        # VPC connector not configured, explicitly clear it
+        UPDATE_CMD="$UPDATE_CMD --clear-vpc-connector"
+    fi
+    
+    # Execute update
+    eval $UPDATE_CMD
         
     echo -e "${GREEN}Cloud Run service $SERVICE_NAME updated successfully${NC}"
 fi
