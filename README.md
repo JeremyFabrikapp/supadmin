@@ -73,14 +73,16 @@ Access points:
 
 > ⚠️ **IMPORTANT**: This mode should ONLY be used for local development!
 
-- **Key**: Service Role Key
+- **Key**: Service Role Key (JWT format `eyJ...` or with JWT Secret for `sb_secret_*`)
 - **Authentication**: Not required
 - **Access**: FULL (bypasses RLS)
 - **Security**: ⚠️ NEVER expose this key in production
 
+**New Supabase Projects**: If you have `sb_secret_*` keys (which don't work in browsers), provide your JWT Secret to generate a compatible token. [See configuration docs](http://localhost:3001/configuration) for details.
+
 ### Mode 2: Anon Key + User Auth (Production Ready)
 
-- **Key**: Anon Public Key
+- **Key**: Anon Public Key (`eyJ...` or `sb_publishable_*`)
 - **Authentication**: Email/Password required
 - **Access**: Based on RLS policies
 - **Security**: ✅ Safe for production deployment
