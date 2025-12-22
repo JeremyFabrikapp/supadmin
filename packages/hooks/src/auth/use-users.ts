@@ -1,6 +1,6 @@
 /**
- * Hook pour récupérer les utilisateurs Supabase via l'Admin API
- * Nécessite une service_role key
+ * Hook to retrieve Supabase users via the Admin API
+ * Requires a service_role key
  */
 
 import { useEffect, useState } from "react"
@@ -45,14 +45,14 @@ export function useUsers(): UseUsersResult {
 
   const fetchUsers = async () => {
     if (!credentials) {
-      setError("Aucune connexion établie")
+      setError("No connection established")
       return
     }
 
-    // Vérifier si on a une service_role key
+    // Check if we have a service_role key
     if (credentials.keyType !== "service_role") {
       setHasPermission(false)
-      setError("Cette fonctionnalité nécessite une clé service_role")
+      setError("This feature requires a service_role key")
       return
     }
 
@@ -63,10 +63,10 @@ export function useUsers(): UseUsersResult {
     try {
       const client = getSupabaseClient()
       if (!client) {
-        throw new Error("Client Supabase non initialisé")
+        throw new Error("Supabase client not initialized")
       }
 
-      // Utiliser l'Admin API pour lister les utilisateurs
+      // Use the Admin API to list users
       const { data, error: fetchError } = await client.auth.admin.listUsers({
         page,
         perPage,
@@ -74,7 +74,7 @@ export function useUsers(): UseUsersResult {
 
       if (fetchError) {
         throw new Error(
-          `Erreur lors de la récupération des utilisateurs: ${fetchError.message}`
+          `Error retrieving users: ${fetchError.message}`
         )
       }
 
@@ -82,9 +82,9 @@ export function useUsers(): UseUsersResult {
       setTotal(data.total || 0)
     } catch (err) {
       const errorMessage =
-        err instanceof Error ? err.message : "Erreur inconnue"
+        err instanceof Error ? err.message : "Unknown error"
       setError(errorMessage)
-      console.error("Erreur lors de la récupération des utilisateurs:", err)
+      console.error("Error retrieving users:", err)
     } finally {
       setIsLoading(false)
     }

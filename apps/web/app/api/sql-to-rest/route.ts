@@ -1,16 +1,16 @@
 import { NextRequest, NextResponse } from "next/server"
 
 /**
- * API Route pour convertir SQL en endpoint REST Supabase.
+ * API Route to convert SQL to Supabase REST endpoint.
  *
- * Cette route utilise @supabase/sql-to-rest pour parser le SQL et générer
- * l'endpoint REST correspondant. Le client peut ensuite exécuter cet endpoint
- * directement avec ses propres credentials.
+ * This route uses @supabase/sql-to-rest to parse SQL and generate
+ * the corresponding REST endpoint. The client can then execute this endpoint
+ * directly with its own credentials.
  *
- * Avantages:
- * - Les credentials restent côté client (pas de transit serveur)
- * - Le WASM fonctionne correctement dans une API Route Next.js
- * - Le client garde le contrôle total de ses requêtes
+ * Advantages:
+ * - Credentials remain on the client side (no server transit)
+ * - WASM works correctly in a Next.js API Route
+ * - The client keeps full control of its queries
  */
 export async function POST(request: NextRequest) {
   try {
@@ -21,16 +21,16 @@ export async function POST(request: NextRequest) {
     // Validation
     if (!query) {
       return NextResponse.json(
-        { error: "La requête SQL est requise" },
+        { error: "SQL query is required" },
         { status: 400 }
       )
     }
 
-    // Parse SQL et génère l'endpoint REST
+    // Parse SQL and generate REST endpoint
     const processed = await processSql(query)
     const httpRequest = await renderHttp(processed)
 
-    // Retourne les informations nécessaires pour construire la requête REST
+    // Return the information needed to build the REST request
     return NextResponse.json({
       method: httpRequest.method,
       path: httpRequest.path,
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
     })
   } catch (err: any) {
     const errorMessage =
-      err.message || "Erreur lors de la conversion SQL vers REST"
+      err.message || "Error during SQL to REST conversion"
 
     return NextResponse.json({ error: errorMessage }, { status: 500 })
   }

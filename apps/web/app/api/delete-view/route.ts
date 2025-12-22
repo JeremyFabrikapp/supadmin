@@ -8,19 +8,19 @@ import type { DeleteViewRequest, DeleteViewResponse } from "@supadmin/types"
 /**
  * POST /api/delete-view
  *
- * Supprime une vue SQL
+ * Deletes a SQL view
  *
- * Sécurité:
- * - Connexion temporaire avec credentials fournis (jamais stockés)
- * - Validation stricte du nom de vue
- * - Timeout strict sur la connexion (5s) et les requêtes (10s)
- * - Fermeture automatique de la connexion
+ * Security:
+ * - Temporary connection with provided credentials (never stored)
+ * - Strict validation of view name
+ * - Strict timeout on connection (5s) and queries (10s)
+ * - Automatic connection closure
  */
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as DeleteViewRequest
 
-    // Validation des paramètres
+    // Parameter validation
     if (!body.viewName || !body.credentials) {
       return NextResponse.json(
         {
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
 
     const { viewName, credentials } = body
 
-    // Validation du nom de vue
+    // View name validation
     if (!/^[a-z][a-z0-9_]*$/.test(viewName)) {
       return NextResponse.json(
         {
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Vérification des credentials
+    // Credentials validation
     if (
       !credentials.host ||
       !credentials.database ||
@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Configuration de connexion sécurisée
+    // Secure connection configuration
     const pgConfig: PostgresSecurityConfig = {
       host: credentials.host,
       port: credentials.port || 5432,
@@ -73,19 +73,19 @@ export async function POST(request: NextRequest) {
       statementTimeoutMillis: 10000,
     }
 
-    // Exécution avec connexion sécurisée et éphémère
+    // Execution with secure and ephemeral connection
     await withSecureConnection(pgConfig, async conn => {
-      // Vérifier si la vue existe avant de la supprimer
+      // Check if view exists before deleting it
       const exists = await conn.viewExists(viewName)
       if (!exists) {
         throw new Error(`View '${viewName}' does not exist`)
       }
 
-      // Supprimer la vue
+      // Delete the view
       await conn.dropView(viewName)
     })
 
-    // Succès
+    // Success
     return NextResponse.json(
       {
         success: true,

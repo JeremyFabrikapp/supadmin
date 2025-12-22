@@ -12,6 +12,7 @@ export interface SupabaseCredentials {
   sessionDuration?: number // Durée de session en ms
   dbPassword?: string // Mot de passe PostgreSQL (optionnel, pour fonctions RPC)
   dbConnectionString?: string // URL de connexion PostgreSQL complète (optionnel, prioritaire sur les credentials individuels)
+  jwtSecret?: string // JWT secret for forging service_role tokens (workaround for sb_secret_* browser limitation)
 }
 
 export interface AuthCredentials {
@@ -123,6 +124,7 @@ export interface ConnectionFormData {
   apiKey: string
   rememberMe: boolean
   sessionDuration: string
+  jwtSecret?: string
 }
 
 export interface LoginFormData {

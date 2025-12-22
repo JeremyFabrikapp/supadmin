@@ -66,11 +66,13 @@ export async function POST(request: NextRequest) {
       statementTimeoutMillis: 10000,
     }
 
-    // Exécution avec connexion sécurisée et éphémère
+    // Execution with secure and ephemeral connection
     const views = await withSecureConnection(pgConfig, async conn => {
       const results = await conn.listViews()
 
-      // Formater les résultats en incluant toutes les informations RLS
+      // Format results including all RLS information
+>>>>+++ REPLACE
+
       return results.map(row => ({
         name: row.name,
         description: row.description || undefined,

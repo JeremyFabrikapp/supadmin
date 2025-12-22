@@ -24,21 +24,23 @@
     "clean": "rm -rf .turbo node_modules"
   },
   "peerDependencies": {
-    "react": "^19.0.0",
-    "next": "^15.0.0"
+    "next": "^15.0.0",
+    "react": "^19.0.0"
   },
   "dependencies": {
-    "@supadmin/types": "workspace:*",
     "@supabase/supabase-js": "^2.39.0",
-    "zustand": "^4.5.0",
-    "zod": "^3.24.1",
-    "sonner": "^1.7.0",
+    "@supadmin/types": "workspace:*",
     "clsx": "^2.1.1",
-    "tailwind-merge": "^2.5.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.13.0",
+    "sonner": "^1.7.0",
     "sql-formatter": "^15.4.4",
-    "pg": "^8.13.0"
+    "tailwind-merge": "^2.5.2",
+    "zod": "^3.24.1",
+    "zustand": "^4.5.0"
   },
   "devDependencies": {
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/pg": "8.11.0",
     "@types/react": "^19.1.0",
     "typescript": "^5.7.2"

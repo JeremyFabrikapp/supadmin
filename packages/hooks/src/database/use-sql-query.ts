@@ -12,7 +12,7 @@ export function useSqlQuery() {
   const mutation = useMutation({
     mutationFn: async (query: string): Promise<QueryResult> => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       // Basic security check for destructive operations

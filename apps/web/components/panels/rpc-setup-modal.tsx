@@ -48,42 +48,41 @@ export function RpcSetupModal({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Database className="h-5 w-5" />
-            Configuration de la fonction RPC requise
+            RPC Function Configuration Required
           </DialogTitle>
           <DialogDescription>
-            Cette requête contient des agrégations ou GROUP BY qui nécessitent
-            une fonction PostgreSQL.
+            This query contains aggregations or GROUP BY which require
+            a PostgreSQL function.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6">
-          {/* Alerte d'information */}
+          {/* Information alert */}
           <div className="rounded-lg bg-amber-50 border border-amber-200 p-4">
             <div className="flex gap-3">
               <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <div className="space-y-1 text-sm">
                 <p className="font-medium text-amber-900">
-                  Pourquoi cette étape est nécessaire ?
+                  Why is this step necessary?
                 </p>
                 <p className="text-amber-700">
-                  L'API REST de Supabase ne supporte pas les agrégations SQL
-                  directes. Nous devons créer une fonction PostgreSQL pour
-                  exécuter cette requête.
+                  Supabase's REST API does not support direct SQL aggregations.
+                  We need to create a PostgreSQL function to execute this query.
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Informations sur la fonction */}
+          {/* Function information */}
           <div className="space-y-2">
             <div className="text-sm">
-              <span className="font-medium">Nom de la fonction :</span>{" "}
+              <span className="font-medium">Function name:</span>{" "}
               <code className="px-2 py-1 bg-gray-100 rounded text-xs">
                 {rpcFunction.name}()
               </code>
             </div>
             <div className="text-sm text-gray-600">
-              Cette fonction sera créée dans votre base de données Supabase.
+              This function will be created in your Supabase database.
             </div>
           </div>
 
@@ -97,9 +96,9 @@ export function RpcSetupModal({
                   1
                 </div>
                 <div className="text-sm">
-                  <p className="font-medium">Copiez le script SQL</p>
+                  <p className="font-medium">Copy the SQL script</p>
                   <p className="text-gray-600 text-xs mt-1">
-                    Cliquez sur le bouton "Copier le script" ci-dessous
+                    Click the "Copy script" button below
                   </p>
                 </div>
               </div>
@@ -109,9 +108,7 @@ export function RpcSetupModal({
                   2
                 </div>
                 <div className="text-sm">
-                  <p className="font-medium">
-                    Ouvrez le SQL Editor de Supabase
-                  </p>
+                  <p className="font-medium">Open Supabase SQL Editor</p>
                   <p className="text-gray-600 text-xs mt-1">
                     Dashboard → SQL Editor → New Query
                   </p>
@@ -123,9 +120,9 @@ export function RpcSetupModal({
                   3
                 </div>
                 <div className="text-sm">
-                  <p className="font-medium">Collez et exécutez le script</p>
+                  <p className="font-medium">Paste and execute the script</p>
                   <p className="text-gray-600 text-xs mt-1">
-                    Collez le script copié et cliquez sur "Run"
+                    Paste the copied script and click "Run"
                   </p>
                 </div>
               </div>
@@ -135,10 +132,10 @@ export function RpcSetupModal({
                   4
                 </div>
                 <div className="text-sm">
-                  <p className="font-medium">Confirmez la création</p>
+                  <p className="font-medium">Confirm creation</p>
                   <p className="text-gray-600 text-xs mt-1">
-                    Une fois la fonction créée, cliquez sur "J'ai créé la
-                    fonction"
+                    Once the function is created, click "I have created the
+                    function"
                   </p>
                 </div>
               </div>
@@ -161,12 +158,12 @@ export function RpcSetupModal({
                 {copied ? (
                   <>
                     <Check className="h-3 w-3 mr-1" />
-                    Copié !
+                    Copied!
                   </>
                 ) : (
                   <>
                     <Copy className="h-3 w-3 mr-1" />
-                    Copier le script
+                    Copy script
                   </>
                 )}
               </Button>
@@ -182,14 +179,14 @@ export function RpcSetupModal({
           {/* Actions */}
           <div className="flex justify-end gap-3 pt-4 border-t">
             <Button variant="outline" onClick={onClose}>
-              Annuler
+              Cancel
             </Button>
             <Button
               onClick={handleConfirm}
               className="bg-blue-600 hover:bg-blue-700"
             >
               <Check className="h-4 w-4 mr-2" />
-              J'ai créé la fonction
+              I have created the function
             </Button>
           </div>
         </div>

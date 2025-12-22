@@ -35,6 +35,8 @@ pnpm-debug.log*
 # env files (can opt-in for commiting if needed)
 .env*
 !.env.example
+.envrc
+!.envrc.example
 
 # vercel
 .vercel

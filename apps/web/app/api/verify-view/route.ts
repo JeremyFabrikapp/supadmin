@@ -8,13 +8,13 @@ import type { VerifyViewRequest, VerifyViewResponse } from "@supadmin/types"
 /**
  * POST /api/verify-view
  *
- * Vérifie l'existence d'une vue SQL
+ * Verifies the existence of a SQL view
  *
- * Sécurité:
- * - Connexion temporaire avec credentials fournis (jamais stockés)
- * - Requête SELECT en lecture seule uniquement
- * - Timeout strict sur la connexion (5s) et les requêtes (10s)
- * - Fermeture automatique de la connexion
+ * Security:
+ * - Temporary connection with provided credentials (never stored)
+ * - Read-only SELECT query only
+ * - Strict timeout on connection (5s) and queries (10s)
+ * - Automatic connection closure
  */
 export async function POST(request: NextRequest) {
   let body: VerifyViewRequest | null = null
@@ -22,7 +22,7 @@ export async function POST(request: NextRequest) {
   try {
     body = (await request.json()) as VerifyViewRequest
 
-    // Validation des paramètres
+    // Parameter validation
     if (!body.viewName || !body.credentials) {
       return NextResponse.json(
         {
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
 
     const { viewName, credentials } = body
 
-    // Validation du nom de vue
+    // View name validation
     if (!/^[a-z][a-z0-9_]*$/.test(viewName)) {
       return NextResponse.json(
         {
@@ -46,7 +46,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Vérification des credentials
+    // Credentials validation
     if (
       !credentials.host ||
       !credentials.database ||
@@ -63,7 +63,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Configuration de connexion sécurisée
+    // Secure connection configuration
     const pgConfig: PostgresSecurityConfig = {
       host: credentials.host,
       port: credentials.port || 5432,
@@ -75,12 +75,12 @@ export async function POST(request: NextRequest) {
       statementTimeoutMillis: 10000,
     }
 
-    // Exécution avec connexion sécurisée et éphémère
+    // Execution with secure and ephemeral connection
     const exists = await withSecureConnection(pgConfig, async conn => {
       return await conn.viewExists(viewName)
     })
 
-    // Succès
+    // Success
     return NextResponse.json(
       {
         exists,

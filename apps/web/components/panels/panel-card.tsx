@@ -55,7 +55,7 @@ export function PanelCard({
           <p className="text-sm text-center max-w-md">
             {queryResult?.error ||
               (error as Error)?.message ||
-              "Erreur lors de la récupération des données"}
+              "Error fetching data"}
           </p>
           <Button
             variant="outline"
@@ -63,7 +63,7 @@ export function PanelCard({
             onClick={() => onEdit(panel.id)}
             className="mt-2"
           >
-            Modifier la requête
+            Edit query
           </Button>
         </div>
       )
@@ -73,7 +73,7 @@ export function PanelCard({
     if (!data || data.length === 0) {
       return (
         <div className="flex items-center justify-center h-full min-h-[200px] text-muted-foreground">
-          Aucune donnée disponible
+          No data available
         </div>
       )
     }

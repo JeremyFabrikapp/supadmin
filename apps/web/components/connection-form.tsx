@@ -50,6 +50,7 @@ export function ConnectionForm() {
     apiKey: "",
     rememberMe: false,
     sessionDuration: "30m", // Default 30 minutes
+    jwtSecret: "",
   })
 
   const [connectionName, setConnectionName] = useState("")
@@ -57,12 +58,14 @@ export function ConnectionForm() {
     useState<string>("new")
 
   const [detectedKeyType, setDetectedKeyType] = useState<KeyType | null>(null)
+  const [isSecretKey, setIsSecretKey] = useState(false)
 
   const [validationErrors, setValidationErrors] = useState<{
     url?: string
     apiKey?: string
     rememberMe?: string
     sessionDuration?: string
+    jwtSecret?: string
   }>({})
 
   /**
@@ -173,6 +176,7 @@ export function ConnectionForm() {
         apiKey: formData.apiKey.trim(),
         rememberMe: formData.rememberMe,
         sessionDuration: durationMs,
+        jwtSecret: formData.jwtSecret?.trim() || undefined,
       }
 
       await setCredentials(credentials)
@@ -212,12 +216,15 @@ export function ConnectionForm() {
     if (field === "apiKey" && value.trim()) {
       const keyType = isServiceRoleKey(value) ? "service_role" : "anon"
       setDetectedKeyType(keyType)
+      // Check if it's sb_secret_* format
+      setIsSecretKey(value.startsWith("sb_secret_"))
     } else if (field === "apiKey" && !value.trim()) {
       setDetectedKeyType(null)
+      setIsSecretKey(false)
     }
 
     // Clear validation error for this field
-    if (validationErrors[field]) {
+    if (field in validationErrors && validationErrors[field as keyof typeof validationErrors]) {
       setValidationErrors(prev => ({
         ...prev,
         [field]: undefined,
@@ -369,6 +376,35 @@ export function ConnectionForm() {
               </p>
             )}
           </div>
+
+          {/* JWT Secret (only for sb_secret_* keys) */}
+          {isSecretKey && (
+            <div className="space-y-2 p-4 bg-amber-50 border border-amber-200 rounded-md">
+              <div className="flex items-start gap-2 mb-3">
+                <div className="text-amber-600 text-sm flex-shrink-0">⚠️</div>
+                <div className="text-xs text-amber-800">
+                  <strong>sb_secret_* keys don't work in browsers.</strong>
+                  <br />
+                  Provide your JWT secret to generate a service_role token that
+                  works client-side.
+                </div>
+              </div>
+              <Label htmlFor="jwtSecret">JWT Secret (optional workaround)</Label>
+              <Input
+                id="jwtSecret"
+                type="password"
+                placeholder="Your JWT secret from Settings → API"
+                value={formData.jwtSecret || ""}
+                onChange={e => handleChange("jwtSecret" as any, e.target.value)}
+                disabled={isLoading}
+                autoComplete="off"
+              />
+              <p className="text-[10px] text-amber-700">
+                Found in Settings → API → JWT Secret. We'll generate a
+                service_role token server-side for browser use.
+              </p>
+            </div>
+          )}
 
           {/* Remember Me & Session Duration */}
           <div className="space-y-4 pt-2 border-t">

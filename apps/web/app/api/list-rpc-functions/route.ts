@@ -12,19 +12,19 @@ import type {
 /**
  * POST /api/list-rpc-functions
  *
- * Liste toutes les fonctions RPC PostgreSQL pour les panels
+ * List all PostgreSQL RPC functions for panels
  *
- * Sécurité:
- * - Connexion temporaire avec credentials fournis (jamais stockés)
- * - Requête SELECT en lecture seule uniquement
- * - Timeout strict sur la connexion (5s) et les requêtes (10s)
- * - Fermeture automatique de la connexion
+ * Security:
+ * - Temporary connection with provided credentials (never stored)
+ * - Read-only SELECT query only
+ * - Strict timeout on connection (5s) and queries (10s)
+ * - Automatic connection closure
  */
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as ListRpcFunctionsRequest
 
-    // Validation des paramètres
+    // Parameter validation
     if (!body.credentials) {
       return NextResponse.json(
         {
@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
 
     const { credentials } = body
 
-    // Vérification des credentials minimales
+    // Minimum credentials check
     if (
       !credentials.host ||
       !credentials.database ||
@@ -56,7 +56,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Configuration de connexion sécurisée
+    // Secure connection configuration
     const pgConfig: PostgresSecurityConfig = {
       host: credentials.host,
       port: credentials.port || 5432,
@@ -68,18 +68,18 @@ export async function POST(request: NextRequest) {
       statementTimeoutMillis: 10000,
     }
 
-    // Exécution avec connexion sécurisée et éphémère
+    // Execution with secure and ephemeral connection
     const functions = await withSecureConnection(pgConfig, async conn => {
       const results = await conn.listPanelFunctions()
 
-      // Formater les résultats
+      // Format results
       return results.map(row => ({
         name: row.name,
         createdAt: row.created_at?.toISOString(),
       })) as RpcFunctionInfo[]
     })
 
-    // Succès
+    // Success
     return NextResponse.json(
       {
         functions,

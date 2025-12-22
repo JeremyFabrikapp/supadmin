@@ -40,6 +40,7 @@
     "ai": "^5.0.100",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "jsonwebtoken": "^9.0.3",
     "lucide-react": "^0.475.0",
     "next": "^15.5.0",
     "pg": "^8.13.0",
@@ -59,6 +60,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
     "@supadmin/config": "workspace:*",
+    "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.5.2",
     "@types/react": "19.1.0",
     "@types/react-dom": "19.1.1",

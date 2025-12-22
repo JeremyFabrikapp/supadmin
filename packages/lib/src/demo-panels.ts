@@ -119,20 +119,20 @@ WHERE created_at >= now() - interval '7 days'`
     }
   })(),
 
-  // Panel 10: New 'simone_plus' subscribers (last 7 days)
+  // Panel 10: New 'pro_plus' subscribers (last 7 days)
   (() => {
-    const id = "demo-simone-plus-7days"
+    const id = "demo-pro-plus-7days"
     const query = `SELECT
   count(*) as plus_subs
 FROM user_subscriptions
 WHERE created_at >= now() - interval '7 days'
-AND plan_id = 'simone_plus'`
+AND plan_id = 'pro_plus'`
     const metadata = generatePanelMetadata(id, query)
 
     return {
       id,
-      title: "New Simone Plus (7 days)",
-      description: "New subscribers to the Simone Plus plan this week",
+      title: "New Pro Plus (7 days)",
+      description: "New subscribers to the Pro Plus plan this week",
       sourceType: "query" as const,
       sourceName: "",
       query,

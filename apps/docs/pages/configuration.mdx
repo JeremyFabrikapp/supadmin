@@ -313,3 +313,100 @@ The danger isn't the Service Role key itself - it's **the combination of**:
 **Localhost eliminates #3**, making the architecture safe. **Anon Key + RLS eliminates #1**, limiting damage if compromised.
 
 Choose your deployment model based on your threat model. For admin tools, **localhost is the right choice**.
+
+---
+
+## Working with New Supabase API Keys
+
+Supabase is transitioning from JWT-based keys to new API key formats:
+
+- **Legacy**: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...` (JWT format)
+- **New Format**: `sb_publishable_...` (anon) and `sb_secret_...` (service role)
+
+### Key Differences
+
+| Key Type | Format | Browser Safe? | Use Case |
+|----------|--------|---------------|----------|
+| `sb_publishable_*` | API Key | ✅ Yes | Client-side apps, mobile, web |
+| `sb_secret_*` | API Key | ❌ No | Server-side only (Node.js, Edge Functions) |
+| JWT `anon` | JWT Token | ✅ Yes | Legacy anon key (works everywhere) |
+| JWT `service_role` | JWT Token | ✅ Yes | Legacy service role (localhost only) |
+
+### Browser Limitation with `sb_secret_*` Keys
+
+**Important**: New `sb_secret_*` keys are blocked by browsers and only work in server-side environments (Node.js, Edge Functions, etc.).
+
+If you try to use an `sb_secret_*` key directly in SupAdmin, connection will fail because:
+- Browser User-Agent detection blocks the key
+- REST API calls return `401 Unauthorized`
+- This is a Supabase security feature, not a bug
+
+### Workaround: JWT Secret Method
+
+If you only have `sb_secret_*` keys available, you can use your **JWT secret** to generate custom tokens:
+
+#### How It Works
+
+1. Enter your `sb_secret_*` key in the connection form
+2. Provide your **JWT Secret** (found in Settings → API → JWT Secret)
+3. SupAdmin generates a service_role JWT token server-side
+4. The JWT token works in your browser with full admin privileges
+
+#### Step-by-Step
+
+```
+1. Go to your Supabase project → Settings → API
+2. Copy your sb_secret_* key (or keep using old service_role JWT)
+3. Copy your JWT Secret
+4. In SupAdmin connection form:
+   - Supabase URL: https://xxxxx.supabase.co
+   - API Key: sb_secret_xxxxxxxxx
+   - JWT Secret: your-jwt-secret-here
+5. Connect - a service_role token will be generated for you
+```
+
+#### Security Considerations
+
+**JWT Secret Access**:
+- JWT secret has same power as service_role key
+- Anyone with JWT secret can mint unlimited service_role tokens
+- Keep it as secure as your service_role key
+
+**When to Use**:
+- ✅ Local development on localhost
+- ✅ When you only have `sb_secret_*` keys and need browser access
+- ❌ Never on public deployments (same risk as service_role key)
+- ❌ Never commit JWT secrets to version control
+
+**Alternatives**:
+1. **Use legacy JWT keys**: If still available in your project, the old `service_role` JWT key works directly in browsers
+2. **Use `sb_publishable_*` + PostgreSQL password**: For admin access without exposing service role
+3. **Server-side proxy**: Keep secrets server-side, proxy all Supabase calls through your backend
+
+### Recommended Configurations
+
+#### Local Admin (Full Access)
+```
+Mode: Service Role
+API Key: sb_secret_* (with JWT secret) OR legacy JWT service_role key
+Environment: localhost only
+Security: ✅ Safe for local development
+```
+
+#### Production Admin
+```
+Mode: Anon Key + PostgreSQL credentials
+API Key: sb_publishable_* (anon key)
+Database Password: Your Postgres password
+Environment: Can be deployed publicly
+Security: ✅ Uses server-side DB connection for admin ops
+```
+
+#### End Users
+```
+Mode: Anon Key + User Authentication
+API Key: sb_publishable_* OR legacy anon JWT
+Authentication: Email/password via Supabase Auth
+Environment: Production-safe
+Security: ✅ RLS-protected, user-scoped access
+```

@@ -28,7 +28,7 @@ interface ConversationsStore {
 
 function generateTitle(messages: ThreadMessage[]): string {
   const firstUserMessage = messages.find(m => m.role === "user")
-  if (!firstUserMessage) return "Nouvelle conversation"
+  if (!firstUserMessage) return "New conversation"
 
   const text = firstUserMessage.content
     .filter((c: any) => c.type === "text")
@@ -37,7 +37,7 @@ function generateTitle(messages: ThreadMessage[]): string {
     .trim()
     .slice(0, 50)
 
-  return text || "Conversation sans titre"
+  return text || "Untitled conversation"
 }
 
 function optimizeMessages(messages: ThreadMessage[]): ThreadMessage[] {
@@ -281,7 +281,7 @@ export function useConversationStore() {
             title:
               messages.length > 0
                 ? generateTitle(messages)
-                : "Nouvelle conversation",
+                : "New conversation",
             createdAt: Date.now(),
             updatedAt: Date.now(),
             messages,
@@ -311,7 +311,7 @@ export function useConversationStore() {
               messages,
               updatedAt: Date.now(),
               title:
-                messages.length > 0 && conv.title === "Nouvelle conversation"
+                messages.length > 0 && conv.title === "New conversation"
                   ? generateTitle(messages)
                   : conv.title,
             },

@@ -16,7 +16,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
   const [isChecking, setIsChecking] = useState(true)
 
   useEffect(() => {
-    // Initialise le store au montage
+    // Initialize the store on mount
     initializeFromStorage()
     setIsChecking(false)
   }, [initializeFromStorage])
@@ -24,20 +24,20 @@ export function AuthGuard({ children }: AuthGuardProps) {
   useEffect(() => {
     if (isChecking) return
 
-    // Si on n'est pas connecté et qu'on essaie d'accéder à une route protégée
+    // If not connected and trying to access a protected route
     if (!isConnected && pathname?.startsWith("/dashboard")) {
       router.push("/login")
       return
     }
 
-    // Vérifie la session périodiquement
+    // Check session periodically
     const interval = setInterval(() => {
       if (isConnected && !checkSession()) {
         router.push("/login")
       }
-    }, 60000) // Vérification toutes les minutes
+    }, 60000) // Verification every minute
 
-    // Met à jour l'activité sur les interactions utilisateur
+    // Update activity on user interactions
     const handleActivity = () => {
       if (isConnected) {
         updateActivity()
@@ -64,7 +64,7 @@ export function AuthGuard({ children }: AuthGuardProps) {
     )
   }
 
-  // Si non connecté sur une route protégée, on ne rend rien (la redirection va se faire)
+  // If not connected on a protected route, render nothing (redirection will happen)
   if (!isConnected && pathname?.startsWith("/dashboard")) {
     return null
   }

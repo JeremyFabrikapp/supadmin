@@ -9,19 +9,19 @@ import type { CreateViewRequest, CreateViewResponse } from "@supadmin/types"
 /**
  * POST /api/create-view
  *
- * Crée une vue SQL dans la base de données
+ * Creates a SQL view in the database
  *
- * Sécurité:
- * - Connexion temporaire avec credentials fournis (jamais stockés)
- * - Validation stricte du SQL (CREATE VIEW uniquement)
- * - Timeout strict sur la connexion (5s) et les requêtes (30s pour CREATE VIEW)
- * - Fermeture automatique de la connexion
+ * Security:
+ * - Temporary connection with provided credentials (never stored)
+ * - Strict SQL validation (CREATE VIEW only)
+ * - Strict timeout on connection (5s) and queries (30s for CREATE VIEW)
+ * - Automatic connection closure
  */
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as CreateViewRequest
 
-    // Validation des paramètres
+    // Parameter validation
     if (!body.viewName || !body.query || !body.credentials) {
       return NextResponse.json(
         {
@@ -35,7 +35,7 @@ export async function POST(request: NextRequest) {
 
     const { viewName, query, description, credentials, force } = body
 
-    // Validation du nom de vue
+    // View name validation
     if (!/^[a-z][a-z0-9_]*$/.test(viewName)) {
       return NextResponse.json(
         {
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Validation des credentials
+    // Credentials validation
     if (
       !credentials.host ||
       !credentials.database ||
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Validation du SQL - doit être une CREATE VIEW uniquement
+    // SQL validation - must be CREATE VIEW only
     if (!SQLValidators.isCreateViewOnly(query)) {
       return NextResponse.json(
         {
@@ -75,7 +75,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Configuration de connexion sécurisée
+    // Secure connection configuration
     const pgConfig: PostgresSecurityConfig = {
       host: credentials.host,
       port: credentials.port || 5432,
@@ -84,25 +84,25 @@ export async function POST(request: NextRequest) {
       password: credentials.password,
       ssl: credentials.ssl ?? true,
       connectionTimeoutMillis: 5000,
-      statementTimeoutMillis: 30000, // 30s pour CREATE VIEW
+      statementTimeoutMillis: 30000, // 30s for CREATE VIEW
     }
 
-    // Exécution avec connexion sécurisée et éphémère
+    // Execution with secure and ephemeral connection
     await withSecureConnection(pgConfig, async conn => {
-      // Si force=true, on ne vérifie pas l'existence et on utilise CREATE OR REPLACE
+      // If force=true, we don't check for existence and use CREATE OR REPLACE
       if (!force) {
-        // Vérifier si la vue existe déjà
+        // Check if the view already exists
         const exists = await conn.viewExists(viewName)
         if (exists) {
           throw new Error(`View '${viewName}' already exists`)
         }
       }
 
-      // Créer la vue (avec OR REPLACE si force=true)
+      // Create the view (with OR REPLACE if force=true)
       await conn.createView(viewName, query, description)
     })
 
-    // Succès
+    // Success
     return NextResponse.json(
       {
         success: true,

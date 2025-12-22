@@ -14,19 +14,19 @@ import type {
 /**
  * POST /api/create-rpc-function
  *
- * Crée une fonction RPC PostgreSQL pour un panel
+ * Creates a PostgreSQL RPC function for a panel
  *
- * Sécurité:
- * - Connexion temporaire avec credentials fournis (jamais stockés)
- * - Validation stricte du SQL (whitelist CREATE FUNCTION uniquement)
- * - Timeout strict sur la connexion (5s) et les requêtes (10s)
- * - Fermeture automatique de la connexion
+ * Security:
+ * - Temporary connection with provided credentials (never stored)
+ * - Strict SQL validation (whitelist CREATE FUNCTION only)
+ * - Strict timeout on connection (5s) and queries (10s)
+ * - Automatic connection closure
  */
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as CreateRpcFunctionRequest
 
-    // Validation des paramètres
+    // Parameter validation
     if (!body.panelId || !body.query || !body.credentials) {
       return NextResponse.json(
         {
@@ -39,7 +39,7 @@ export async function POST(request: NextRequest) {
 
     const { panelId, query, credentials } = body
 
-    // Vérification des credentials minimales
+    // Minimum credentials check
     if (
       !credentials.host ||
       !credentials.database ||
@@ -56,10 +56,10 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Analyse de la requête
+    // Query analysis
     const analysis = PanelQueryAnalyzer.analyzeQuery(query)
 
-    // Vérification que la requête est complexe (nécessite RPC)
+    // Check if query is complex (requires RPC)
     if (!analysis.isComplex) {
       return NextResponse.json(
         {
@@ -70,11 +70,11 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Génération de la fonction RPC
+    // RPC function generation
     const rpcFunction = RpcFunctionGenerator.generateRpcFunction(panelId, query)
     const { name: functionName, sql: functionSQL, hash } = rpcFunction
 
-    // Configuration de connexion sécurisée
+    // Secure connection configuration
     const pgConfig: PostgresSecurityConfig = {
       host: credentials.host,
       port: credentials.port || 5432,
@@ -82,17 +82,17 @@ export async function POST(request: NextRequest) {
       user: credentials.user,
       password: credentials.password,
       ssl: credentials.ssl ?? true,
-      connectionTimeoutMillis: 5000, // 5 secondes max
-      statementTimeoutMillis: 10000, // 10 secondes max
+      connectionTimeoutMillis: 5000, // 5 seconds max
+      statementTimeoutMillis: 10000, // 10 seconds max
     }
 
-    // Exécution avec connexion sécurisée et éphémère
+    // Execution with secure and ephemeral connection
     const result = await withSecureConnection(pgConfig, async conn => {
-      // Vérifier si la fonction existe déjà
+      // Check if function already exists
       const exists = await conn.functionExists(functionName)
 
       if (exists) {
-        // La fonction existe déjà, retourner un succès avec un message informatif
+        // Function already exists, return success with informative message
         return {
           success: true,
           message: `Function ${functionName} already exists and is available`,
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
         }
       }
 
-      // Valider le SQL (whitelist CREATE FUNCTION uniquement)
+      // Validate SQL (whitelist CREATE FUNCTION only)
       if (!SQLValidators.isCreateFunctionOnly(functionSQL)) {
         return {
           success: false,
@@ -137,7 +137,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Succès
+    // Success
     return NextResponse.json(
       {
         success: true,

@@ -16,19 +16,19 @@ export function PanelStatusBadge({
   const badges = {
     pending: {
       icon: Clock,
-      label: "En attente",
+      label: "Pending",
       className: "bg-amber-100 text-amber-700 border-amber-300",
       compactLabel: "Pending",
     },
     created: {
       icon: Check,
-      label: "Fonction créée",
+      label: "Function created",
       className: "bg-green-100 text-green-700 border-green-300",
       compactLabel: "OK",
     },
     outdated: {
       icon: AlertCircle,
-      label: "Mise à jour requise",
+      label: "Update required",
       className: "bg-orange-100 text-orange-700 border-orange-300",
       compactLabel: "Outdated",
     },

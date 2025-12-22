@@ -147,6 +147,43 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
     set({ isLoading: true, error: null })
 
     try {
+      // If sb_secret_* key with JWT secret provided, generate service_role token
+      if (credentials.apiKey.startsWith("sb_secret_") && credentials.jwtSecret) {
+        try {
+          const response = await fetch("/api/generate-jwt", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              jwtSecret: credentials.jwtSecret,
+              supabaseUrl: credentials.url,
+            }),
+          })
+
+          if (!response.ok) {
+            const error = await response.json()
+            set({
+              error: error.error || "Failed to generate JWT token",
+              isLoading: false,
+              isConnected: false,
+            })
+            return
+          }
+
+          const { token } = await response.json()
+          
+          // Replace sb_secret_* with generated JWT for client use
+          credentials.apiKey = token
+          credentials.keyType = "service_role"
+        } catch (error) {
+          set({
+            error: "Failed to generate service_role token. Check your JWT secret.",
+            isLoading: false,
+            isConnected: false,
+          })
+          return
+        }
+      }
+
       // Test connection before saving
       const testResult = await testConnection(credentials)
 
