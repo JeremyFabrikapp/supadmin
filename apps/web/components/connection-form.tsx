@@ -383,25 +383,33 @@ export function ConnectionForm() {
               <div className="flex items-start gap-2 mb-3">
                 <div className="text-amber-600 text-sm flex-shrink-0">⚠️</div>
                 <div className="text-xs text-amber-800">
-                  <strong>sb_secret_* keys don't work in browsers.</strong>
+                  <strong>sb_secret_* keys don't work in browsers</strong>
                   <br />
-                  Provide your JWT secret to generate a service_role token that
-                  works client-side.
+                  SupAdmin's UI makes REST API calls that require browser-compatible tokens.
+                  <br /><br />
+                  <strong>Available options:</strong>
+                  <ul className="list-disc ml-4 mt-2 space-y-1">
+                    <li><strong>Provide JWT Secret below</strong> - We'll generate a compatible token (experimental)</li>
+                    <li><strong>Use legacy JWT keys</strong> - If your project still has the old eyJ... format</li>
+                    <li><strong>Use sb_publishable_* key</strong> - For user authentication (limited access)</li>
+                  </ul>
+                  <br />
+                  <strong>🚧 Coming soon:</strong> Server-side proxy to use sb_secret_* directly
                 </div>
               </div>
-              <Label htmlFor="jwtSecret">JWT Secret (optional workaround)</Label>
+              <Label htmlFor="jwtSecret">JWT Secret (required for sb_secret_* keys)</Label>
               <Input
                 id="jwtSecret"
                 type="password"
-                placeholder="Your JWT secret from Settings → API"
+                placeholder="Your JWT secret from Settings → API → JWT Secret"
                 value={formData.jwtSecret || ""}
                 onChange={e => handleChange("jwtSecret" as any, e.target.value)}
                 disabled={isLoading}
                 autoComplete="off"
               />
               <p className="text-[10px] text-amber-700">
-                Found in Settings → API → JWT Secret. We'll generate a
-                service_role token server-side for browser use.
+                Without this, the sb_secret_* key won't work. Find it in your Supabase 
+                project: Settings → API → JWT Secret
               </p>
             </div>
           )}

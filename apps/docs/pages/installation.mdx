@@ -29,6 +29,26 @@ For admin access with `sb_secret_*` keys, you'll also need:
 
 See [Configuration](./configuration) for detailed setup options.
 
+## Local Supabase Development
+
+If you're developing with local Supabase (`supabase start`):
+
+```bash
+# Start local Supabase
+supabase start
+
+# Note the output:
+# API URL: http://localhost:54321
+# anon key: eyJhbGci...
+# service_role key: eyJhbGci...
+```
+
+Use these credentials in SupAdmin:
+- **URL**: `http://localhost:54321`
+- **API Key**: The `service_role` key from output
+
+For custom JWT signing keys, see [Configuration → Local Supabase Development](./configuration#local-supabase-development).
+
 ## Install from Source
 
 ```bash

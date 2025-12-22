@@ -309,7 +309,11 @@ For more troubleshooting, check our [Wiki](https://github.com/JeremyFabrikapp/su
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Elastic License 2.0.
+
+You are free to use, modify, and distribute this software for personal and internal business use. However, you may not provide the software as a hosted or managed service to third parties.
+
+See the [LICENSE](LICENSE) file for full terms.
 
 ## 🙏 Acknowledgments
 

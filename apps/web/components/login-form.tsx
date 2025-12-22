@@ -149,6 +149,23 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
         </CardDescription>
       </CardHeader>
       <CardContent>
+        {/* New Supabase Key System Notice */}
+        <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-md text-xs text-blue-800">
+          <p className="font-semibold mb-1">ℹ️ New Supabase API Keys</p>
+          <p>
+            New projects use <code className="bg-blue-100 px-1 rounded">sb_secret_*</code> keys
+            that only work server-side. SupAdmin's UI makes client-side REST API calls, which
+            currently don't work with these keys.
+          </p>
+          <p className="mt-2">
+            <strong>Solutions:</strong> Use legacy JWT keys, or provide JWT Secret when connecting,
+            or use <code className="bg-blue-100 px-1 rounded">sb_publishable_*</code> key (limited access).
+          </p>
+          <p className="mt-2 text-blue-600">
+            🚧 <strong>Server-side proxy in progress</strong> - Full support coming soon
+          </p>
+        </div>
+
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Email */}
           <div className="space-y-2">

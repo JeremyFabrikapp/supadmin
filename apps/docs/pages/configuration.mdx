@@ -383,6 +383,250 @@ If you only have `sb_secret_*` keys available, you can use your **JWT secret** t
 2. **Use `sb_publishable_*` + PostgreSQL password**: For admin access without exposing service role
 3. **Server-side proxy**: Keep secrets server-side, proxy all Supabase calls through your backend
 
+### ⚠️ New Supabase API Keys Limitation (WIP)
+
+**Current Status**: Partial Support - Server-Side Proxy in Progress
+
+#### The Problem
+
+New Supabase projects use `sb_secret_*` keys that are **blocked in browsers**. SupAdmin's frontend makes REST API calls using bearer tokens, which means:
+
+❌ `sb_secret_*` keys return `401 Unauthorized` in browser
+❌ PostgreSQL direct connection doesn't help (UI uses REST API, not SQL)
+❌ Most SupAdmin features won't work without a valid browser-compatible token
+
+#### Current Solutions
+
+**Option 1: JWT Secret Workaround** (Implemented, Experimental)
+
+If you have access to your JWT secret:
+1. Enter your `sb_secret_*` key in connection form
+2. Provide your JWT Secret (Settings → API → JWT Secret)
+3. SupAdmin generates a service_role JWT token server-side
+4. The generated JWT works in browser with full admin privileges
+
+**Option 2: Use Legacy JWT Keys** (If Available)
+
+If your project still has legacy keys:
+- Old `service_role` key format: `eyJhbGci...` (JWT format)
+- These work directly in browsers
+- Check Settings → API → Legacy API Keys tab
+
+**Option 3: Use Publishable Key** (Limited Access)
+
+For RLS-protected access only:
+- Use `sb_publishable_*` key
+- Requires user authentication (email/password)
+- Limited to what RLS policies allow
+
+#### What's NOT Working Yet
+
+🚧 **Server-Side Proxy** (In Development)
+- Proxy all Supabase REST calls through Next.js API routes
+- Keep `sb_secret_*` keys server-side only
+- Transparent to frontend - no code changes needed
+
+#### For Local Supabase Development
+
+When running `supabase start`, you get `sb_secret_*` keys that won't work in browser.
+
+**Temporary Solution**: 
+- Use the JWT secret workaround above
+- Or use publishable key + create a local user for testing
+
+**PostgreSQL Direct Connection** only helps for:
+- Server-side schema introspection (already implemented)
+- RPC functions that need direct DB access
+- NOT for the main UI (data grid, tables, SQL editor)
+
+### Local Supabase Development
+
+If you're running Supabase locally with `supabase start`, you need to understand JWT signing configuration:
+
+#### Understanding JWT Signing Keys
+
+**Modern Approach (Supabase v2.0+)**: Uses ECC (P-256) signing keys with key rotation support
+**Legacy Approach**: Uses shared HS256 secret (`jwt_secret`)
+
+#### Finding Your Local JWT Configuration
+
+Check your local Supabase config:
+
+```bash
+# View auth configuration
+cat supabase/config.toml | grep -A 20 "\[auth\]"
+```
+
+Default local `config.toml`:
+```toml
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:3000"
+jwt_expiry = 3600
+
+# Modern: Path to signing keys (ECC P-256)
+# signing_keys_path = "./signing_keys.json"
+
+# Legacy: Shared secret (deprecated but still works)
+# jwt_secret = "your-super-secret-jwt-token-with-at-least-32-characters-long"
+
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+```
+
+#### Using Default Local Keys with SupAdmin
+
+When you run `supabase start`, it outputs connection details:
+
+```bash
+supabase start
+
+# Output includes:
+API URL: http://localhost:54321
+anon key: eyJhbGci... (signed with local key)
+service_role key: eyJhbGci... (signed with local key)
+```
+
+**Connect to SupAdmin:**
+- **URL**: `http://localhost:54321`
+- **API Key**: Use the `service_role` key from output above
+- No JWT secret needed - the keys are already signed!
+
+#### Generating Custom Signing Keys (Advanced)
+
+For custom local environments or production-like testing:
+
+**Method 1: Let Supabase Generate (Recommended)**
+
+```bash
+# Supabase CLI will auto-generate signing_keys.json on first start
+supabase start
+
+# The signing_keys.json file is created automatically with:
+# - Current key (active)
+# - Standby key (for rotation)
+```
+
+**Method 2: Manual Generation (ECC P-256)**
+
+If you need to generate keys manually:
+
+```bash
+# Generate private key
+openssl ecparam -genkey -name prime256v1 -noout -out ec_private.pem
+
+# Extract public key
+openssl ec -in ec_private.pem -pubout -out ec_public.pem
+
+# Convert to JWK format (requires jose-util or similar)
+# Or use Supabase CLI which handles this automatically
+```
+
+**Signing Keys JSON Structure:**
+
+```json
+{
+  "keys": [
+    {
+      "kid": "8bc3d820-aba6-4170-a598-dfea74fb4797",
+      "kty": "EC",
+      "use": "sig",
+      "alg": "ES256",
+      "crv": "P-256",
+      "x": "base64-encoded-x-coordinate",
+      "y": "base64-encoded-y-coordinate",
+      "d": "base64-encoded-private-key"
+    }
+  ]
+}
+```
+
+**Configure in `supabase/config.toml`:**
+
+```toml
+[auth]
+# Path to JWT signing key. DO NOT commit your signing keys file to git.
+signing_keys_path = "./signing_keys.json"
+
+# Token expiry (3600 = 1 hour, max 604800 = 1 week)
+jwt_expiry = 3600
+
+# Refresh token settings
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+```
+
+**Restart Supabase:**
+
+```bash
+supabase stop
+supabase start
+```
+
+#### Legacy JWT Secret (Deprecated)
+
+If using older Supabase versions or legacy mode:
+
+```toml
+[auth]
+# Legacy HS256 shared secret (deprecated)
+jwt_secret = "super-secret-jwt-token-with-at-least-32-characters-long"
+```
+
+The legacy JWT secret is still supported but:
+- New projects use ECC signing keys by default
+- Legacy secrets are being migrated to the new key system
+- Consider upgrading to signing keys for better security and rotation
+
+**To use legacy secret with SupAdmin:**
+1. Find `jwt_secret` in your `config.toml`
+2. In SupAdmin connection form, enter it in the "JWT Secret" field
+3. SupAdmin will generate a compatible HS256 token
+
+#### Key Rotation
+
+Modern signing keys support rotation without downtime:
+
+```bash
+# Supabase CLI handles rotation
+# 1. Current key signs new tokens
+# 2. Standby key is ready for rotation
+# 3. Old keys are kept for verification of existing tokens
+
+# View key status in Supabase Dashboard:
+# Settings → API → JWT Signing Keys
+```
+
+**Key States:**
+- **Current key**: Actively signing new JWTs
+- **Standby key**: Ready to become current
+- **Previously used**: Still verifies old tokens
+
+#### Security Best Practices
+
+**For Development:**
+- ✅ Default local keys are fine
+- ✅ Auto-generated signing keys work out of the box
+- ❌ Don't commit `signing_keys.json` to git
+- ❌ Don't reuse local keys in production
+
+**For Production-like Testing:**
+- ✅ Generate unique keys per environment
+- ✅ Use ECC (P-256) keys, not legacy HS256
+- ✅ Test key rotation procedures
+- ✅ Add `signing_keys.json` to `.gitignore`
+
+```bash
+# Add to .gitignore
+echo "signing_keys.json" >> .gitignore
+echo "supabase/signing_keys.json" >> .gitignore
+```
+
+**Key Files to Protect:**
+- `signing_keys.json` - Contains private keys
+- `jwt_secret` - Legacy shared secret
+- Never commit these to version control!
+
 ### Recommended Configurations
 
 #### Local Admin (Full Access)
