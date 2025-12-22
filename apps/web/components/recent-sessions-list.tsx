@@ -1,8 +1,8 @@
 "use client"
 
 /**
- * Composant pour afficher la liste des sessions récentes
- * Permet une connexion rapide en 1-click
+ * Component to display the list of recent sessions
+ * Allows fast 1-click connection
  */
 
 import { useEffect, useState } from "react"
@@ -39,13 +39,13 @@ export function RecentSessionsList({
     null
   )
 
-  // Charger les sessions au montage du composant
+  // Load sessions on mount
   useEffect(() => {
     loadSessions()
   }, [loadSessions])
 
   /**
-   * Gère la connexion rapide à une session
+   * Handle quick connection to a session
    */
   const handleQuickConnect = async (session: SavedSession) => {
     setConnectingSessionId(session.id)
@@ -55,10 +55,10 @@ export function RecentSessionsList({
         url: session.url,
         apiKey: session.apiKey,
         keyType: session.keyType,
-        rememberMe: true, // Toujours activer rememberMe pour les sessions sauvegardées
+        rememberMe: true, // Always enable rememberMe for saved sessions
       })
 
-      // Si la connexion réussit, mettre à jour lastUsed
+      // If connection succeeds, update lastUsed
       const { saveSession } = useSessionsStore.getState()
       saveSession(session.name, {
         url: session.url,
@@ -67,27 +67,27 @@ export function RecentSessionsList({
         rememberMe: true,
       })
 
-      // Callback optionnel
+      // Optional callback
       if (onSessionSelect) {
         onSessionSelect()
       }
 
-      // Rediriger vers le dashboard
+      // Redirect to dashboard
       router.push("/dashboard")
     } catch (error) {
-      console.error("Erreur lors de la connexion rapide:", error)
+      console.error("Error during quick connect:", error)
     } finally {
       setConnectingSessionId(null)
     }
   }
 
   /**
-   * Gère la suppression d'une session
+   * Handle session deletion
    */
   const handleDeleteSession = (e: React.MouseEvent, sessionId: string) => {
-    e.stopPropagation() // Empêcher la connexion lors du clic sur supprimer
+    e.stopPropagation() // Prevent connection when clicking delete
 
-    if (confirm("Êtes-vous sûr de vouloir supprimer cette session ?")) {
+    if (confirm("Are you sure you want to delete this session?")) {
       deleteSession(sessionId)
     }
   }
@@ -153,7 +153,7 @@ export function RecentSessionsList({
               className="group relative flex items-center justify-between p-3 border rounded-lg hover:bg-accent hover:border-primary transition-colors cursor-pointer"
               onClick={() => handleQuickConnect(session)}
             >
-              {/* Info de la session */}
+              {/* Session info */}
               <div className="flex-1 min-w-0 pr-4">
                 <div className="flex items-center gap-2 mb-1">
                   <KeyIcon

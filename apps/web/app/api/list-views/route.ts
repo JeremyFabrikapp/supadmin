@@ -71,8 +71,6 @@ export async function POST(request: NextRequest) {
       const results = await conn.listViews()
 
       // Format results including all RLS information
->>>>+++ REPLACE
-
       return results.map(row => ({
         name: row.name,
         description: row.description || undefined,

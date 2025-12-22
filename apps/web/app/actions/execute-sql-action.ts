@@ -4,23 +4,23 @@ import { QueryResult } from "@supadmin/types"
 import type { SupabaseCredentials } from "@supadmin/types"
 
 /**
- * Exécute une requête SQL via la fonction RPC 'exec_sql' de Supabase.
- * Cette approche contourne les limitations de @supabase/sql-to-rest (problèmes WASM)
- * et permet l'exécution de tout SQL valide supporté par Postgres.
+ * Executes a SQL query via Supabase's 'exec_sql' RPC function.
+ * This approach bypasses @supabase/sql-to-rest limitations (WASM issues)
+ * and allows execution of any valid SQL supported by Postgres.
  *
- * Prérequis : La fonction 'exec_sql' doit être créée dans la base de données.
- * Voir RPC_SETUP.md pour les instructions.
+ * Prerequisite: The 'exec_sql' function must be created in the database.
+ * See RPC_SETUP.md for instructions.
  *
- * @param query - La requête SQL à exécuter
- * @param credentials - Les credentials Supabase
- * @returns Le résultat de la requête
+ * @param query - The SQL query to execute
+ * @param credentials - Supabase credentials
+ * @returns Query result
  */
 export async function executeSqlAction(
   query: string,
   credentials: SupabaseCredentials
 ): Promise<QueryResult> {
   if (!credentials?.url || !credentials?.apiKey) {
-    throw new Error("Connexion non configurée")
+    throw new Error("Connection not configured")
   }
 
   const startTime = Date.now()
@@ -44,14 +44,14 @@ export async function executeSqlAction(
 
     if (!response.ok) {
       const errorText = await response.text()
-      let errorMessage = "Erreur lors de l'exécution de la requête"
+      let errorMessage = "Error executing query"
 
       try {
         const errorJson = JSON.parse(errorText)
-        // Si la fonction RPC n'existe pas (404), message spécifique
+        // If RPC function does not exist (404), specific message
         if (response.status === 404) {
           errorMessage =
-            "La fonction RPC 'exec_sql' est introuvable. Veuillez exécuter le script de configuration (voir RPC_SETUP.md)."
+            "RPC function 'exec_sql' not found. Please execute the setup script (see RPC_SETUP.md)."
         } else {
           errorMessage = errorJson.message || errorJson.hint || errorMessage
         }
@@ -70,7 +70,7 @@ export async function executeSqlAction(
     // exec_sql returns json_agg, so it's typically an array of objects
     const data = await response.json()
 
-    // Si data est null (pas de résultats), on retourne un tableau vide
+    // If data is null (no results), return an empty array
     const rows = data || []
 
     return {
@@ -83,7 +83,7 @@ export async function executeSqlAction(
     const executionTime = Date.now() - startTime
 
     const errorMessage =
-      err.message || "Une erreur est survenue lors de l'exécution de la requête"
+      err.message || "An error occurred while executing the query"
 
     return {
       rows: [],

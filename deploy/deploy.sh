@@ -34,6 +34,14 @@ fi
 
 echo -e "${BLUE}=== Deploying Supadmin ${APP_NAME} to GCP Cloud Run (${ENVIRONMENT}) ===${NC}"
 
+# Load environment variables from .envrc if it exists
+if [ -f ".envrc" ]; then
+    echo -e "${YELLOW}Loading environment variables from .envrc...${NC}"
+    set +e  # Temporarily disable exit on error for sourcing
+    source .envrc
+    set -e  # Re-enable exit on error
+fi
+
 # App-specific configuration
 case "$APP_NAME" in
     web)
@@ -67,9 +75,9 @@ fi
 
 # Service name depends on environment
 if [ "$ENVIRONMENT" = "production" ]; then
-    SERVICE_NAME="${APP_NAME}"
+    SERVICE_NAME="supadmin-${APP_NAME}"
 else
-    SERVICE_NAME="${APP_NAME}-test"
+    SERVICE_NAME="supadmin-${APP_NAME}-test"
 fi
 
 VPC_CONNECTOR_NAME=${GCP_VPC_CONNECTOR_NAME}

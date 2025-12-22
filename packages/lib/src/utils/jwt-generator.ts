@@ -29,7 +29,7 @@ export interface JWTPayload {
 export function generateServiceRoleToken(
   jwtSecret: string,
   supabaseUrl: string,
-  expiresIn: string = "10y"
+  expiresIn: string | number = "10y"
 ): string {
   // Extract project ref from URL for issuer claim
   const issuer = `${supabaseUrl}/auth/v1`
@@ -42,8 +42,8 @@ export function generateServiceRoleToken(
 
   return jwt.sign(payload, jwtSecret, {
     algorithm: "HS256",
-    expiresIn,
-  })
+    expiresIn: expiresIn as string | number,
+  } as jwt.SignOptions)
 }
 
 /**

@@ -162,8 +162,12 @@ export default function MigrationsPage() {
               <div className="text-sm">
                 <p className="font-medium text-blue-900">About migrations</p>
                 <p className="text-blue-700 mt-1">
-                  Migrations are managed by the Supabase CLI. To create a new migration, use{" "}
-                  <code className="bg-blue-100 px-1 py-0.5 rounded">supabase migration new <name></code>.
+                  Migrations are managed by the Supabase CLI. To create a new
+                  migration, use{" "}
+                  <code className="bg-blue-100 px-1 py-0.5 rounded">
+                    supabase migration new
+                  </code>
+                  .
                 </p>
               </div>
             </div>

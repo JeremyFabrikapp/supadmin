@@ -50,7 +50,7 @@ export default function ViewsSettingsPage() {
   const views = viewsData?.views || []
 
   /**
-   * Vérifie l'existence d'une vue
+   * Check if a view exists
    */
   const handleVerifyView = async (viewName: string) => {
     setVerifyingView(viewName)
@@ -58,19 +58,19 @@ export default function ViewsSettingsPage() {
       const result = await verifyView({ viewName })
 
       if (result.exists) {
-        toast.success(`Vue ${viewName} vérifiée`, {
-          description: "La vue existe et est accessible",
+        toast.success(`View ${viewName} verified`, {
+          description: "The view exists and is accessible",
         })
       } else {
-        toast.error(`Vue ${viewName} introuvable`, {
-          description: "La vue n'existe pas dans la base de données",
+        toast.error(`View ${viewName} not found`, {
+          description: "The view does not exist in the database",
         })
       }
 
       await refetch()
     } catch (error) {
-      toast.error("Erreur lors de la vérification", {
-        description: error instanceof Error ? error.message : "Erreur inconnue",
+      toast.error("Error during verification", {
+        description: error instanceof Error ? error.message : "Unknown error",
       })
     } finally {
       setVerifyingView(null)
@@ -78,16 +78,16 @@ export default function ViewsSettingsPage() {
   }
 
   /**
-   * Supprime une vue
+   * Delete a view
    */
   const handleDeleteView = async (viewName: string) => {
     try {
       await deleteView({ viewName })
-      toast.success(`Vue ${viewName} supprimée`)
+      toast.success(`View ${viewName} deleted`)
       await refetch()
     } catch (error) {
-      toast.error("Erreur lors de la suppression", {
-        description: error instanceof Error ? error.message : "Erreur inconnue",
+      toast.error("Error during deletion", {
+        description: error instanceof Error ? error.message : "Unknown error",
       })
     } finally {
       setDeletingView(null)
@@ -99,7 +99,7 @@ export default function ViewsSettingsPage() {
       <div className="flex items-center justify-center h-96">
         <div className="text-center">
           <Eye className="h-12 w-12 text-muted-foreground mx-auto mb-4 animate-pulse" />
-          <p className="text-muted-foreground">Chargement des vues...</p>
+          <p className="text-muted-foreground">Loading views...</p>
         </div>
       </div>
     )
@@ -109,14 +109,13 @@ export default function ViewsSettingsPage() {
     <div className="flex flex-col gap-6 p-6">
       {/* Header */}
       <div className="rounded-lg border bg-card p-6">
-        <h1 className="text-2xl font-bold mb-2">Vues SQL</h1>
+        <h1 className="text-2xl font-bold mb-2">SQL Views</h1>
         <p className="text-muted-foreground">
-          Gérez les vues PostgreSQL pour simplifier l'accès aux données
-          complexes
+          Manage PostgreSQL views to simplify access to complex data
         </p>
       </div>
 
-      {/* Warning si aucune connexion */}
+      {/* Connection warning */}
       {viewsData?.error && (
         <Card className="border-amber-200 bg-amber-50">
           <CardContent className="pt-6">
@@ -124,11 +123,10 @@ export default function ViewsSettingsPage() {
               <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p className="font-medium text-amber-900">
-                  Connexion non configurée
+                  Connection not configured
                 </p>
                 <p className="text-sm text-amber-700">
-                  Configurez vos credentials Supabase dans Settings pour accéder
-                  aux vues SQL
+                  Configure your Supabase credentials in Settings to access SQL views
                 </p>
               </div>
             </div>
@@ -140,18 +138,18 @@ export default function ViewsSettingsPage() {
       <div className="flex items-center gap-2">
         <Button onClick={() => setShowDemoModal(true)} disabled={isCreating}>
           <Upload className="h-4 w-4 mr-2" />
-          Charger des vues de démo
+          Load demo views
         </Button>
       </div>
 
-      {/* Liste des vues */}
+      {/* View list */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>Vues détectées</CardTitle>
+              <CardTitle>Detected Views</CardTitle>
               <CardDescription>
-                {views.length} vue(s) SQL trouvée(s)
+                {views.length} SQL view(s) found
               </CardDescription>
             </div>
             <Button
@@ -161,7 +159,7 @@ export default function ViewsSettingsPage() {
               disabled={isLoading}
             >
               <RefreshCw className="h-4 w-4 mr-2" />
-              Actualiser
+              Refresh
             </Button>
           </div>
         </CardHeader>
@@ -169,11 +167,10 @@ export default function ViewsSettingsPage() {
           {views.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Eye className="h-12 w-12 text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold mb-2">Aucune vue SQL</h3>
+              <h3 className="text-lg font-semibold mb-2">No SQL views</h3>
               <p className="text-muted-foreground max-w-md">
-                Les vues SQL permettent de simplifier l'accès aux données
-                complexes. Cliquez sur "Charger des vues de démo" pour
-                commencer.
+                SQL views allow you to simplify access to complex data.
+                Click on "Load demo views" to get started.
               </p>
             </div>
           ) : (
@@ -198,9 +195,9 @@ export default function ViewsSettingsPage() {
                       )}
                       {view.createdAt && (
                         <p className="text-xs text-muted-foreground mt-1">
-                          Créée le{" "}
+                          Created at{" "}
                           {new Date(view.createdAt).toLocaleDateString(
-                            "fr-FR",
+                            "en-US",
                             {
                               year: "numeric",
                               month: "long",
@@ -224,12 +221,12 @@ export default function ViewsSettingsPage() {
                       {verifyingView === view.name ? (
                         <>
                           <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
-                          Vérification...
+                          Verifying...
                         </>
                       ) : (
                         <>
                           <CheckCircle className="h-3 w-3 mr-1" />
-                          Tester
+                          Test
                         </>
                       )}
                     </Button>
@@ -241,7 +238,7 @@ export default function ViewsSettingsPage() {
                       disabled={isDeleting}
                     >
                       <Trash2 className="h-3 w-3 mr-1" />
-                      Supprimer
+                      Delete
                     </Button>
                   </div>
                 </div>
@@ -251,72 +248,68 @@ export default function ViewsSettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Informations supplémentaires */}
+      {/* Additional info */}
       <Card>
         <CardHeader>
-          <CardTitle>À propos des vues SQL</CardTitle>
+          <CardTitle>About SQL Views</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <h3 className="font-semibold text-sm">Qu'est-ce qu'une vue ?</h3>
+            <h3 className="font-semibold text-sm">What is a view?</h3>
             <p className="text-sm text-muted-foreground">
-              Une vue SQL est une requête stockée qui agit comme une table
-              virtuelle. Elle permet de simplifier l'accès aux données en
-              encapsulant des jointures et calculs complexes, rendant les
-              requêtes plus simples et réutilisables.
+              A SQL view is a stored query that acts as a virtual table.
+              It simplifies data access by encapsulating complex joins and calculations,
+              making queries simpler and reusable.
             </p>
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-semibold text-sm">Avantages des vues</h3>
+            <h3 className="font-semibold text-sm">Advantages of views</h3>
             <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
-              <li>
-                Simplifient les requêtes complexes avec jointures multiples
-              </li>
-              <li>Fournissent une couche d'abstraction sur le schéma</li>
-              <li>Permettent de centraliser la logique métier</li>
-              <li>Fonctionnent parfaitement avec l'API REST de Supabase</li>
+              <li>Simplify complex queries with multiple joins</li>
+              <li>Provide an abstraction layer over the schema</li>
+              <li>Centralize business logic</li>
+              <li>Work perfectly with the Supabase REST API</li>
             </ul>
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-semibold text-sm">Exemples d'utilisation</h3>
+            <h3 className="font-semibold text-sm">Usage examples</h3>
             <p className="text-sm text-muted-foreground">
-              Les vues de démo incluent des exemples comme des statistiques
-              utilisateurs enrichies, des métriques de revenus agrégées, et des
-              tableaux de bord pré-calculés.
+              Demo views include examples such as enriched user statistics,
+              aggregated revenue metrics, and pre-calculated dashboards.
             </p>
           </div>
         </CardContent>
       </Card>
 
-      {/* Dialog de confirmation de suppression */}
+      {/* Delete confirmation dialog */}
       <AlertDialog
         open={!!deletingView}
         onOpenChange={() => setDeletingView(null)}
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer la vue SQL ?</AlertDialogTitle>
+            <AlertDialogTitle>Delete SQL view?</AlertDialogTitle>
             <AlertDialogDescription>
-              Cette action supprimera définitivement la vue{" "}
-              <code>{deletingView}</code> de votre base de données. Les panels
-              utilisant cette vue ne pourront plus afficher de données.
+              This action will permanently delete the view{" "}
+              <code>{deletingView}</code> from your database. Panels
+              using this view will no longer be able to display data.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() => deletingView && handleDeleteView(deletingView)}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Supprimer
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
 
-      {/* Modal de chargement des vues de démo */}
+      {/* Demo views modal */}
       {showDemoModal && (
         <ViewDemoModal
           isOpen={showDemoModal}

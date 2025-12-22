@@ -27,7 +27,6 @@ import {
   Calendar,
   RefreshCw,
   AlertCircle,
-  Eye,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react"
@@ -49,8 +48,8 @@ export default function UsersPage() {
   const [selectedUser, setSelectedUser] = useState<SupabaseUser | null>(null)
 
   const formatDate = (dateString: string | undefined) => {
-    if (!dateString) return "Jamais"
-    return new Date(dateString).toLocaleString("fr-FR", {
+    if (!dateString) return "Never"
+    return new Date(dateString).toLocaleString("en-US", {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -68,21 +67,21 @@ export default function UsersPage() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-yellow-600" />
-              <CardTitle className="text-yellow-900">Accès restreint</CardTitle>
+              <CardTitle className="text-yellow-900">Restricted Access</CardTitle>
             </div>
             <CardDescription className="text-yellow-800">
-              Cette fonctionnalité nécessite une clé{" "}
+              This feature requires a{" "}
               <code className="bg-yellow-100 px-1 py-0.5 rounded">
                 service_role
-              </code>
-              . Vous êtes actuellement connecté avec une clé{" "}
-              <code className="bg-yellow-100 px-1 py-0.5 rounded">anon</code>.
+              </code>{" "}
+              key. You are currently connected with an{" "}
+              <code className="bg-yellow-100 px-1 py-0.5 rounded">anon</code> key.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-yellow-700">
-              Pour accéder à la gestion des utilisateurs, veuillez vous
-              reconnecter avec une clé service_role depuis la page de connexion.
+              To access user management, please reconnect with a service_role
+              key from the login page.
             </p>
           </CardContent>
         </Card>
@@ -94,16 +93,16 @@ export default function UsersPage() {
     <div className="h-full p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold">Utilisateurs</h1>
+          <h1 className="text-3xl font-bold">Users</h1>
           <p className="text-muted-foreground mt-1">
-            Gestion des utilisateurs Supabase Authentication
+            Supabase Authentication user management
           </p>
         </div>
         <Button onClick={refetch} disabled={isLoading} variant="outline">
           <RefreshCw
             className={`mr-2 h-4 w-4 ${isLoading ? "animate-spin" : ""}`}
           />
-          Actualiser
+          Refresh
         </Button>
       </div>
 
@@ -113,7 +112,7 @@ export default function UsersPage() {
             <div className="flex items-start gap-2">
               <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-red-900">Erreur</p>
+                <p className="font-medium text-red-900">Error</p>
                 <p className="text-sm text-red-700 mt-1">{error}</p>
               </div>
             </div>
@@ -125,10 +124,10 @@ export default function UsersPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Shield className="h-5 w-5" />
-            Liste des utilisateurs ({total})
+            User List ({total})
           </CardTitle>
           <CardDescription>
-            Tous les utilisateurs enregistrés dans Supabase Auth
+            All users registered in Supabase Auth
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -136,12 +135,12 @@ export default function UsersPage() {
             <div className="flex items-center justify-center py-12">
               <div className="text-center">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-                <p className="text-gray-600">Chargement des utilisateurs...</p>
+                <p className="text-gray-600">Loading users...</p>
               </div>
             </div>
           ) : users.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-muted-foreground">Aucun utilisateur trouvé</p>
+              <p className="text-muted-foreground">No users found</p>
             </div>
           ) : (
             <>
@@ -152,13 +151,13 @@ export default function UsersPage() {
                       <th className="text-left p-3 font-medium w-10"></th>
                       <th className="text-left p-3 font-medium">ID</th>
                       <th className="text-left p-3 font-medium">Email</th>
-                      <th className="text-left p-3 font-medium">Téléphone</th>
+                      <th className="text-left p-3 font-medium">Phone</th>
                       <th className="text-left p-3 font-medium">Created at</th>
                       <th className="text-left p-3 font-medium">
-                        Dernière connexion
+                        Last sign in
                       </th>
                       <th className="text-left p-3 font-medium">
-                        Email confirmé
+                        Email confirmed
                       </th>
                     </tr>
                   </thead>
@@ -169,15 +168,15 @@ export default function UsersPage() {
                         className="border-b hover:bg-accent/50 transition-colors"
                       >
                         <td className="p-3">
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-8 w-8 text-gray-500 hover:text-gray-700"
-                            onClick={() => setSelectedUser(user)}
-                            title="View details"
-                          >
-                            <Eye className="h-4 w-4" />
-                          </Button>
+                          {user.email_confirmed_at ? (
+                            <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                              ✓ Confirmed
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                              Pending
+                            </span>
+                          )}
                         </td>
                         <td className="p-3">
                           <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">
@@ -205,11 +204,11 @@ export default function UsersPage() {
                         <td className="p-3">
                           {user.email_confirmed_at ? (
                             <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
-                              ✓ Confirmé
+                              ✓ Confirmed
                             </span>
                           ) : (
                             <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
-                              En attente
+                              Pending
                             </span>
                           )}
                         </td>
@@ -222,7 +221,7 @@ export default function UsersPage() {
               {/* Pagination */}
               <div className="flex items-center justify-between pt-4 border-t mt-4">
                 <div className="text-sm text-muted-foreground">
-                  Page {page} sur {Math.max(1, totalPages)}
+                  Page {page} of {Math.max(1, totalPages)}
                 </div>
                 <div className="flex gap-2">
                   <Button
@@ -255,9 +254,7 @@ export default function UsersPage() {
         <SheetContent className="w-full sm:max-w-md overflow-y-auto">
           <SheetHeader className="pb-4 border-b">
             <SheetTitle>User details</SheetTitle>
-            <SheetDescription>
-              Informations complètes sur l'utilisateur
-            </SheetDescription>
+            <SheetDescription>Complete user information</SheetDescription>
           </SheetHeader>
           {selectedUser && (
             <div className="py-4 space-y-4">
@@ -277,14 +274,14 @@ export default function UsersPage() {
               </div>
               <div>
                 <label className="text-sm font-medium text-muted-foreground">
-                  Téléphone
+                  Phone
                 </label>
                 <div className="text-sm mt-1">{selectedUser.phone || "-"}</div>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="text-sm font-medium text-muted-foreground">
-                    Créé le
+                    Created at
                   </label>
                   <div className="text-sm mt-1">
                     {formatDate(selectedUser.created_at)}
@@ -292,7 +289,7 @@ export default function UsersPage() {
                 </div>
                 <div>
                   <label className="text-sm font-medium text-muted-foreground">
-                    Dernière connexion
+                    Last sign in
                   </label>
                   <div className="text-sm mt-1">
                     {formatDate(selectedUser.last_sign_in_at)}
@@ -301,7 +298,7 @@ export default function UsersPage() {
               </div>
               <div>
                 <label className="text-sm font-medium text-muted-foreground">
-                  Métadonnées utilisateur
+                  User metadata
                 </label>
                 <pre className="text-xs bg-muted p-2 rounded mt-1 overflow-auto max-h-40">
                   {JSON.stringify(selectedUser.user_metadata, null, 2)}
@@ -309,7 +306,7 @@ export default function UsersPage() {
               </div>
               <div>
                 <label className="text-sm font-medium text-muted-foreground">
-                  Métadonnées application
+                  App metadata
                 </label>
                 <pre className="text-xs bg-muted p-2 rounded mt-1 overflow-auto max-h-40">
                   {JSON.stringify(selectedUser.app_metadata, null, 2)}

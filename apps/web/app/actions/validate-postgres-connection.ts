@@ -11,7 +11,7 @@ export interface ValidationResponse {
 }
 
 /**
- * Action serveur pour valider une connexion PostgreSQL
+ * Server action to validate a PostgreSQL connection
  */
 export async function validatePostgresConnectionAction(
   credentials: SupabaseCredentials
@@ -37,65 +37,65 @@ export async function validatePostgresConnectionAction(
     } catch (error: any) {
       const message = error.message || String(error)
       
-      // Mapping des erreurs communes
+      // Common errors mapping
       if (message.includes("password authentication failed")) {
         return {
           success: false,
-          error: "Échec de l'authentification",
-          details: "Le mot de passe PostgreSQL est incorrect. Notez qu'il est différent de votre clé API Supabase.",
+          error: "Authentication failed",
+          details: "The PostgreSQL password is incorrect. Note that it is different from your Supabase API key.",
         }
       }
       
       if (message.includes("ECONNREFUSED") || message.includes("ETIMEDOUT")) {
         return {
           success: false,
-          error: "Impossible de contacter le serveur",
-          details: "Vérifiez l'hôte et le port. Assurez-vous que votre base de données autorise les connexions entrantes.",
+          error: "Unable to contact the server",
+          details: "Check the host and port. Ensure your database allows incoming connections.",
         }
       }
       
       if (message.includes("database") && message.includes("does not exist")) {
         return {
           success: false,
-          error: "Base de données introuvable",
-          details: "La base de données spécifiée n'existe pas sur ce serveur.",
+          error: "Database not found",
+          details: "The specified database does not exist on this server.",
         }
       }
 
       if (message.includes("ENOTFOUND")) {
         return {
           success: false,
-          error: "Hôte introuvable",
-          details: "L'adresse du serveur (host) est incorrecte.",
+          error: "Host not found",
+          details: "The server address (host) is incorrect.",
         }
       }
 
       if (message.includes("no pg_hba.conf entry")) {
         return {
           success: false,
-          error: "Accès refusé par le serveur",
-          details: "Le serveur PostgreSQL refuse la connexion. Vérifiez les restrictions d'IP ou les paramètres SSL.",
+          error: "Access denied by server",
+          details: "The PostgreSQL server refuses the connection. Check IP restrictions or SSL settings.",
         }
       }
 
       if (message.includes("self signed certificate") || message.includes("certificate verify failed")) {
         return {
           success: false,
-          error: "Erreur SSL",
-          details: "Le certificat SSL du serveur n'a pas pu être vérifié. Assurez-vous que le serveur accepte les connexions SSL.",
+          error: "SSL Error",
+          details: "The server's SSL certificate could not be verified. Ensure the server accepts SSL connections.",
         }
       }
 
       return {
         success: false,
-        error: "Erreur de connexion",
+        error: "Connection error",
         details: message,
       }
     }
   } catch (error: any) {
     return {
       success: false,
-      error: "Configuration invalide",
+      error: "Invalid configuration",
       details: error.message || String(error),
     }
   }

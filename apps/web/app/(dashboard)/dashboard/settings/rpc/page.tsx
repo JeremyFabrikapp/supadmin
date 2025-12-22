@@ -49,7 +49,7 @@ export default function RpcSettingsPage() {
   const rpcFunctions = rpcFunctionsData?.functions || []
 
   /**
-   * Vérifie l'existence d'une fonction RPC
+   * Verify an RPC function existence
    */
   const handleVerifyFunction = async (functionName: string) => {
     setVerifyingFunction(functionName)
@@ -57,19 +57,19 @@ export default function RpcSettingsPage() {
       const result = await verifyFunction({ functionName })
 
       if (result.exists) {
-        toast.success(`Fonction ${functionName} vérifiée`, {
-          description: "La fonction existe et est accessible",
+        toast.success(`Function ${functionName} verified`, {
+          description: "The function exists and is accessible",
         })
       } else {
-        toast.error(`Fonction ${functionName} introuvable`, {
-          description: "La fonction n'existe pas dans la base de données",
+        toast.error(`Function ${functionName} not found`, {
+          description: "The function does not exist in the database",
         })
       }
 
       await refetch()
     } catch (error) {
-      toast.error("Erreur lors de la vérification", {
-        description: error instanceof Error ? error.message : "Erreur inconnue",
+      toast.error("Error during verification", {
+        description: error instanceof Error ? error.message : "Unknown error",
       })
     } finally {
       setVerifyingFunction(null)
@@ -77,16 +77,16 @@ export default function RpcSettingsPage() {
   }
 
   /**
-   * Supprime une fonction RPC
+   * Delete an RPC function
    */
   const handleDeleteFunction = async (functionName: string) => {
     try {
       await deleteFunction({ functionName })
-      toast.success(`Fonction ${functionName} supprimée`)
+      toast.success(`Function ${functionName} deleted`)
       await refetch()
     } catch (error) {
-      toast.error("Erreur lors de la suppression", {
-        description: error instanceof Error ? error.message : "Erreur inconnue",
+      toast.error("Error during deletion", {
+        description: error instanceof Error ? error.message : "Unknown error",
       })
     } finally {
       setDeletingFunction(null)
@@ -99,7 +99,7 @@ export default function RpcSettingsPage() {
         <div className="text-center">
           <Database className="h-12 w-12 text-muted-foreground mx-auto mb-4 animate-pulse" />
           <p className="text-muted-foreground">
-            Chargement des fonctions RPC...
+            Loading RPC functions...
           </p>
         </div>
       </div>
@@ -110,14 +110,14 @@ export default function RpcSettingsPage() {
     <div className="flex flex-col gap-6 p-6">
       {/* Header */}
       <div className="rounded-lg border bg-card p-6">
-        <h1 className="text-2xl font-bold mb-2">Fonctions RPC</h1>
+        <h1 className="text-2xl font-bold mb-2">RPC Functions</h1>
         <p className="text-muted-foreground">
-          Gérez les fonctions PostgreSQL utilisées par vos panels complexes
-          (agrégations, GROUP BY, etc.)
+          Manage PostgreSQL functions used by your complex panels
+          (aggregations, GROUP BY, etc.)
         </p>
       </div>
 
-      {/* Warning si aucune connexion */}
+      {/* Warning if no connection */}
       {rpcFunctionsData?.error && (
         <Card className="border-amber-200 bg-amber-50">
           <CardContent className="pt-6">
@@ -125,11 +125,11 @@ export default function RpcSettingsPage() {
               <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p className="font-medium text-amber-900">
-                  Connexion non configurée
+                  Connection not configured
                 </p>
                 <p className="text-sm text-amber-700">
-                  Configurez vos credentials Supabase dans Settings pour accéder
-                  aux fonctions RPC
+                  Configure your Supabase credentials in Settings to access
+                  RPC functions
                 </p>
               </div>
             </div>
@@ -137,14 +137,14 @@ export default function RpcSettingsPage() {
         </Card>
       )}
 
-      {/* Liste des fonctions RPC */}
+      {/* RPC functions list */}
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
-              <CardTitle>Fonctions détectées</CardTitle>
+              <CardTitle>Detected Functions</CardTitle>
               <CardDescription>
-                {rpcFunctions.length} fonction(s) RPC trouvée(s)
+                {rpcFunctions.length} RPC function(s) found
               </CardDescription>
             </div>
             <Button
@@ -154,7 +154,7 @@ export default function RpcSettingsPage() {
               disabled={isLoading}
             >
               <RefreshCw className="h-4 w-4 mr-2" />
-              Actualiser
+              Refresh
             </Button>
           </div>
         </CardHeader>
@@ -163,11 +163,11 @@ export default function RpcSettingsPage() {
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Database className="h-12 w-12 text-muted-foreground mb-4" />
               <h3 className="text-lg font-semibold mb-2">
-                Aucune fonction RPC
+                No RPC functions
               </h3>
               <p className="text-muted-foreground max-w-md">
-                Les fonctions RPC seront créées automatiquement lorsque vous
-                créerez des panels avec des requêtes complexes (agrégations,
+                RPC functions will be created automatically when you
+                create panels with complex queries (aggregations,
                 GROUP BY, etc.)
               </p>
             </div>
@@ -188,9 +188,9 @@ export default function RpcSettingsPage() {
                       </div>
                       {func.createdAt && (
                         <p className="text-xs text-muted-foreground mt-1">
-                          Créée le{" "}
+                          Created at{" "}
                           {new Date(func.createdAt).toLocaleDateString(
-                            "fr-FR",
+                            "en-US",
                             {
                               year: "numeric",
                               month: "long",
@@ -214,12 +214,12 @@ export default function RpcSettingsPage() {
                       {verifyingFunction === func.name ? (
                         <>
                           <RefreshCw className="h-3 w-3 mr-1 animate-spin" />
-                          Vérification...
+                          Verifying...
                         </>
                       ) : (
                         <>
                           <CheckCircle className="h-3 w-3 mr-1" />
-                          Tester
+                          Test
                         </>
                       )}
                     </Button>
@@ -231,7 +231,7 @@ export default function RpcSettingsPage() {
                       disabled={isDeleting}
                     >
                       <Trash2 className="h-3 w-3 mr-1" />
-                      Supprimer
+                      Delete
                     </Button>
                   </div>
                 </div>
@@ -241,73 +241,73 @@ export default function RpcSettingsPage() {
         </CardContent>
       </Card>
 
-      {/* Informations supplémentaires */}
+      {/* Additional info */}
       <Card>
         <CardHeader>
-          <CardTitle>À propos des fonctions RPC</CardTitle>
+          <CardTitle>About RPC Functions</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <h3 className="font-semibold text-sm">Quand sont-elles créées ?</h3>
+            <h3 className="font-semibold text-sm">When are they created?</h3>
             <p className="text-sm text-muted-foreground">
-              Les fonctions RPC sont créées automatiquement lorsque vous créez
-              un panel avec une requête contenant des agrégations (COUNT, SUM,
-              AVG, etc.) ou des GROUP BY. L'API REST de Supabase ne supportant
-              pas ces opérations, une fonction PostgreSQL est nécessaire.
+              RPC functions are automatically created when you create
+              a panel with a query containing aggregations (COUNT, SUM,
+              AVG, etc.) or GROUP BY. Since Supabase's REST API doesn't
+              support these operations directly, a PostgreSQL function is required.
             </p>
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-semibold text-sm">Comment les gérer ?</h3>
+            <h3 className="font-semibold text-sm">How to manage them?</h3>
             <ul className="text-sm text-muted-foreground space-y-1 list-disc list-inside">
               <li>
-                Utilisez "Tester" pour vérifier qu'une fonction existe et est
+                Use "Test" to verify that a function exists and is
                 accessible
               </li>
-              <li>Utilisez "Supprimer" pour retirer une fonction inutilisée</li>
+              <li>Use "Delete" to remove an unused function</li>
               <li>
-                Les fonctions sont nommées automatiquement:{" "}
+                Functions are named automatically:{" "}
                 <code className="text-xs">supadmin_panel_[panel-id]</code>
               </li>
             </ul>
           </div>
 
           <div className="space-y-2">
-            <h3 className="font-semibold text-sm">Sécurité</h3>
+            <h3 className="font-semibold text-sm">Security</h3>
             <p className="text-sm text-muted-foreground">
-              Toutes les fonctions RPC sont créées avec{" "}
-              <code className="text-xs">SECURITY DEFINER</code> et limitées au
-              rôle <code className="text-xs">authenticated</code>. Elles
-              s'exécutent dans le contexte de sécurité de votre base de données.
+              All RPC functions are created with{" "}
+              <code className="text-xs">SECURITY DEFINER</code> and limited to the
+              <code className="text-xs">authenticated</code> role. They
+              execute within your database's security context.
             </p>
           </div>
         </CardContent>
       </Card>
 
-      {/* Dialog de confirmation de suppression */}
+      {/* Delete confirmation dialog */}
       <AlertDialog
         open={!!deletingFunction}
         onOpenChange={() => setDeletingFunction(null)}
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Supprimer la fonction RPC ?</AlertDialogTitle>
+            <AlertDialogTitle>Delete RPC function?</AlertDialogTitle>
             <AlertDialogDescription>
-              Cette action supprimera définitivement la fonction{" "}
-              <code>{deletingFunction}</code> de votre base de données. Les
-              panels utilisant cette fonction ne pourront plus afficher de
-              données.
+              This action will permanently delete the function{" "}
+              <code>{deletingFunction}</code> from your database.
+              Panels using this function will no longer be able to display
+              data.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Annuler</AlertDialogCancel>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={() =>
                 deletingFunction && handleDeleteFunction(deletingFunction)
               }
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Supprimer
+              Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
