@@ -165,8 +165,8 @@ SERVICE_EXISTS=$(gcloud run services list --region=$REGION --format='value(metad
 if [ "$SERVICE_EXISTS" -eq 0 ]; then
     echo -e "${YELLOW}Creating new Cloud Run service...${NC}"
     
-    # Create Cloud Run service
-    gcloud run deploy $SERVICE_NAME \
+    # Build deployment command
+    DEPLOY_CMD="gcloud run deploy $SERVICE_NAME \
         --image=$FULL_IMAGE_NAME \
         --region=$REGION \
         --platform=managed \
@@ -177,9 +177,16 @@ if [ "$SERVICE_EXISTS" -eq 0 ]; then
         --timeout=$TIMEOUT \
         --min-instances=$MIN_INSTANCES \
         --max-instances=$MAX_INSTANCES \
-        --vpc-egress=all-traffic \
         --execution-environment=gen2 \
-        --port=8080
+        --port=8080"
+    
+    # Add VPC connector and egress if configured
+    if [ -n "$VPC_CONNECTOR_NAME" ]; then
+        DEPLOY_CMD="$DEPLOY_CMD --vpc-connector=$VPC_CONNECTOR_NAME --vpc-egress=all-traffic"
+    fi
+    
+    # Execute deployment
+    eval $DEPLOY_CMD
         
     echo -e "${GREEN}Cloud Run service $SERVICE_NAME created successfully${NC}"
 else
