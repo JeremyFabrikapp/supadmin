@@ -30,14 +30,14 @@ export function SQLEditor() {
       <div className="flex flex-1 flex-col gap-4 p-4 overflow-hidden">
         <div className="flex flex-col gap-2 rounded-md border bg-background p-4 shadow-sm">
           <div className="flex items-center justify-between mb-2">
-            <h1 className="text-xl font-bold">Éditeur SQL</h1>
+            <h1 className="text-xl font-bold">SQL Editor</h1>
             <Button onClick={handleRun} disabled={isLoading || !query.trim()}>
               {isLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
                 <Play className="mr-2 h-4 w-4" />
               )}
-              Exécuter (Cmd+Enter)
+              Run (Cmd+Enter)
             </Button>
           </div>
 
@@ -63,8 +63,7 @@ export function SQLEditor() {
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <AlertTriangle className="h-3 w-3 text-yellow-500" />
             <span>
-              Attention : Les requêtes destructives (DROP, TRUNCATE) ne sont pas
-              annulables.
+              Warning: Destructive queries (DROP, TRUNCATE) cannot be undone.
             </span>
           </div>
         </div>
@@ -72,7 +71,7 @@ export function SQLEditor() {
         <div className="flex-1 overflow-hidden rounded-md border bg-background shadow-sm p-4">
           {error ? (
             <div className="rounded-md bg-destructive/10 p-4 text-destructive">
-              <h3 className="font-medium">Erreur</h3>
+              <h3 className="font-medium">Error</h3>
               <pre className="mt-2 whitespace-pre-wrap text-sm">
                 {error.message}
               </pre>

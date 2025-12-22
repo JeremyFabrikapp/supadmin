@@ -9,8 +9,8 @@ import { validatePostgresConnectionAction } from "@/app/actions/validate-postgre
 import { detectConnectionType } from "@supadmin/lib"
 
 /**
- * Composant pour configurer le mot de passe PostgreSQL
- * Nécessaire pour les fonctions RPC qui nécessitent une connexion PostgreSQL directe
+ * Component to configure PostgreSQL password
+ * Required for RPC functions which require a direct PostgreSQL connection
  */
 export function DBPasswordConfig() {
   const { credentials, setCredentials } = useConnectionStore()
@@ -57,7 +57,7 @@ export function DBPasswordConfig() {
     } catch (error) {
       setValidationResult({
         success: false,
-        error: "Erreur lors de la validation",
+        error: "Error during validation",
         details: error instanceof Error ? error.message : String(error),
       })
     } finally {
@@ -70,20 +70,20 @@ export function DBPasswordConfig() {
     try {
       await setCredentials({
         ...credentials,
-        // Préserver l'ancienne valeur si on n'est pas en mode password
-        // Sauvegarder la nouvelle valeur ou undefined si le champ est vide
+        // Preserve old value if not in password mode
+        // Save new value or undefined if field is empty
         dbPassword: useConnectionString
-          ? credentials.dbPassword // Préserver l'ancienne valeur
-          : password || undefined, // Nouvelle valeur ou undefined si vide
-        // Préserver l'ancienne valeur si on n'est pas en mode connectionString
-        // Sauvegarder la nouvelle valeur ou undefined si le champ est vide
+          ? credentials.dbPassword // Preserve old value
+          : password || undefined, // New value or undefined if empty
+        // Preserve old value if not in connectionString mode
+        // Save new value or undefined if field is empty
         dbConnectionString: useConnectionString
-          ? connectionString || undefined // Nouvelle valeur ou undefined si vide
-          : credentials.dbConnectionString, // Préserver l'ancienne valeur
+          ? connectionString || undefined // New value or undefined if empty
+          : credentials.dbConnectionString, // Preserve old value
       })
       setIsEditing(false)
     } catch (error) {
-      console.error("Erreur sauvegarde configuration:", error)
+      console.error("Error saving configuration:", error)
     } finally {
       setIsSaving(false)
     }
@@ -97,9 +97,9 @@ export function DBPasswordConfig() {
     <div className="space-y-4 border p-4 rounded-lg bg-card">
       <div className="flex items-start justify-between">
         <div className="space-y-1">
-          <h3 className="font-medium">Configuration PostgreSQL</h3>
+          <h3 className="font-medium">PostgreSQL Configuration</h3>
           <p className="text-sm text-muted-foreground">
-            Requise pour créer des fonctions RPC pour les panels complexes
+            Required to create RPC functions for complex panels
           </p>
         </div>
         {!isEditing && hasConfig && (
@@ -108,7 +108,7 @@ export function DBPasswordConfig() {
             size="sm"
             onClick={() => setIsEditing(true)}
           >
-            Modifier
+            Edit
           </Button>
         )}
       </div>
@@ -117,7 +117,7 @@ export function DBPasswordConfig() {
         <div className="flex items-center gap-2 p-3 bg-amber-50 border border-amber-200 rounded-md">
           <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
           <p className="text-sm text-amber-800">
-            Configurez la connexion PostgreSQL pour activer les fonctions RPC
+            Configure the PostgreSQL connection to enable RPC functions
           </p>
         </div>
       )}
@@ -139,14 +139,14 @@ export function DBPasswordConfig() {
               htmlFor="useConnectionString"
               className="text-sm font-medium cursor-pointer select-none"
             >
-              Utiliser une chaîne de connexion complète
+              Use a complete connection string
             </label>
           </div>
 
           {useConnectionString ? (
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Chaîne de connexion PostgreSQL
+                PostgreSQL Connection String
               </label>
               <div className="relative">
                 <input
@@ -227,13 +227,13 @@ export function DBPasswordConfig() {
           ) : (
             <div className="space-y-2">
               <label className="text-sm font-medium">
-                Mot de passe PostgreSQL
+                PostgreSQL Password
               </label>
               <div className="relative">
                 <input
                   type={showPassword ? "text" : "password"}
                   className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 pr-10"
-                  placeholder="Entrez le mot de passe PostgreSQL"
+                  placeholder="Enter PostgreSQL password"
                   value={password}
                   onChange={e => {
                     setPassword(e.target.value)
@@ -253,9 +253,8 @@ export function DBPasswordConfig() {
                 </button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Le mot de passe PostgreSQL est différent de votre clé API
-                Supabase. Il est utilisé uniquement pour la création de
-                fonctions RPC.
+                The PostgreSQL password is different from your Supabase API
+                key. It is used only for creating RPC functions.
               </p>
             </div>
           )}
@@ -276,7 +275,7 @@ export function DBPasswordConfig() {
               <div>
                 <p className="font-medium">
                   {validationResult.success
-                    ? "Connexion réussie !"
+                    ? "Connection successful!"
                     : validationResult.error}
                 </p>
                 {validationResult.details && (
@@ -301,7 +300,7 @@ export function DBPasswordConfig() {
                 }}
                 disabled={isSaving || isValidating}
               >
-                Annuler
+                Cancel
               </Button>
             )}
             <Button
@@ -318,7 +317,7 @@ export function DBPasswordConfig() {
               ) : (
                 <CheckCircle2 className="w-4 h-4 mr-2" />
               )}
-              Tester
+              Test
             </Button>
             <Button
               onClick={handleSave}
@@ -329,7 +328,7 @@ export function DBPasswordConfig() {
               }
             >
               <Save className="w-4 h-4 mr-2" />
-              {isSaving ? "Sauvegarde..." : "Sauvegarder"}
+              {isSaving ? "Saving..." : "Save"}
             </Button>
           </div>
         </div>
@@ -340,8 +339,8 @@ export function DBPasswordConfig() {
           <div className="w-2 h-2 bg-green-500 rounded-full" />
           <p className="text-sm text-green-800">
             {hasConnectionString
-              ? "Chaîne de connexion configurée - Fonctions RPC activées"
-              : "Mot de passe configuré - Fonctions RPC activées"}
+              ? "Connection string configured - RPC functions enabled"
+              : "Password configured - RPC functions enabled"}
           </p>
         </div>
       )}

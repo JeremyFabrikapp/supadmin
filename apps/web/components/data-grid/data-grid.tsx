@@ -120,7 +120,7 @@ export function DataGrid({ table }: DataGridProps) {
   }
 
   const handleDeleteRow = async (rowId: string | number) => {
-    if (!confirm("Êtes-vous sûr de vouloir supprimer cette ligne ?")) return
+    if (!confirm("Are you sure you want to delete this row?")) return
 
     const pkCol = table.primaryKeys[0] || "id"
     await deleteRow({ id: rowId, pkColumn: pkCol })
@@ -138,14 +138,14 @@ export function DataGrid({ table }: DataGridProps) {
   if (error) {
     return (
       <div className="p-8 text-center text-red-500 bg-red-50 rounded-lg">
-        <p className="font-bold">Erreur de chargement des données</p>
-        <p>{error instanceof Error ? error.message : "Erreur inconnue"}</p>
+        <p className="font-bold">Error loading data</p>
+        <p>{error instanceof Error ? error.message : "Unknown error"}</p>
         <Button
           variant="outline"
           onClick={() => window.location.reload()}
           className="mt-4"
         >
-          Réessayer
+          Retry
         </Button>
       </div>
     )
@@ -163,14 +163,14 @@ export function DataGrid({ table }: DataGridProps) {
         onSearchChange={setSearchTerm}
       >
         <div className="text-sm text-muted-foreground mr-2">
-          {totalCount} enregistrement{totalCount > 1 ? "s" : ""}
+          {totalCount} record{totalCount > 1 ? "s" : ""}
         </div>
         <Button
           variant="outline"
           size="icon"
           className="h-8 w-8"
           onClick={() => setPageIndex(0)}
-          title="Rafraîchir"
+          title="Refresh"
         >
           <RefreshCw className={`w-4 h-4 ${isLoading ? "animate-spin" : ""}`} />
         </Button>
@@ -182,7 +182,7 @@ export function DataGrid({ table }: DataGridProps) {
           trigger={
             <Button size="sm" className="h-8 gap-2">
               <Plus className="w-4 h-4" />
-              Ajouter
+              Add
             </Button>
           }
         />
@@ -260,7 +260,7 @@ export function DataGrid({ table }: DataGridProps) {
                   colSpan={table.columns.length + 1}
                   className="p-8 text-center text-muted-foreground"
                 >
-                  Aucune donnée trouvée
+                  No data found
                 </td>
               </tr>
             ) : (
@@ -335,7 +335,7 @@ export function DataGrid({ table }: DataGridProps) {
       {/* Pagination */}
       <div className="flex items-center justify-between p-2 border-t bg-background">
         <div className="text-sm text-muted-foreground">
-          Page {pageIndex + 1} sur {Math.max(1, totalPages)}
+          Page {pageIndex + 1} of {Math.max(1, totalPages)}
         </div>
         <div className="flex gap-2">
           <Button

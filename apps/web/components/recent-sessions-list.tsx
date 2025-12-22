@@ -93,7 +93,7 @@ export function RecentSessionsList({
   }
 
   /**
-   * Formate la date de dernière utilisation
+   * Format last used date
    */
   const formatLastUsed = (timestamp: number): string => {
     const now = Date.now()
@@ -102,20 +102,20 @@ export function RecentSessionsList({
     const hours = Math.floor(diff / 3600000)
     const days = Math.floor(diff / 86400000)
 
-    if (minutes < 1) return "À l'instant"
-    if (minutes < 60) return `Il y a ${minutes} min`
-    if (hours < 24) return `Il y a ${hours}h`
-    if (days === 1) return "Hier"
-    if (days < 7) return `Il y a ${days} jours`
+    if (minutes < 1) return "Just now"
+    if (minutes < 60) return `${minutes} min ago`
+    if (hours < 24) return `${hours}h ago`
+    if (days === 1) return "Yesterday"
+    if (days < 7) return `${days} days ago`
 
-    return new Date(timestamp).toLocaleDateString("fr-FR", {
+    return new Date(timestamp).toLocaleDateString("en-US", {
       day: "numeric",
       month: "short",
       year: "numeric",
     })
   }
 
-  // Si pas de sessions, ne rien afficher
+  // If no sessions, render nothing
   if (sessions.length === 0) {
     return null
   }
@@ -125,10 +125,10 @@ export function RecentSessionsList({
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Clock className="h-5 w-5" />
-          Sessions récentes
+          Recent sessions
         </CardTitle>
         <CardDescription>
-          Reconnectez-vous en un clic à vos projets Supabase
+          Reconnect in one click to your Supabase projects
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
@@ -176,7 +176,7 @@ export function RecentSessionsList({
               <div className="flex items-center gap-2 flex-shrink-0">
                 {isConnectingToThis ? (
                   <div className="px-4 py-1.5 text-xs text-primary">
-                    Connexion...
+                    Connecting...
                   </div>
                 ) : (
                   <>
@@ -196,7 +196,7 @@ export function RecentSessionsList({
         })}
 
         <div className="pt-2 text-xs text-muted-foreground text-center">
-          Vos credentials sont stockés localement et chiffrés
+          Your credentials are stored locally and encrypted
         </div>
       </CardContent>
     </Card>

@@ -153,7 +153,7 @@ export default function UsersPage() {
                       <th className="text-left p-3 font-medium">ID</th>
                       <th className="text-left p-3 font-medium">Email</th>
                       <th className="text-left p-3 font-medium">Téléphone</th>
-                      <th className="text-left p-3 font-medium">Créé le</th>
+                      <th className="text-left p-3 font-medium">Created at</th>
                       <th className="text-left p-3 font-medium">
                         Dernière connexion
                       </th>
@@ -174,7 +174,7 @@ export default function UsersPage() {
                             size="icon"
                             className="h-8 w-8 text-gray-500 hover:text-gray-700"
                             onClick={() => setSelectedUser(user)}
-                            title="Voir les détails"
+                            title="View details"
                           >
                             <Eye className="h-4 w-4" />
                           </Button>
@@ -254,7 +254,7 @@ export default function UsersPage() {
       >
         <SheetContent className="w-full sm:max-w-md overflow-y-auto">
           <SheetHeader className="pb-4 border-b">
-            <SheetTitle>Détails utilisateur</SheetTitle>
+            <SheetTitle>User details</SheetTitle>
             <SheetDescription>
               Informations complètes sur l'utilisateur
             </SheetDescription>

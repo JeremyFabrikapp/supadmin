@@ -119,7 +119,7 @@ export function CellEditor({
           <button
             className="p-1 hover:bg-muted rounded text-muted-foreground"
             onClick={() => setIsMarkdownEditorOpen(true)}
-            title="Ouvrir l'éditeur"
+            title="Open editor"
             tabIndex={-1}
           >
             <Maximize2 className="w-4 h-4" />
@@ -137,7 +137,7 @@ export function CellEditor({
             setInternalValue(newValue)
             // Optionally auto-save?
           }}
-          title={`Éditer ${column.name}`}
+          title={`Edit ${column.name}`}
         />
       </div>
     )
@@ -154,7 +154,7 @@ export function CellEditor({
           onClick={handleSave}
           disabled={isSaving}
           className="p-1 hover:bg-muted rounded text-green-600"
-          title="Sauvegarder (Entrée)"
+          title="Save (Enter)"
         >
           <Check className="w-4 h-4" />
         </button>
@@ -162,7 +162,7 @@ export function CellEditor({
           onClick={onCancel}
           disabled={isSaving}
           className="p-1 hover:bg-muted rounded text-red-600"
-          title="Annuler (Echap)"
+          title="Cancel (Esc)"
         >
           <X className="w-4 h-4" />
         </button>
