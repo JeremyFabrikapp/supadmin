@@ -19,10 +19,10 @@ interface RlsStatusIndicatorProps {
 }
 
 /**
- * Indicateur visuel du statut RLS d'une vue
- * - Lock (vert): RLS activé avec politiques et security_invoker=true
- * - Warning (jaune): RLS activé mais pas de politiques ou security_invoker=false
- * - Unlock (rouge): RLS non activé
+ * Visual indicator of the RLS status of a view
+ * - Lock (green): RLS enabled with policies and security_invoker=true
+ * - Warning (yellow): RLS enabled but no policies or security_invoker=false
+ * - Unlock (red): RLS not enabled
  */
 export function RlsStatusIndicator({
   rlsEnabled,
@@ -31,17 +31,17 @@ export function RlsStatusIndicator({
   securityInvoker,
   className,
 }: RlsStatusIndicatorProps) {
-  // Déterminer le statut et la configuration visuelle
+  // Determine status and visual configuration
   const getStatusConfig = () => {
     if (!rlsEnabled) {
       return {
         variant: "destructive" as const,
         icon: Unlock,
-        label: "RLS Inactif",
-        tooltipTitle: "RLS non activé",
+        label: "RLS Inactive",
+        tooltipTitle: "RLS not enabled",
         tooltipDetails: [
-          "Row Level Security n'est pas activé sur cette vue",
-          "Les données sont accessibles sans restriction",
+          "Row Level Security is not enabled on this view",
+          "Data is accessible without restriction",
         ],
         iconColor: "text-red-600 dark:text-red-400",
       }
@@ -51,14 +51,14 @@ export function RlsStatusIndicator({
       return {
         variant: "warning" as const,
         icon: AlertTriangle,
-        label: "RLS Partiel",
-        tooltipTitle: "RLS activé avec avertissements",
+        label: "RLS Partial",
+        tooltipTitle: "RLS enabled with warnings",
         tooltipDetails: [
-          policyCount === 0 ? "Aucune politique définie" : undefined,
+          policyCount === 0 ? "No policy defined" : undefined,
           !securityInvoker
-            ? "security_invoker=false (utilise les permissions du propriétaire)"
+            ? "security_invoker=false (uses owner permissions)"
             : undefined,
-          rlsForced ? "RLS forcé (relforcerowsecurity)" : undefined,
+          rlsForced ? "RLS forced (relforcerowsecurity)" : undefined,
         ].filter(Boolean) as string[],
         iconColor: "text-amber-600 dark:text-amber-400",
       }
@@ -67,12 +67,12 @@ export function RlsStatusIndicator({
     return {
       variant: "success" as const,
       icon: Lock,
-      label: "RLS Sécurisé",
-      tooltipTitle: "RLS correctement configuré",
+      label: "RLS Secured",
+      tooltipTitle: "RLS correctly configured",
       tooltipDetails: [
-        `${policyCount} politique${policyCount > 1 ? "s" : ""} active${policyCount > 1 ? "s" : ""}`,
-        "security_invoker=true (permissions de l'utilisateur)",
-        rlsForced ? "RLS forcé (relforcerowsecurity)" : undefined,
+        `${policyCount} active polic${policyCount > 1 ? "ies" : "y"}`,
+        "security_invoker=true (user permissions)",
+        rlsForced ? "RLS forced (relforcerowsecurity)" : undefined,
       ].filter(Boolean) as string[],
       iconColor: "text-green-600 dark:text-green-400",
     }
@@ -117,7 +117,7 @@ export function RlsStatusIndicator({
 }
 
 /**
- * Version compacte avec icône seule
+ * Compact version with icon only
  */
 export function RlsStatusIndicatorCompact({
   rlsEnabled,
@@ -132,7 +132,7 @@ export function RlsStatusIndicatorCompact({
       return {
         icon: Unlock,
         iconColor: "text-red-600 dark:text-red-400",
-        tooltip: "RLS non activé",
+        tooltip: "RLS not enabled",
       }
     }
 
@@ -140,14 +140,14 @@ export function RlsStatusIndicatorCompact({
       return {
         icon: AlertTriangle,
         iconColor: "text-amber-600 dark:text-amber-400",
-        tooltip: "RLS activé avec avertissements",
+        tooltip: "RLS enabled with warnings",
       }
     }
 
     return {
       icon: Lock,
       iconColor: "text-green-600 dark:text-green-400",
-      tooltip: "RLS correctement configuré",
+      tooltip: "RLS correctly configured",
     }
   }
 
@@ -166,7 +166,7 @@ export function RlsStatusIndicatorCompact({
             <p className="text-xs font-semibold">{tooltip}</p>
             {policiesSql && (
               <div className="mt-2 pt-2 border-t border-border">
-                <p className="text-xs font-semibold mb-1">Politiques RLS :</p>
+                <p className="text-xs font-semibold mb-1">RLS Policies:</p>
                 <pre className="text-[10px] bg-muted p-2 rounded overflow-x-auto max-h-60">
                   <code>{policiesSql}</code>
                 </pre>

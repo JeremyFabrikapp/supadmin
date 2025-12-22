@@ -60,33 +60,33 @@ export function ViewDemoModal({
     )
 
     if (viewsToCreate.length === 0) {
-      toast.error("Aucune vue sélectionnée")
+      toast.error("No view selected")
       return
     }
 
     createViews(viewsToCreate, {
       onSuccess: data => {
         if (data.created.length > 0) {
-          toast.success(`${data.created.length} vue(s) créée(s) avec succès`, {
+          toast.success(`${data.created.length} view(s) created successfully`, {
             description:
               data.failed.length > 0
-                ? `${data.failed.length} vue(s) ont échoué`
+                ? `${data.failed.length} view(s) failed`
                 : undefined,
           })
         } else {
-          toast.error("Aucune vue n'a pu être créée")
+          toast.error("No view could be created")
         }
 
         if (data.errors.length > 0) {
           data.errors.forEach(err => {
-            console.error(`Erreur pour ${err.view}:`, err.error)
+            console.error(`Error for ${err.view}:`, err.error)
           })
         }
 
         onSuccess()
       },
       onError: error => {
-        toast.error("Erreur lors de la création des vues", {
+        toast.error("Error during view creation", {
           description: error.message,
         })
       },
@@ -97,22 +97,21 @@ export function ViewDemoModal({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-3xl max-h-[80vh]">
         <DialogHeader>
-          <DialogTitle>Charger des vues de démonstration</DialogTitle>
+          <DialogTitle>Load Demo Views</DialogTitle>
           <DialogDescription>
-            Sélectionnez les vues SQL que vous souhaitez créer. Ces vues
-            simplifient l'accès aux données complexes et fonctionnent
-            parfaitement avec l'API REST de Supabase.
+            Select the SQL views you want to create. These views simplify access
+            to complex data and work perfectly with the Supabase REST API.
           </DialogDescription>
         </DialogHeader>
 
         <div className="flex items-center justify-between py-2">
           <Button variant="outline" size="sm" onClick={handleSelectAll}>
             {selectedViews.length === DEMO_VIEWS.length
-              ? "Tout désélectionner"
-              : "Tout sélectionner"}
+              ? "Deselect all"
+              : "Select all"}
           </Button>
           <span className="text-sm text-muted-foreground">
-            {selectedViews.length} / {DEMO_VIEWS.length} sélectionnée(s)
+            {selectedViews.length} / {DEMO_VIEWS.length} selected
           </span>
         </div>
 
@@ -142,7 +141,7 @@ export function ViewDemoModal({
                     </p>
                     <AccordionTrigger className="hover:no-underline pt-2">
                       <span className="text-xs text-blue-600 hover:text-blue-700">
-                        Voir le SQL
+                        View SQL
                       </span>
                     </AccordionTrigger>
                   </div>
@@ -159,7 +158,7 @@ export function ViewDemoModal({
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={isPending}>
-            Annuler
+            Cancel
           </Button>
           <Button
             onClick={handleLoadViews}
@@ -168,12 +167,12 @@ export function ViewDemoModal({
             {isPending ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Création en cours...
+                Creating...
               </>
             ) : (
               <>
                 <Eye className="mr-2 h-4 w-4" />
-                Créer {selectedViews.length} vue(s)
+                Create {selectedViews.length} view(s)
               </>
             )}
           </Button>

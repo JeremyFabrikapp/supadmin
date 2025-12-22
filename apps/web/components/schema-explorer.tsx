@@ -25,9 +25,9 @@ export function SchemaExplorer() {
   if (error) {
     return (
       <div className="p-4 text-red-500 bg-red-50 rounded-md">
-        <p className="font-medium">Erreur de chargement du schéma</p>
+        <p className="font-medium">Error loading schema</p>
         <p className="text-sm">
-          {error instanceof Error ? error.message : "Une erreur est survenue"}
+          {error instanceof Error ? error.message : "An error occurred"}
         </p>
       </div>
     )
@@ -36,7 +36,7 @@ export function SchemaExplorer() {
   if (!schema || schema.tables.length === 0) {
     return (
       <div className="p-4 text-center text-muted-foreground">
-        Aucune table trouvée
+        No tables found
       </div>
     )
   }
@@ -121,7 +121,7 @@ export function SchemaExplorer() {
                   <thead className="bg-muted/50 sticky top-0 z-10">
                     <tr>
                       <th className="text-left p-3 font-medium border-b">
-                        Colonne
+                        Column
                       </th>
                       <th className="text-left p-3 font-medium border-b">
                         Type
@@ -130,7 +130,7 @@ export function SchemaExplorer() {
                         Nullable
                       </th>
                       <th className="text-left p-3 font-medium border-b">
-                        Défaut
+                        Default
                       </th>
                       <th className="text-left p-3 font-medium border-b">
                         Description
@@ -191,7 +191,7 @@ export function SchemaExplorer() {
           <div className="h-full flex items-center justify-center text-muted-foreground bg-muted/10 rounded-lg border-2 border-dashed">
             <div className="text-center">
               <Type className="w-10 h-10 mx-auto mb-2 opacity-50" />
-              <p>Sélectionnez une table pour voir sa structure</p>
+              <p>Select a table to view its structure</p>
             </div>
           </div>
         )}

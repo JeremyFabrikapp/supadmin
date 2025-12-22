@@ -44,7 +44,7 @@ export function Sidebar() {
     { href: "/dashboard", icon: Database, label: "Tables" },
     { href: "/dashboard/views", icon: Eye, label: "Views" },
     { href: "/dashboard/sql-editor", icon: Terminal, label: "SQL Editor" },
-    { href: "/dashboard/users", icon: Users, label: "Utilisateurs" },
+    { href: "/dashboard/users", icon: Users, label: "Users" },
     { href: "/dashboard/migrations", icon: FileCode, label: "Migrations" },
     { href: "/dashboard/panels", icon: LayoutDashboard, label: "Panels" },
     {
@@ -52,7 +52,7 @@ export function Sidebar() {
       icon: FolderOpen,
       label: "Data Sources",
     },
-    { href: "/dashboard/settings", icon: Settings, label: "Paramètres" },
+    { href: "/dashboard/settings", icon: Settings, label: "Settings" },
   ]
 
   return (
@@ -108,10 +108,10 @@ export function Sidebar() {
             isCollapsed ? "justify-center px-2" : "px-4"
           )}
           onClick={handleDisconnect}
-          title={isCollapsed ? "Déconnexion" : undefined}
+          title={isCollapsed ? "Logout" : undefined}
         >
           <LogOut className={cn("h-4 w-4", !isCollapsed && "mr-2")} />
-          {!isCollapsed && <span>Déconnexion</span>}
+          {!isCollapsed && <span>Logout</span>}
         </Button>
 
         {!isCollapsed && (

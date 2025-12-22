@@ -12,10 +12,10 @@ interface RpcStatusBadgeProps {
 }
 
 /**
- * Badge visuel indiquant le statut d'une fonction RPC
- * - created: Fonction active et prête
- * - pending: Fonction pas encore créée
- * - outdated: Fonction existe mais requête modifiée (hash différent)
+ * Visual badge indicating the status of an RPC function
+ * - created: Function active and ready
+ * - pending: Function not yet created
+ * - outdated: Function exists but query modified (different hash)
  */
 export function RpcStatusBadge({
   status,
@@ -28,21 +28,21 @@ export function RpcStatusBadge({
       icon: CheckCircle2,
       label: "RPC Active",
       description: functionName
-        ? `Fonction ${functionName} active`
-        : "Fonction RPC active",
+        ? `Function ${functionName} active`
+        : "RPC function active",
     },
     pending: {
       variant: "warning" as const,
       icon: Clock,
-      label: "RPC Requise",
-      description: "Fonction RPC à créer pour cette requête complexe",
+      label: "RPC Required",
+      description: "RPC function to be created for this complex query",
     },
     outdated: {
       variant: "destructive" as const,
       icon: AlertCircle,
-      label: "RPC Obsolète",
+      label: "RPC Outdated",
       description:
-        "La requête a été modifiée, la fonction doit être mise à jour",
+        "The query has been modified, the function must be updated",
     },
   }
 
@@ -62,7 +62,7 @@ export function RpcStatusBadge({
 }
 
 /**
- * Version compacte du badge sans description
+ * Compact version of the badge without description
  */
 export function RpcStatusBadgeCompact({
   status,
@@ -77,12 +77,12 @@ export function RpcStatusBadgeCompact({
     pending: {
       variant: "warning" as const,
       icon: Clock,
-      label: "Requise",
+      label: "Required",
     },
     outdated: {
       variant: "destructive" as const,
       icon: AlertCircle,
-      label: "Obsolète",
+      label: "Outdated",
     },
   }
 

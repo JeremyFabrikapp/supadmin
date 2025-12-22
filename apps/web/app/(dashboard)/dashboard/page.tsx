@@ -24,12 +24,12 @@ export default function DashboardPage() {
       <div className="flex h-full flex-col items-center justify-center gap-4">
         <div className="flex items-center gap-2 text-destructive">
           <AlertCircle className="h-6 w-6" />
-          <h2 className="text-lg font-semibold">Erreur de chargement</h2>
+          <h2 className="text-lg font-semibold">Loading Error</h2>
         </div>
         <p className="text-muted-foreground">
-          Impossible de charger le schéma de la base de données.
+          Unable to load database schema.
         </p>
-        <Button onClick={() => refetch()}>Réessayer</Button>
+        <Button onClick={() => refetch()}>Retry</Button>
       </div>
     )
   }
@@ -41,11 +41,10 @@ export default function DashboardPage() {
           <Database className="h-8 w-8 text-muted-foreground" />
         </div>
         <h2 className="text-lg font-semibold text-foreground mb-1">
-          Sélectionnez une table
+          Select a table
         </h2>
         <p className="text-sm max-w-sm">
-          Utilisez le menu latéral pour naviguer entre les tables de votre base
-          de données.
+          Use the side menu to navigate between your database tables.
         </p>
       </div>
     )
@@ -58,10 +57,10 @@ export default function DashboardPage() {
       <div className="flex h-full flex-col items-center justify-center gap-4">
         <div className="flex items-center gap-2 text-muted-foreground">
           <AlertCircle className="h-6 w-6" />
-          <h2 className="text-lg font-semibold">Table introuvable</h2>
+          <h2 className="text-lg font-semibold">Table not found</h2>
         </div>
         <p className="text-muted-foreground">
-          La table "{tableName}" n'existe pas dans le schéma actuel.
+          Table "{tableName}" does not exist in the current schema.
         </p>
       </div>
     )

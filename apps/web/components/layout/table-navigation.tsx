@@ -40,7 +40,7 @@ export function TableNavigation() {
             size="icon"
             className="h-6 w-6"
             onClick={() => refetch()}
-            title="Rafraîchir"
+            title="Refresh"
           >
             <RefreshCw className={cn("h-3 w-3", isLoading && "animate-spin")} />
           </Button>
@@ -48,7 +48,7 @@ export function TableNavigation() {
         <div className="relative">
           <Search className="absolute left-2 top-2.5 h-3 w-3 text-muted-foreground" />
           <Input
-            placeholder="Rechercher..."
+            placeholder="Search..."
             className="h-8 pl-8 text-xs"
             value={search}
             onChange={e => setSearch(e.target.value)}
@@ -59,23 +59,23 @@ export function TableNavigation() {
       <div className="flex-1 overflow-y-auto p-2">
         {isLoading && (
           <div className="p-4 text-center text-xs text-muted-foreground">
-            Chargement...
+            Loading...
           </div>
         )}
 
         {error && (
           <div className="flex flex-col items-center gap-2 p-4 text-center text-xs text-destructive">
             <AlertCircle className="h-4 w-4" />
-            <span>Erreur de chargement</span>
+            <span>Error loading tables</span>
             <Button variant="outline" size="sm" onClick={() => refetch()}>
-              Réessayer
+              Retry
             </Button>
           </div>
         )}
 
         {!isLoading && !error && filteredTables.length === 0 && (
           <div className="p-4 text-center text-xs text-muted-foreground">
-            Aucune table trouvée
+            No tables found
           </div>
         )}
 

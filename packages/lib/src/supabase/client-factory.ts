@@ -1,5 +1,5 @@
 /**
- * Factory pour créer des instances du client Supabase
+ * Factory to create Supabase client instances
  */
 
 import { createClient, SupabaseClient } from "@supabase/supabase-js"
@@ -10,24 +10,24 @@ import type {
 import { validateCredentials, isServiceRoleKey } from "../utils/validators"
 
 /**
- * Instance globale du client Supabase
- * Permet de réutiliser le même client à travers l'application
+ * Global Supabase client instance
+ * Allows reusing the same client across the application
  */
 let supabaseClient: SupabaseClient | null = null
 
 /**
- * Crée une instance du client Supabase avec les credentials fournis
- * @param credentials - URL et clé API Supabase
- * @returns Instance du client Supabase
- * @throws Error si les credentials sont invalides
+ * Creates a Supabase client instance with the provided credentials
+ * @param credentials - Supabase URL and API key
+ * @returns Supabase client instance
+ * @throws Error if credentials are invalid
  */
 export function createSupabaseClient(
   credentials: SupabaseCredentials
 ): SupabaseClient {
-  // Valide les credentials avant de créer le client
+  // Validate credentials before creating the client
   const validation = validateCredentials(credentials.url, credentials.apiKey)
   if (!validation.isValid) {
-    throw new Error(validation.error || "Credentials invalides")
+    throw new Error(validation.error || "Invalid credentials")
   }
 
   try {
@@ -36,54 +36,54 @@ export function createSupabaseClient(
       .replace(/[^a-zA-Z0-9]/g, "")
       .slice(0, 16)
 
-    // Crée le client Supabase
+    // Create the Supabase client
     const client = createClient(credentials.url, credentials.apiKey, {
       auth: {
-        persistSession: false, // Pas de session auth pour ce dashboard
+        persistSession: false, // No auth session for this dashboard
         storageKey: `sb-${urlHash}-auth-token`, // Unique storage key per connection
         autoRefreshToken: false,
         detectSessionInUrl: false,
       },
       db: {
-        schema: "public", // Schéma par défaut
+        schema: "public", // Default schema
       },
     })
 
-    // Stocke l'instance globale
+    // Store the global instance
     supabaseClient = client
 
     return client
   } catch (error) {
     throw new Error(
-      `Échec de la création du client Supabase: ${error instanceof Error ? error.message : "Erreur inconnue"}`
+      `Failed to create Supabase client: ${error instanceof Error ? error.message : "Unknown error"}`
     )
   }
 }
 
 /**
- * Récupère l'instance actuelle du client Supabase
- * @returns Instance du client ou null si non initialisé
+ * Retrieves the current Supabase client instance
+ * @returns Client instance or null if not initialized
  */
 export function getSupabaseClient(): SupabaseClient | null {
   return supabaseClient
 }
 
 /**
- * Teste la connexion à Supabase avec les credentials fournis
- * @param credentials - URL et clé API Supabase
- * @returns Résultat de validation avec message d'erreur si échec
+ * Tests the connection to Supabase with the provided credentials
+ * @param credentials - Supabase URL and API key
+ * @returns Validation result with error message if failed
  */
 export async function testConnection(
   credentials: SupabaseCredentials
 ): Promise<ValidationResult> {
   try {
-    // Déterminer le type de clé
+    // Determine key type
     const keyType = isServiceRoleKey(credentials.apiKey)
       ? "service_role"
       : "anon"
 
-    // Tester avec l'endpoint OpenAPI de Supabase
-    // Cette méthode fonctionne avec tous les types de clés (anon et service_role)
+    // Test with Supabase OpenAPI endpoint
+    // This method works with all key types (anon and service_role)
     const baseUrl = credentials.url.replace(/\/$/, "")
     const response = await fetch(`${baseUrl}/rest/v1/`, {
       method: "GET",
@@ -94,25 +94,25 @@ export async function testConnection(
     })
 
     if (!response.ok) {
-      // Erreur HTTP (401, 403, 404, etc.)
+      // HTTP Error (401, 403, 404, etc.)
       console.error("Supabase connection error:", response.statusText)
       return {
         isValid: false,
-        error: `Échec de connexion: ${response.statusText} (${response.status})`,
+        error: `Connection failed: ${response.statusText} (${response.status})`,
       }
     }
 
-    // Vérifier que la réponse contient bien un JSON valide
-    // Supabase peut retourner différents Content-Types (application/json, application/vnd.pgrst.object+json, etc.)
+    // Verify that the response contains valid JSON
+    // Supabase can return different Content-Types (application/json, application/vnd.pgrst.object+json, etc.)
     try {
       const data = await response.json()
 
-      // Vérifier que c'est bien une spec OpenAPI valide
+      // Verify that it is a valid OpenAPI spec
       if (!data || typeof data !== "object" || !data.swagger) {
         return {
           isValid: false,
           error:
-            "Réponse invalide du serveur Supabase (format OpenAPI non reconnu)",
+            "Invalid response from Supabase server (OpenAPI format not recognized)",
         }
       }
 
@@ -123,21 +123,21 @@ export async function testConnection(
     } catch (parseError) {
       return {
         isValid: false,
-        error: "Impossible de parser la réponse JSON",
+        error: "Unable to parse JSON response",
       }
     }
   } catch (error) {
     console.error("Connection test exception:", error)
     return {
       isValid: false,
-      error: `Impossible de se connecter: ${error instanceof Error ? error.message : "Erreur inconnue"}`,
+      error: `Unable to connect: ${error instanceof Error ? error.message : "Unknown error"}`,
     }
   }
 }
 
 /**
- * Réinitialise le client Supabase
- * Utile lors de la déconnexion
+ * Resets the Supabase client
+ * Useful during logout
  */
 export function resetSupabaseClient(): void {
   supabaseClient = null

@@ -11,23 +11,23 @@ export function SecurityWarning({
 }: SecurityWarningProps) {
   const warnings = {
     "service-role": {
-      title: "Service Role Key détectée",
+      title: "Admin Mode enabled",
       message:
-        "Vous utilisez une clé 'service_role' qui contourne toutes les règles RLS. Assurez-vous de ne jamais partager cette clé.",
-      color: "bg-amber-50 text-amber-800 border-amber-200",
+        "Full access to your database (RLS disabled). Keep this tool on your local machine only.",
+      color: "bg-blue-50 text-blue-800 border-blue-200",
       icon: ShieldAlert,
     },
     "weak-key": {
-      title: "Clé potentiellement faible",
+      title: "Potentially weak key",
       message:
-        "Votre clé API ne semble pas suivre le format standard Supabase. Vérifiez qu'elle est correcte.",
+        "Your API key does not seem to follow the standard Supabase format. Please verify it is correct.",
       color: "bg-yellow-50 text-yellow-800 border-yellow-200",
       icon: AlertTriangle,
     },
     http: {
-      title: "Connexion non sécurisée",
+      title: "Insecure connection",
       message:
-        "Vous n'utilisez pas HTTPS. Vos credentials peuvent être interceptés.",
+        "You are not using HTTPS. Your credentials could be intercepted.",
       color: "bg-red-50 text-red-800 border-red-200",
       icon: ShieldAlert,
     },

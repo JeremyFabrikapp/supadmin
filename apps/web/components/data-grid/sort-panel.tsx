@@ -54,7 +54,7 @@ export function SortPanel({ table, sort, onSortChange }: SortPanelProps) {
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className="h-8 border-dashed">
           <ArrowUpDown className="mr-2 h-4 w-4" />
-          Trier
+          Sort
           {sort && (
             <Badge
               variant="secondary"
@@ -67,17 +67,17 @@ export function SortPanel({ table, sort, onSortChange }: SortPanelProps) {
       </PopoverTrigger>
       <PopoverContent className="w-[400px] p-4" align="start">
         <div className="space-y-4">
-          <h4 className="font-medium leading-none">Tri</h4>
+          <h4 className="font-medium leading-none">Sort</h4>
           <div className="space-y-2">
             {!sort ? (
               <p className="text-sm text-muted-foreground text-center py-4">
-                Aucun tri actif
+                No active sort
               </p>
             ) : (
               <div className="flex items-center gap-2">
                 <Select value={sort.column} onValueChange={handleColumnChange}>
                   <SelectTrigger className="w-[180px] h-8 text-xs">
-                    <SelectValue placeholder="Colonne" />
+                    <SelectValue placeholder="Column" />
                   </SelectTrigger>
                   <SelectContent>
                     {table.columns.map(col => (
@@ -98,8 +98,8 @@ export function SortPanel({ table, sort, onSortChange }: SortPanelProps) {
                     <SelectValue placeholder="Direction" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="asc">Croissant</SelectItem>
-                    <SelectItem value="desc">Décroissant</SelectItem>
+                    <SelectItem value="asc">Ascending</SelectItem>
+                    <SelectItem value="desc">Descending</SelectItem>
                   </SelectContent>
                 </Select>
 
@@ -121,7 +121,7 @@ export function SortPanel({ table, sort, onSortChange }: SortPanelProps) {
               className="w-full"
               onClick={handleCreateSort}
             >
-              <Plus className="mr-2 h-4 w-4" /> Ajouter un tri
+              <Plus className="mr-2 h-4 w-4" /> Add sort
             </Button>
           )}
         </div>

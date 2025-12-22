@@ -113,10 +113,10 @@ export function useTableData({
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["table-data", tableName] })
-      toast.success("Enregistrement créé avec succès")
+      toast.success("Record created successfully")
     },
     onError: (error: any) => {
-      toast.error(`Erreur de création: ${error.message}`)
+      toast.error(`Creation error: ${error.message}`)
     },
   })
 
@@ -145,10 +145,10 @@ export function useTableData({
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["table-data", tableName] })
-      toast.success("Enregistrement mis à jour")
+      toast.success("Record updated")
     },
     onError: (error: any) => {
-      toast.error(`Erreur de mise à jour: ${error.message}`)
+      toast.error(`Update error: ${error.message}`)
     },
   })
 
@@ -170,10 +170,10 @@ export function useTableData({
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["table-data", tableName] })
-      toast.success("Enregistrement supprimé")
+      toast.success("Record deleted")
     },
     onError: (error: any) => {
-      toast.error(`Erreur de suppression: ${error.message}`)
+      toast.error(`Deletion error: ${error.message}`)
     },
   })
 

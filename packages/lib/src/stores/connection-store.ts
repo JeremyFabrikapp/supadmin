@@ -19,13 +19,13 @@ import {
 import { SessionExpiredError } from "../errors/auth-errors"
 import { useSessionsStore } from "./sessions-store"
 
-// Clé pour le localStorage
+// Key for localStorage
 const STORAGE_KEY = "supabase_credentials"
-// Timeout de session par défaut : 30 minutes en ms
+// Default session timeout: 30 minutes in ms
 export const DEFAULT_SESSION_TIMEOUT = 30 * 60 * 1000
 
 /**
- * Encode les données en base64 (sécurité basique)
+ * Encodes data in base64 (basic security)
  */
 /**
  * Encodes sensitive data to base64 (basic obfuscation, not encryption).
@@ -42,7 +42,7 @@ function encodeData(data: StoredCredentials): string {
 }
 
 /**
- * Decode les données depuis base64
+ * Decodes data from base64
  */
 function decodeData(encoded: string): StoredCredentials | null {
   try {
@@ -53,7 +53,7 @@ function decodeData(encoded: string): StoredCredentials | null {
 }
 
 /**
- * Charge les credentials depuis le localStorage
+ * Loads credentials from localStorage
  */
 /**
  * Retrieves credentials from localStorage.
@@ -73,13 +73,13 @@ function loadCredentialsFromStorage(): StoredCredentials | null {
 
     return decodeData(stored)
   } catch (error) {
-    console.error("Erreur lors du chargement des credentials:", error)
+    console.error("Error loading credentials:", error)
     return null
   }
 }
 
 /**
- * Sauvegarde les credentials dans le localStorage
+ * Saves credentials to localStorage
  */
 /**
  * Saves credentials to localStorage.
@@ -92,7 +92,7 @@ function saveCredentialsToStorage(credentials: SupabaseCredentials): void {
     return
   }
 
-  // Ne pas sauvegarder si "Remember me" n'est pas coché
+  // Do not save if "Remember me" is not checked
   if (!credentials.rememberMe) {
     return
   }
@@ -104,12 +104,12 @@ function saveCredentialsToStorage(credentials: SupabaseCredentials): void {
     }
     localStorage.setItem(STORAGE_KEY, encodeData(dataToStore))
   } catch (error) {
-    console.error("Erreur lors de la sauvegarde des credentials:", error)
+    console.error("Error saving credentials:", error)
   }
 }
 
 /**
- * Supprime les credentials du localStorage
+ * Removes credentials from localStorage
  */
 function removeCredentialsFromStorage(): void {
   if (typeof window === "undefined") {
@@ -119,12 +119,12 @@ function removeCredentialsFromStorage(): void {
   try {
     localStorage.removeItem(STORAGE_KEY)
   } catch (error) {
-    console.error("Erreur lors de la suppression des credentials:", error)
+    console.error("Error removing credentials:", error)
   }
 }
 
 /**
- * Store Zustand pour la gestion de la connexion
+ * Zustand store for connection management
  */
 export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   credentials: null,
@@ -135,7 +135,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   isLoading: false,
 
   /**
-   * Définit les credentials et initialise le client Supabase
+   * Sets credentials and initializes the Supabase client
    */
   /**
    * Sets new credentials, validates the connection, and initializes the Supabase client.
@@ -147,29 +147,29 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
     set({ isLoading: true, error: null })
 
     try {
-      // Teste la connexion avant de sauvegarder
+      // Test connection before saving
       const testResult = await testConnection(credentials)
 
       if (!testResult.isValid) {
         set({
-          error: testResult.error || "Connexion échouée",
+          error: testResult.error || "Connection failed",
           isLoading: false,
           isConnected: false,
         })
         return
       }
 
-      // Stocker le type de clé détecté
+      // Store detected key type
       credentials.keyType = testResult.keyType
 
-      // Crée le client Supabase
+      // Create Supabase client
       createSupabaseClient(credentials)
 
-      // Sauvegarde dans le localStorage si demandé
+      // Save to localStorage if requested
       if (credentials.rememberMe) {
         saveCredentialsToStorage(credentials)
       } else {
-        // S'assurer de nettoyer le storage si l'utilisateur se reconnecte sans "remember me"
+        // Ensure storage is cleared if user reconnects without "remember me"
         removeCredentialsFromStorage()
       }
 
@@ -180,17 +180,17 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
         isLoading: false,
       })
 
-      // Sauvegarder la session si rememberMe est activé
+      // Save session if rememberMe is enabled
       if (credentials.rememberMe) {
         const { saveSession } = useSessionsStore.getState()
-        // Générer un nom par défaut basé sur l'URL
+        // Generate a default name based on the URL
         const defaultName = (() => {
           try {
             const urlObj = new URL(credentials.url)
             const projectRef = urlObj.hostname.split(".")[0]
-            return `Projet ${projectRef}`
+            return `Project ${projectRef}`
           } catch {
-            return "Nouvelle connexion"
+            return "New connection"
           }
         })()
 
@@ -198,7 +198,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
       }
     } catch (error) {
       set({
-        error: error instanceof Error ? error.message : "Erreur de connexion",
+        error: error instanceof Error ? error.message : "Connection error",
         isLoading: false,
         isConnected: false,
       })
@@ -206,20 +206,20 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   },
 
   /**
-   * Authentifie l'utilisateur avec email/password (mode anon key uniquement)
+   * Authenticates the user with email/password (anon key mode only)
    */
   login: async (email: string, password: string) => {
     const { credentials } = get()
 
     if (!credentials) {
-      set({ error: "Aucune connexion établie" })
+      set({ error: "No connection established" })
       return
     }
 
-    // Ne permettre le login que si on utilise une anon key
+    // Only allow login if using an anon key
     if (credentials.keyType === "service_role") {
       set({
-        error: "L'authentification n'est pas nécessaire en mode service_role",
+        error: "Authentication is not necessary in service_role mode",
       })
       return
     }
@@ -227,7 +227,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
     set({ isLoading: true, error: null })
 
     try {
-      // Créer un client Supabase pour l'authentification
+      // Create a Supabase client for authentication
       const authClient = createClient(credentials.url, credentials.apiKey)
 
       const { data, error } = await authClient.auth.signInWithPassword({
@@ -237,7 +237,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
 
       if (error) {
         set({
-          error: `Erreur d'authentification: ${error.message}`,
+          error: `Authentication error: ${error.message}`,
           isLoading: false,
         })
         return
@@ -245,13 +245,13 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
 
       if (!data.session) {
         set({
-          error: "Impossible d'obtenir la session",
+          error: "Unable to obtain session",
           isLoading: false,
         })
         return
       }
 
-      // Stocker les credentials d'authentification
+      // Store authentication credentials
       const authCreds: AuthCredentials = {
         email,
         accessToken: data.session.access_token,
@@ -264,7 +264,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
         error: null,
       })
 
-      // Mettre à jour le localStorage si rememberMe est actif
+      // Update localStorage if rememberMe is active
       if (credentials.rememberMe) {
         const stored = loadCredentialsFromStorage()
         if (stored) {
@@ -275,14 +275,14 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
     } catch (error) {
       set({
         error:
-          error instanceof Error ? error.message : "Erreur d'authentification",
+          error instanceof Error ? error.message : "Authentication error",
         isLoading: false,
       })
     }
   },
 
   /**
-   * Déconnecte l'utilisateur authentifié (garde la connexion DB)
+   * Logs out the authenticated user (keeps DB connection)
    */
   logout: () => {
     set({
@@ -290,7 +290,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
       isAuthenticated: false,
     })
 
-    // Nettoyer authCredentials du localStorage
+    // Clear authCredentials from localStorage
     const { credentials } = get()
     if (credentials?.rememberMe) {
       const stored = loadCredentialsFromStorage()
@@ -302,7 +302,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   },
 
   /**
-   * Déconnecte et nettoie les credentials
+   * Disconnects and clears credentials
    */
   /**
    * Disconnects the current session, clears the store, and removes credentials from storage.
@@ -321,15 +321,15 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   },
 
   /**
-   * Efface l'erreur actuelle
+   * Clears the current error
    */
   clearError: () => {
     set({ error: null })
   },
 
   /**
-   * Initialise le store depuis le localStorage
-   * À appeler au chargement de l'application
+   * Initializes the store from localStorage
+   * To be called on application load
    */
   /**
    * Initializes the store from localStorage on app startup.
@@ -338,7 +338,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   initializeFromStorage: () => {
     const stored = loadCredentialsFromStorage()
     if (stored) {
-      // Vérification du timeout de session
+      // Check for session timeout
       const now = Date.now()
       const timeout = stored.sessionDuration || DEFAULT_SESSION_TIMEOUT
 
@@ -353,7 +353,7 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
       }
 
       try {
-        // Mise à jour de l'activité
+        // Update activity
         stored.lastActive = now
         localStorage.setItem(STORAGE_KEY, encodeData(stored))
 
@@ -366,28 +366,28 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
           error: null,
         })
       } catch (error) {
-        // Si les credentials stockés sont invalides, on les supprime
+        // If stored credentials are invalid, remove them
         removeCredentialsFromStorage()
         set({
           credentials: null,
           isConnected: false,
-          error: "Session expirée ou credentials invalides",
+          error: "Session expired or invalid credentials",
         })
       }
     }
   },
 
   /**
-   * Vérifie si la session est toujours valide
+   * Checks if the session is still valid
    */
   checkSession: () => {
     const { credentials, disconnect } = get()
     if (!credentials) return false
 
-    // Si on a des credentials en mémoire mais pas de rememberMe, c'est une session temporaire (valide tant que l'onglet est ouvert)
+    // If we have credentials in memory but no rememberMe, it's a temporary session (valid as long as the tab is open)
     if (!credentials.rememberMe) return true
 
-    // Si rememberMe, on vérifie le timeout par rapport au localStorage
+    // If rememberMe, check timeout against localStorage
     const stored = loadCredentialsFromStorage()
     if (!stored) {
       disconnect()
@@ -407,11 +407,11 @@ export const useConnectionStore = create<ConnectionStore>((set, get) => ({
   },
 
   /**
-   * Met à jour le timestamp d'activité
+   * Updates the activity timestamp
    */
   updateActivity: () => {
     const { credentials } = get()
-    // On met à jour seulement si rememberMe est actif
+    // Update only if rememberMe is active
     if (credentials?.rememberMe) {
       const stored = loadCredentialsFromStorage()
       if (stored) {

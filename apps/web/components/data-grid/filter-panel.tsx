@@ -21,13 +21,13 @@ interface FilterPanelProps {
 }
 
 const OPERATORS: { label: string; value: FilterOperator }[] = [
-  { label: "Est égal à", value: "eq" },
-  { label: "N'est pas égal à", value: "neq" },
-  { label: "Contient", value: "ilike" }, // Using ilike for case-insensitive 'contains' usually
-  { label: "Supérieur à", value: "gt" },
-  { label: "Supérieur ou égal à", value: "gte" },
-  { label: "Inférieur à", value: "lt" },
-  { label: "Inférieur ou égal à", value: "lte" },
+  { label: "Is equal to", value: "eq" },
+  { label: "Is not equal to", value: "neq" },
+  { label: "Contains", value: "ilike" }, // Using ilike for case-insensitive 'contains' usually
+  { label: "Greater than", value: "gt" },
+  { label: "Greater than or equal to", value: "gte" },
+  { label: "Less than", value: "lt" },
+  { label: "Less than or equal to", value: "lte" },
 ]
 
 export function FilterPanel({
@@ -84,7 +84,7 @@ export function FilterPanel({
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className="h-8 border-dashed">
           <Filter className="mr-2 h-4 w-4" />
-          Filtres
+          Filters
           {filters.length > 0 && (
             <Badge
               variant="secondary"
@@ -97,11 +97,11 @@ export function FilterPanel({
       </PopoverTrigger>
       <PopoverContent className="w-[450px] p-4" align="start">
         <div className="space-y-4">
-          <h4 className="font-medium leading-none">Filtres</h4>
+          <h4 className="font-medium leading-none">Filters</h4>
           <div className="space-y-2 max-h-[300px] overflow-y-auto">
             {localFilters.length === 0 ? (
               <p className="text-sm text-muted-foreground text-center py-4">
-                Aucun filtre actif
+                No active filter
               </p>
             ) : (
               localFilters.map((filter, index) => (
@@ -111,7 +111,7 @@ export function FilterPanel({
                     onValueChange={val => updateFilter(index, "column", val)}
                   >
                     <SelectTrigger className="w-[140px] h-8 text-xs">
-                      <SelectValue placeholder="Colonne" />
+                      <SelectValue placeholder="Column" />
                     </SelectTrigger>
                     <SelectContent>
                       {table.columns.map(col => (
@@ -127,7 +127,7 @@ export function FilterPanel({
                     onValueChange={val => updateFilter(index, "operator", val)}
                   >
                     <SelectTrigger className="w-[140px] h-8 text-xs">
-                      <SelectValue placeholder="Opérateur" />
+                      <SelectValue placeholder="Operator" />
                     </SelectTrigger>
                     <SelectContent>
                       {OPERATORS.map(op => (
@@ -142,7 +142,7 @@ export function FilterPanel({
                     value={filter.value}
                     onChange={e => updateFilter(index, "value", e.target.value)}
                     className="h-8 text-xs flex-1 min-w-[80px]"
-                    placeholder="Valeur..."
+                    placeholder="Value..."
                   />
 
                   <Button
@@ -165,10 +165,10 @@ export function FilterPanel({
               className="flex-1"
               onClick={addFilter}
             >
-              <Plus className="mr-2 h-4 w-4" /> Ajouter un filtre
+              <Plus className="mr-2 h-4 w-4" /> Add filter
             </Button>
             <Button size="sm" className="flex-1" onClick={applyFilters}>
-              <Check className="mr-2 h-4 w-4" /> Appliquer
+              <Check className="mr-2 h-4 w-4" /> Apply
             </Button>
           </div>
         </div>

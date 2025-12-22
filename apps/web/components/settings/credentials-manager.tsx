@@ -24,7 +24,7 @@ export function CredentialsManager() {
   if (!credentials && !isEditing) {
     return (
       <div className="text-center p-4">
-        <p>Aucune connexion active.</p>
+        <p>No active connection.</p>
       </div>
     )
   }
@@ -47,7 +47,7 @@ export function CredentialsManager() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-lg font-semibold">Gestion des Credentials</h2>
+        <h2 className="text-lg font-semibold">Credentials Management</h2>
         <div className="flex gap-2">
           {!isEditing && (
             <>
@@ -56,18 +56,18 @@ export function CredentialsManager() {
                 size="sm"
                 onClick={() => setIsEditing(true)}
               >
-                Modifier
+                Edit
               </Button>
               <Button variant="destructive" size="sm" onClick={disconnect}>
                 <LogOut className="w-4 h-4 mr-2" />
-                Déconnexion
+                Logout
               </Button>
             </>
           )}
         </div>
       </div>
 
-      {/* Avertissements de sécurité */}
+      {/* Security warnings */}
       <div className="space-y-2">
         {isServiceRole && <SecurityWarning type="service-role" />}
         {isHttp && <SecurityWarning type="http" />}
@@ -138,7 +138,7 @@ export function CredentialsManager() {
               htmlFor="rememberMe"
               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
             >
-              Se souvenir de moi
+              Remember me
             </label>
           </div>
         )}
@@ -151,18 +151,18 @@ export function CredentialsManager() {
             onClick={() => setIsEditing(false)}
             disabled={isLoading}
           >
-            Annuler
+            Cancel
           </Button>
           <Button onClick={handleSave} disabled={isLoading}>
             {isLoading ? (
               <>
                 <RefreshCcw className="w-4 h-4 mr-2 animate-spin" />
-                Connexion...
+                Connecting...
               </>
             ) : (
               <>
                 <Save className="w-4 h-4 mr-2" />
-                Sauvegarder
+                Save
               </>
             )}
           </Button>

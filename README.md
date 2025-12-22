@@ -184,19 +184,77 @@ No environment variables required for local development! Credentials are provide
 
 ## 🔒 Security
 
-### Service Role Mode (Development Only)
+### Local-First Security Model
 
-- ❌ NEVER use in production
-- ❌ NEVER commit service_role keys
-- ✅ Use only on localhost
-- ✅ Add to .gitignore
+SupAdmin stores credentials in your browser's `localStorage` (with base64 encoding). This is a **zero-knowledge, local-first architecture** - your keys never leave your machine except to connect to your Supabase instance.
 
-### Anon + Auth Mode (Production)
+#### Understanding the Risk: XSS = Total Database Compromise
 
-- ✅ Anon key is public by design
-- ✅ RLS policies protect data
-- ✅ User-scoped access
-- ✅ Managed by Supabase Auth
+The primary security concern with localStorage is **XSS (Cross-Site Scripting) attacks**. Here's the critical threat model:
+
+**The Attack Chain:**
+1. **XSS Injection**: Malicious JavaScript executes in your browser (via compromised dependency, CDN hijack, or browser extension)
+2. **Credential Theft**: The attacker's script reads your Service Role key from `localStorage`
+3. **"God Mode" Access**: With your Service Role key, the attacker gains **complete, unrestricted database access**
+
+**The Consequences:**
+- ✅ Read ALL data from ALL tables (bypasses Row Level Security)
+- ✅ Modify or delete ANY data in your database
+- ✅ Drop tables, alter schema, change permissions
+- ✅ Execute any database function with admin privileges
+- ✅ Exfiltrate your entire database or wipe it permanently
+
+**This is total compromise** - one XSS vulnerability on a public domain = your entire database is compromised.
+
+**Common XSS Vectors:**
+- Compromised npm packages in your dependencies
+- Malicious browser extensions
+- Injected scripts on a compromised domain
+- CDN compromise or supply chain attacks
+
+#### Security by Environment
+
+**✅ Localhost/Local Development (SAFE)**
+
+- Service Role key is **safe and recommended** for local admin tools
+- You control all code running in your browser
+- No untrusted JavaScript can execute
+- This is the **intended use case** for SupAdmin
+
+**⚠️ Public/Hosted Domain (REQUIRES CAUTION)**
+
+If you deploy SupAdmin to a public domain:
+
+- Only use **Anon Key + User Authentication** mode
+- Never use Service Role key on public domains
+- Ensure your domain is secure and trusted
+- Review all dependencies and third-party scripts
+- Consider the XSS attack surface
+
+### Authentication Modes
+
+#### Mode 1: Service Role Key (Admin - Local Use)
+
+- **Recommended for**: Local development and trusted environments
+- **Access**: Full database access (bypasses RLS)
+- **Security**: ✅ Safe on localhost, ⚠️ Never on public domains
+- **Best for**: Database administration and development
+
+#### Mode 2: Anon Key + User Auth (Multi-User Ready)
+
+- **Recommended for**: Hosted deployments and production use
+- **Access**: RLS-protected, user-scoped data
+- **Security**: ✅ Safe for public deployment
+- **Best for**: End-user applications and multi-tenant systems
+
+### Security Best Practices
+
+- ✅ Use Service Role locally for full admin capabilities
+- ❌ Never commit API keys to version control
+- ❌ Never deploy Service Role keys to public domains
+- ✅ Use environment-appropriate authentication modes
+- ✅ Regularly rotate your API keys
+- ✅ Monitor your Supabase project for unusual activity
 
 ## 🤝 Contributing
 
@@ -255,8 +313,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - [Supabase](https://supabase.com) for the amazing database platform
 - [Vercel](https://vercel.com) for the hosting and deployment platform
+- [Vercel AI SDK](https://sdk.vercel.ai) for the AI integration toolkit
 - [shadcn/ui](https://ui.shadcn.com) for the beautiful UI components
+- [Radix UI](https://www.radix-ui.com) for the accessible UI primitives
 - [Tailwind CSS](https://tailwindcss.com) for the utility-first CSS framework
+- [Assistant UI](https://www.assistant-ui.com/) for the AI chat interface components
+- [TanStack Query](https://tanstack.com/query) for powerful data synchronization
+- [Zustand](https://github.com/pmndrs/zustand) for simple state management
+- [Recharts](https://recharts.org) for beautiful data visualizations
+- [Lucide](https://lucide.dev) for the icon library
 
 ## 📞 Support
 

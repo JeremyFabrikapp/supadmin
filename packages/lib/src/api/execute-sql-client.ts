@@ -2,9 +2,9 @@ import { QueryResult } from "@supadmin/types"
 import type { SupabaseCredentials } from "@supadmin/types"
 
 /**
- * Vérifie si une requête est destructive
- * @param query - La requête SQL à vérifier
- * @returns true si la requête est potentiellement destructive
+ * Checks if a query is destructive
+ * @param query - The SQL query to check
+ * @returns true if the query is potentially destructive
  */
 export function isDestructiveQuery(query: string): boolean {
   const upperQuery = query.trim().toUpperCase()
@@ -19,7 +19,7 @@ export function isDestructiveQuery(query: string): boolean {
 }
 
 /**
- * Interface pour la réponse de l'API sql-to-rest
+ * Interface for the sql-to-rest API response
  */
 interface SqlToRestResponse {
   method: string
@@ -29,29 +29,29 @@ interface SqlToRestResponse {
 }
 
 /**
- * Client pour exécuter des requêtes SQL via sql-to-rest.
+ * Client to execute SQL queries via sql-to-rest.
  *
  * Process:
- * 1. Appelle l'API Route pour convertir SQL en endpoint REST Supabase
- * 2. Exécute la requête REST directement avec les credentials du client
+ * 1. Calls the API Route to convert SQL into a Supabase REST endpoint
+ * 2. Executes the REST query directly with the client's credentials
  *
- * Avantages:
- * - Les credentials restent côté client (sécurité)
- * - Le WASM fonctionne dans l'API Route Next.js
- * - Compatible avec l'approche REST (pas de RPC)
+ * Advantages:
+ * - Credentials remain on the client side (security)
+ * - WASM works in the Next.js API Route
+ * - Compatible with the REST approach (no RPC)
  */
 export async function executeSqlClient(
   query: string,
   credentials: SupabaseCredentials
 ): Promise<QueryResult> {
   if (!credentials?.url || !credentials?.apiKey) {
-    throw new Error("Connexion non configurée")
+    throw new Error("Connection not configured")
   }
 
   const startTime = Date.now()
 
   try {
-    // Étape 1: Convertir SQL en endpoint REST via l'API Route
+    // Step 1: Convert SQL to REST endpoint via the API Route
     const convertResponse = await fetch("/api/sql-to-rest", {
       method: "POST",
       headers: {
@@ -64,24 +64,24 @@ export async function executeSqlClient(
       const errorData = await convertResponse.json()
       return {
         rows: [],
-        error: errorData.error || "Erreur lors de la conversion SQL",
+        error: errorData.error || "Error during SQL conversion",
         executionTime: Date.now() - startTime,
       }
     }
 
     const restEndpoint: SqlToRestResponse = await convertResponse.json()
 
-    // Étape 2: Construire l'URL complète avec les paramètres
+    // Step 2: Build the full URL with parameters
     const baseUrl = credentials.url.replace(/\/$/, "") // Remove trailing slash
-    // Ajout du préfixe /rest/v1 requis par l'API Supabase
+    // Adding the /rest/v1 prefix required by the Supabase API
     const url = new URL(`${baseUrl}/rest/v1${restEndpoint.path}`)
 
-    // Ajouter les paramètres de query string
+    // Add query string parameters
     Object.entries(restEndpoint.params).forEach(([key, value]) => {
       url.searchParams.append(key, value)
     })
 
-    // Étape 3: Exécuter la requête REST directement avec les credentials du client
+    // Step 3: Execute the REST query directly with the client's credentials
     const dataResponse = await fetch(url.toString(), {
       method: restEndpoint.method,
       headers: {
@@ -95,7 +95,7 @@ export async function executeSqlClient(
 
     if (!dataResponse.ok) {
       const errorText = await dataResponse.text()
-      let errorMessage = "Erreur lors de l'exécution de la requête"
+      let errorMessage = "Error during query execution"
 
       try {
         const errorJson = JSON.parse(errorText)
@@ -111,7 +111,7 @@ export async function executeSqlClient(
       }
     }
 
-    // Parser la réponse
+    // Parse the response
     const data = await dataResponse.json()
     const rows = Array.isArray(data) ? data : [data]
 
@@ -125,7 +125,7 @@ export async function executeSqlClient(
     const executionTime = Date.now() - startTime
 
     const errorMessage =
-      err.message || "Une erreur est survenue lors de l'exécution de la requête"
+      err.message || "An error occurred during query execution"
 
     return {
       rows: [],

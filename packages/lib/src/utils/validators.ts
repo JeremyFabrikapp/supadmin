@@ -1,33 +1,33 @@
 /**
- * Utilitaires de validation pour les credentials Supabase
+ * Validation utilities for Supabase credentials
  */
 
 import { ValidationResult } from "@supadmin/types"
 
 /**
- * Valide une URL Supabase
- * Format attendu: https://<project-ref>.supabase.co
+ * Validates a Supabase URL
+ * Expected format: https://<project-ref>.supabase.co
  */
 export function validateSupabaseUrl(url: string): ValidationResult {
   if (!url || url.trim() === "") {
     return {
       isValid: false,
-      error: "L'URL Supabase est requise",
+      error: "Supabase URL is required",
     }
   }
 
   try {
     const urlObj = new URL(url)
 
-    // Vérifie que c'est bien HTTPS
+    // Check that it is HTTPS
     if (urlObj.protocol !== "https:" && urlObj.protocol !== "http:") {
       return {
         isValid: false,
-        error: "L'URL doit utiliser HTTPS",
+        error: "URL must use HTTPS",
       }
     }
 
-    // Vérifie le format supabase.co ou localhost pour dev
+    // Check for supabase.co format or localhost for dev
     const isSupabaseUrl = urlObj.hostname.endsWith(".supabase.co")
     const isLocalhost =
       urlObj.hostname === "localhost" || urlObj.hostname === "127.0.0.1"
@@ -35,7 +35,7 @@ export function validateSupabaseUrl(url: string): ValidationResult {
     if (!isSupabaseUrl && !isLocalhost) {
       return {
         isValid: false,
-        error: "L'URL doit être au format https://<project-ref>.supabase.co",
+        error: "URL must be in the format https://<project-ref>.supabase.co",
       }
     }
 
@@ -43,14 +43,14 @@ export function validateSupabaseUrl(url: string): ValidationResult {
   } catch (error) {
     return {
       isValid: false,
-      error: "Format d'URL invalide",
+      error: "Invalid URL format",
     }
   }
 }
 
 /**
- * Décode partiellement un JWT sans vérifier la signature
- * pour inspecter le payload (safe car on ne fait pas confiance au contenu pour l'auth serveur ici)
+ * Partially decodes a JWT without verifying the signature
+ * to inspect the payload (safe because we don't trust the content for server auth here)
  */
 function decodeJwtPayload(token: string): any {
   try {
@@ -74,19 +74,19 @@ function decodeJwtPayload(token: string): any {
 }
 
 /**
- * Vérifie si une clé est une "Service Role Key"
- * Support des anciennes clés JWT et nouvelles clés API Supabase
+ * Checks if a key is a "Service Role Key"
+ * Supports old JWT keys and new Supabase API keys
  */
 export function isServiceRoleKey(key: string): boolean {
   if (!key || typeof key !== "string") return false
 
-  // Nouvelles clés API Supabase : préfixe sb_secret_
+  // New Supabase API keys: sb_secret_ prefix
   if (key.startsWith("sb_secret_")) return true
 
-  // Nouvelles clés API Supabase : contiennent "service_role" dans le nom
+  // New Supabase API keys: contain "service_role" in the name
   if (key.includes("service_role")) return true
 
-  // Anciennes clés JWT : vérifier le payload
+  // Old JWT keys: check the payload
   if (key.startsWith("eyJ")) {
     const payload = decodeJwtPayload(key)
     return payload?.role === "service_role"
@@ -96,28 +96,28 @@ export function isServiceRoleKey(key: string): boolean {
 }
 
 /**
- * Valide une clé API Supabase
- * Support des anciennes clés JWT et nouvelles clés API Supabase
+ * Validates a Supabase API key
+ * Supports old JWT keys and new Supabase API keys
  */
 export function validateSupabaseKey(key: string): ValidationResult {
   if (!key || key.trim() === "") {
     return {
       isValid: false,
-      error: "La clé API est requise",
+      error: "API key is required",
     }
   }
 
-  // Vérifie la longueur minimale (les clés Supabase sont longues)
+  // Check minimum length (Supabase keys are long)
   if (key.length < 30) {
     return {
       isValid: false,
-      error: "La clé API semble trop courte",
+      error: "API key seems too short",
     }
   }
 
-  // Support des formats :
-  // - Anciennes clés JWT : commencent par "eyJ"
-  // - Nouvelles clés API Supabase : sb_publishable_ ou sb_secret_
+  // Support formats:
+  // - Old JWT keys: start with "eyJ"
+  // - New Supabase API keys: sb_publishable_ or sb_secret_
   const isJWT = key.startsWith("eyJ")
   const isNewApiKey =
     key.startsWith("sb_publishable_") || key.startsWith("sb_secret_")
@@ -126,7 +126,7 @@ export function validateSupabaseKey(key: string): ValidationResult {
     return {
       isValid: false,
       error:
-        "Format de clé API invalide. Utilisez une clé JWT (eyJ...) ou une clé API Supabase (sb_publishable_... ou sb_secret_...)",
+        "Invalid API key format. Use a JWT key (eyJ...) or a Supabase API key (sb_publishable_... or sb_secret_...)",
     }
   }
 
@@ -134,7 +134,7 @@ export function validateSupabaseKey(key: string): ValidationResult {
 }
 
 /**
- * Valide les credentials complets
+ * Validates complete credentials
  */
 export function validateCredentials(
   url: string,

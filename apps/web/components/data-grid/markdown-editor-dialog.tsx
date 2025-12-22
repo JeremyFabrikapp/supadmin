@@ -22,7 +22,7 @@ export function MarkdownEditorDialog({
   onClose,
   value,
   onSave,
-  title = "Éditeur Markdown",
+  title = "Markdown Editor",
 }: MarkdownEditorDialogProps) {
   const [internalValue, setInternalValue] = useState(value)
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -47,7 +47,7 @@ export function MarkdownEditorDialog({
             variant="ghost"
             size="icon"
             onClick={() => setIsFullscreen(!isFullscreen)}
-            title={isFullscreen ? "Réduire" : "Plein écran"}
+            title={isFullscreen ? "Minimize" : "Fullscreen"}
           >
             {isFullscreen ? (
               <Minimize2 className="h-4 w-4" />
@@ -62,15 +62,15 @@ export function MarkdownEditorDialog({
             className="w-full h-full resize-none rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 font-mono"
             value={internalValue}
             onChange={e => setInternalValue(e.target.value)}
-            placeholder="Écrivez votre contenu markdown ici..."
+            placeholder="Write your markdown content here..."
           />
         </div>
 
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>
-            Annuler
+            Cancel
           </Button>
-          <Button onClick={handleSave}>Sauvegarder</Button>
+          <Button onClick={handleSave}>Save</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

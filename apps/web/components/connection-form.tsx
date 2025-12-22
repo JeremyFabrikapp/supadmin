@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * Formulaire de connexion à Supabase
+ * Supabase connection form
  */
 
 import { useState } from "react"
@@ -49,7 +49,7 @@ export function ConnectionForm() {
     url: "",
     apiKey: "",
     rememberMe: false,
-    sessionDuration: "30m", // Par défaut 30 minutes
+    sessionDuration: "30m", // Default 30 minutes
   })
 
   const [connectionName, setConnectionName] = useState("")
@@ -66,7 +66,7 @@ export function ConnectionForm() {
   }>({})
 
   /**
-   * Valide les champs du formulaire
+   * Validates form fields
    */
   const validateForm = (): boolean => {
     const errors: typeof validationErrors = {}
@@ -86,7 +86,7 @@ export function ConnectionForm() {
   }
 
   /**
-   * Gère la sélection d'une connexion sauvegardée
+   * Handles selection of a saved connection
    */
   const handleConnectionSelect = (connectionId: string) => {
     setSelectedConnectionId(connectionId)
@@ -109,11 +109,11 @@ export function ConnectionForm() {
         url: connection.credentials.url,
         apiKey: connection.credentials.apiKey,
         rememberMe: connection.credentials.rememberMe || false,
-        sessionDuration: "30m", // On ne stocke pas la durée dans SavedConnection pour l'instant
+        sessionDuration: "30m", // We don't store duration in SavedConnection for now
       })
       setConnectionName(connection.name)
 
-      // Détecter le type de clé
+      // Detect key type
       const keyType = isServiceRoleKey(connection.credentials.apiKey)
         ? "service_role"
         : "anon"
@@ -122,7 +122,7 @@ export function ConnectionForm() {
   }
 
   /**
-   * Gère la suppression d'une connexion
+   * Handles deletion of a connection
    */
   const handleDeleteConnection = (
     e: React.MouseEvent,
@@ -130,7 +130,7 @@ export function ConnectionForm() {
   ) => {
     e.preventDefault()
     e.stopPropagation()
-    if (confirm("Êtes-vous sûr de vouloir supprimer cette connexion ?")) {
+    if (confirm("Are you sure you want to delete this connection?")) {
       removeConnection(connectionId)
       if (selectedConnectionId === connectionId) {
         handleConnectionSelect("new")
@@ -139,7 +139,7 @@ export function ConnectionForm() {
   }
 
   /**
-   * Gère la soumission du formulaire
+   * Handles form submission
    */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -150,8 +150,8 @@ export function ConnectionForm() {
     }
 
     try {
-      // Conversion de la durée en millisecondes
-      let durationMs = 30 * 60 * 1000 // Par défaut 30m
+      // Duration conversion in milliseconds
+      let durationMs = 30 * 60 * 1000 // Default 30m
 
       switch (formData.sessionDuration) {
         case "30m":
@@ -177,26 +177,26 @@ export function ConnectionForm() {
 
       await setCredentials(credentials)
 
-      // Sauvegarder la connexion si on a donné un nom
+      // Save connection if a name was given
       if (connectionName.trim()) {
         if (selectedConnectionId === "new") {
           addConnection(connectionName.trim(), credentials)
         } else {
-          // Mise à jour de l'utilisation
+          // Record usage
           recordUsage(selectedConnectionId)
         }
       }
 
-      // Si la connexion réussit, rediriger vers le dashboard
+      // If connection succeeds, redirect to dashboard
       router.push("/dashboard")
     } catch (error) {
-      // L'erreur est gérée par le store
-      console.error("Erreur de connexion:", error)
+      // Error is handled by the store
+      console.error("Connection error:", error)
     }
   }
 
   /**
-   * Gère le changement de valeur des champs
+   * Handles field value changes
    */
   const handleChange = (field: keyof ConnectionFormData, value: string) => {
     setFormData(prev => ({
@@ -204,11 +204,11 @@ export function ConnectionForm() {
       [field]: value,
     }))
 
-    // Si on modifie les champs manuellement alors qu'une connexion est sélectionnée,
-    // on passe en mode "Nouvelle connexion" si les valeurs diffèrent trop (optionnel)
-    // Pour l'instant on garde la sélection active mais on modifie les valeurs.
+    // If manually editing fields while a connection is selected,
+    // we switch to "New connection" mode if values differ too much (optional)
+    // For now we keep selection active but modify values.
 
-    // Détecter le type de clé API si le champ modifié est apiKey
+    // Detect API key type if modified field is apiKey
     if (field === "apiKey" && value.trim()) {
       const keyType = isServiceRoleKey(value) ? "service_role" : "anon"
       setDetectedKeyType(keyType)
@@ -216,7 +216,7 @@ export function ConnectionForm() {
       setDetectedKeyType(null)
     }
 
-    // Efface l'erreur de validation pour ce champ
+    // Clear validation error for this field
     if (validationErrors[field]) {
       setValidationErrors(prev => ({
         ...prev,
@@ -224,7 +224,7 @@ export function ConnectionForm() {
       }))
     }
 
-    // Efface l'erreur du store
+    // Clear store error
     if (storeError) {
       clearError()
     }
@@ -233,26 +233,26 @@ export function ConnectionForm() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>Connexion à Supabase</CardTitle>
+        <CardTitle>Connect to Supabase</CardTitle>
         <CardDescription>
-          Entrez vos credentials Supabase pour accéder au dashboard
+          Enter your Supabase credentials to access the dashboard
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* Sélection de connexion sauvegardée */}
+          {/* Saved connection selection */}
           {connections.length > 0 && (
             <div className="space-y-2">
-              <Label htmlFor="savedConnection">Connexions sauvegardées</Label>
+              <Label htmlFor="savedConnection">Saved connections</Label>
               <Select
                 value={selectedConnectionId}
                 onValueChange={handleConnectionSelect}
               >
                 <SelectTrigger id="savedConnection">
-                  <SelectValue placeholder="Choisir une connexion..." />
+                  <SelectValue placeholder="Choose a connection..." />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="new">-- Nouvelle connexion --</SelectItem>
+                  <SelectItem value="new">-- New connection --</SelectItem>
                   {connections.map(connection => (
                     <SelectItem key={connection.id} value={connection.id}>
                       {connection.name}
@@ -261,7 +261,7 @@ export function ConnectionForm() {
                 </SelectContent>
               </Select>
 
-              {/* Bouton de suppression pour la connexion sélectionnée */}
+              {/* Delete button for selected connection */}
               {selectedConnectionId !== "new" && (
                 <div className="flex justify-end">
                   <Button
@@ -274,34 +274,33 @@ export function ConnectionForm() {
                     }
                   >
                     <Trash2 className="w-3 h-3 mr-1" />
-                    Supprimer cette connexion
+                    Delete this connection
                   </Button>
                 </div>
               )}
             </div>
           )}
 
-          {/* Nom de la connexion (pour sauvegarde) */}
+          {/* Connection name (for saving) */}
           <div className="space-y-2">
             <Label htmlFor="connectionName">
-              Nom de la connexion (optionnel)
+              Connection name (optional)
             </Label>
             <Input
               id="connectionName"
-              placeholder="Ex: Projet Production"
+              placeholder="e.g. Production Project"
               value={connectionName}
               onChange={e => setConnectionName(e.target.value)}
               disabled={isLoading}
             />
             <p className="text-[10px] text-muted-foreground">
-              Donnez un nom pour sauvegarder cette configuration dans votre
-              liste.
+              Give a name to save this configuration in your list.
             </p>
           </div>
 
-          {/* URL Supabase */}
+          {/* Supabase URL */}
           <div className="space-y-2">
-            <Label htmlFor="url">URL du projet Supabase</Label>
+            <Label htmlFor="url">Supabase Project URL</Label>
             <Input
               id="url"
               type="url"
@@ -321,10 +320,10 @@ export function ConnectionForm() {
             </p>
           </div>
 
-          {/* Clé API Supabase */}
+          {/* Supabase API Key */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <Label htmlFor="apiKey">Clé API Supabase</Label>
+              <Label htmlFor="apiKey">Supabase API Key</Label>
               {detectedKeyType && (
                 <span
                   className={`text-xs px-2 py-1 rounded-full ${
@@ -353,25 +352,25 @@ export function ConnectionForm() {
               <p className="text-sm text-red-500">{validationErrors.apiKey}</p>
             )}
             {detectedKeyType === "service_role" && (
-              <div className="p-3 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-md">
-                ⚠️ <strong>Mode Admin (Local uniquement)</strong> - Accès
-                complet sans RLS. N'utilisez jamais cette clé en production.
+              <div className="p-3 text-xs text-blue-700 bg-blue-50 border border-blue-200 rounded-md">
+                🔑 <strong>Admin Mode enabled</strong> - Full access to your
+                database (RLS disabled). Perfect for administration.
               </div>
             )}
             {detectedKeyType === "anon" && (
               <p className="text-xs text-muted-foreground">
-                Mode Anon Key détecté. Vous pourrez vous authentifier après la
-                connexion pour accéder aux données protégées.
+                Anon Key Mode detected. You can authenticate after connecting
+                to access protected data.
               </p>
             )}
             {!detectedKeyType && (
               <p className="text-xs text-muted-foreground">
-                Clé disponible dans Settings → API de votre projet Supabase
+                Key available in Settings → API of your Supabase project
               </p>
             )}
           </div>
 
-          {/* Remember Me & Durée de session */}
+          {/* Remember Me & Session Duration */}
           <div className="space-y-4 pt-2 border-t">
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
@@ -392,7 +391,7 @@ export function ConnectionForm() {
                   htmlFor="rememberMe"
                   className="text-sm font-normal cursor-pointer select-none"
                 >
-                  Se souvenir de moi
+                  Remember me
                 </Label>
               </div>
             </div>
@@ -403,7 +402,7 @@ export function ConnectionForm() {
                   htmlFor="sessionDuration"
                   className="text-xs text-muted-foreground"
                 >
-                  Durée de la session
+                  Session duration
                 </Label>
                 <Select
                   value={formData.sessionDuration}
@@ -413,46 +412,46 @@ export function ConnectionForm() {
                   disabled={isLoading}
                 >
                   <SelectTrigger id="sessionDuration" className="h-8 text-sm">
-                    <SelectValue placeholder="Choisir une durée" />
+                    <SelectValue placeholder="Choose a duration" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="30m">30 minutes</SelectItem>
-                    <SelectItem value="1d">1 jour</SelectItem>
-                    <SelectItem value="1w">1 semaine</SelectItem>
-                    <SelectItem value="30d">30 jours</SelectItem>
+                    <SelectItem value="1d">1 day</SelectItem>
+                    <SelectItem value="1w">1 week</SelectItem>
+                    <SelectItem value="30d">30 days</SelectItem>
                   </SelectContent>
                 </Select>
                 <p className="text-[10px] text-muted-foreground">
-                  Vos identifiants seront conservés pendant cette durée.
+                  Your credentials will be kept for this duration.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Erreur de connexion */}
+          {/* Connection error */}
           {storeError && (
             <div className="p-3 text-sm text-red-500 bg-red-50 border border-red-200 rounded-md">
               {storeError}
             </div>
           )}
 
-          {/* Bouton de soumission */}
+          {/* Submit button */}
           <Button
             type="submit"
             className="w-full"
             disabled={isLoading || !formData.url || !formData.apiKey}
           >
-            {isLoading ? "Connexion en cours..." : "Se connecter"}
+            {isLoading ? "Connecting..." : "Connect"}
           </Button>
 
-          {/* Aide */}
+          {/* Help */}
           <div className="pt-4 text-xs text-muted-foreground space-y-2">
-            <p className="font-medium">Comment trouver vos credentials ?</p>
+            <p className="font-medium">How to find your credentials?</p>
             <ol className="list-decimal list-inside space-y-1 ml-2">
-              <li>Connectez-vous à votre projet Supabase</li>
-              <li>Allez dans Settings → API</li>
+              <li>Log in to your Supabase project</li>
+              <li>Go to Settings → API</li>
               <li>
-                Copiez l'URL du projet et votre clé API (anon ou service_role)
+                Copy the project URL and your API key (anon or service_role)
               </li>
             </ol>
           </div>

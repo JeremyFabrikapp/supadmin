@@ -10,8 +10,8 @@ import { Button } from "@supadmin/ui/button"
 //   DropdownMenuTrigger,
 // } from '../ui/dropdown-menu';
 
-// Si les composants DropdownMenu n'existent pas encore, on utilise une version simplifiée pour l'instant
-// ou on utilise simplement des boutons directs si l'espace le permet
+// If DropdownMenu components don't exist yet, we use a simplified version for now
+// or just use direct buttons if space allows
 
 interface RowActionsProps {
   onDelete: () => void
@@ -33,7 +33,7 @@ export function RowActions({
         size="icon"
         className="h-8 w-8 text-gray-500 hover:text-gray-700 hover:bg-gray-50"
         onClick={onView}
-        title="Voir les détails"
+        title="View details"
       >
         <Eye className="h-4 w-4" />
       </Button>
@@ -42,7 +42,7 @@ export function RowActions({
         size="icon"
         className="h-8 w-8 text-blue-500 hover:text-blue-700 hover:bg-blue-50"
         onClick={onEdit}
-        title="Modifier la ligne"
+        title="Edit row"
       >
         <Edit className="h-4 w-4" />
       </Button>
@@ -52,7 +52,7 @@ export function RowActions({
         className="h-8 w-8 text-red-500 hover:text-red-700 hover:bg-red-50"
         onClick={onDelete}
         disabled={isDeleting}
-        title="Supprimer la ligne"
+        title="Delete row"
       >
         <Trash2 className="h-4 w-4" />
       </Button>

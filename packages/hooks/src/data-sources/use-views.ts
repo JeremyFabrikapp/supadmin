@@ -13,7 +13,7 @@ import type {
 } from "@supadmin/types"
 
 /**
- * Hook pour créer une vue SQL
+ * Hook to create a SQL view
  */
 export function useCreateView() {
   const { credentials } = useConnectionStore()
@@ -25,7 +25,7 @@ export function useCreateView() {
   >({
     mutationFn: async ({ viewName, query, description, force }) => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -47,7 +47,7 @@ export function useCreateView() {
       const data: CreateViewResponse = await response.json()
 
       if (!data.success) {
-        throw new Error(data.error || "Échec de création de la vue")
+        throw new Error(data.error || "Failed to create view")
       }
 
       return data
@@ -56,7 +56,7 @@ export function useCreateView() {
 }
 
 /**
- * Hook pour vérifier l'existence d'une vue
+ * Hook to verify the existence of a view
  */
 export function useVerifyView() {
   const { credentials } = useConnectionStore()
@@ -64,7 +64,7 @@ export function useVerifyView() {
   return useMutation<VerifyViewResponse, Error, { viewName: string }>({
     mutationFn: async ({ viewName }) => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -92,7 +92,7 @@ export function useVerifyView() {
 }
 
 /**
- * Hook pour supprimer une vue
+ * Hook to delete a view
  */
 export function useDeleteView() {
   const { credentials } = useConnectionStore()
@@ -100,7 +100,7 @@ export function useDeleteView() {
   return useMutation<DeleteViewResponse, Error, { viewName: string }>({
     mutationFn: async ({ viewName }) => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -119,7 +119,7 @@ export function useDeleteView() {
       const data: DeleteViewResponse = await response.json()
 
       if (!data.success) {
-        throw new Error(data.error || "Échec de suppression de la vue")
+        throw new Error(data.error || "Failed to delete view")
       }
 
       return data
@@ -128,7 +128,7 @@ export function useDeleteView() {
 }
 
 /**
- * Hook pour lister toutes les vues
+ * Hook to list all views
  */
 export function useListViews() {
   const { credentials } = useConnectionStore()
@@ -137,7 +137,7 @@ export function useListViews() {
     queryKey: ["views", credentials?.url],
     queryFn: async () => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -161,13 +161,13 @@ export function useListViews() {
       return data
     },
     enabled: !!credentials,
-    staleTime: 5 * 60 * 1000, // Cache pendant 5 minutes
+    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
     retry: 1,
   })
 }
 
 /**
- * Hook pour créer plusieurs vues en batch
+ * Hook to create multiple views in batch
  */
 export function useCreateBatchViews() {
   const { credentials } = useConnectionStore()
@@ -179,7 +179,7 @@ export function useCreateBatchViews() {
   >({
     mutationFn: async views => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -214,7 +214,7 @@ export function useCreateBatchViews() {
           failed.push(view.viewName)
           errors.push({
             view: view.viewName,
-            error: error instanceof Error ? error.message : "Erreur inconnue",
+            error: error instanceof Error ? error.message : "Unknown error",
           })
         }
       }

@@ -48,7 +48,7 @@ export function EntityFormSheet({
 
   useEffect(() => {
     if (isOpen && initialData) {
-      // Pré-remplir le formulaire avec les données existantes
+      // Pre-fill the form with existing data
       const newFormData: Record<string, string> = {}
       table.columns.forEach(col => {
         if (
@@ -90,15 +90,15 @@ export function EntityFormSheet({
     }
   }
 
-  let title = `Modifier ${table.name}`
-  let description = "Modifiez les champs pour mettre à jour l'entrée."
+  let title = `Edit ${table.name}`
+  let description = "Modify the fields to update the entry."
 
   if (mode === "add") {
-    title = `Ajouter à ${table.name}`
-    description = "Remplissez les champs pour créer une nouvelle entrée."
+    title = `Add to ${table.name}`
+    description = "Fill in the fields to create a new entry."
   } else if (mode === "view") {
-    title = `Détails de ${table.name}`
-    description = "Informations complètes sur l'entrée."
+    title = `Details of ${table.name}`
+    description = "Complete information about the entry."
   }
 
   return (
@@ -151,7 +151,7 @@ export function EntityFormSheet({
                   <p className="text-xs text-muted-foreground">
                     Type: {col.type}{" "}
                     {col.defaultValue !== undefined
-                      ? `(Défaut: ${col.defaultValue})`
+                      ? `(Default: ${col.defaultValue})`
                       : ""}
                   </p>
                 </div>
@@ -162,7 +162,7 @@ export function EntityFormSheet({
           <SheetFooter className="pt-4 border-t mt-auto">
             {mode === "view" ? (
               <Button type="button" onClick={() => setIsOpen(false)}>
-                Fermer
+                Close
               </Button>
             ) : (
               <>
@@ -171,15 +171,15 @@ export function EntityFormSheet({
                   variant="outline"
                   onClick={() => setIsOpen(false)}
                 >
-                  Annuler
+                  Cancel
                 </Button>
                 <Button type="submit" disabled={isSaving} className="gap-2">
                   {isSaving ? (
-                    "Sauvegarde..."
+                    "Saving..."
                   ) : (
                     <>
                       <Save className="w-4 h-4" />
-                      {mode === "add" ? "Créer" : "Sauvegarder"}
+                      {mode === "add" ? "Create" : "Save"}
                     </>
                   )}
                 </Button>

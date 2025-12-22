@@ -1,6 +1,6 @@
 /**
- * Hook pour récupérer les migrations Supabase
- * Interroge la table supabase_migrations.schema_migrations
+ * Hook to retrieve Supabase migrations
+ * Queries the supabase_migrations.schema_migrations table
  */
 
 import { useEffect, useState } from "react"
@@ -32,7 +32,7 @@ export function useMigrations(): UseMigrationsResult {
     setError(null)
 
     try {
-      // Vérifier si la table existe
+      // Check if table exists
       const checkTableQuery = `
         SELECT EXISTS (
           SELECT FROM information_schema.tables
@@ -59,7 +59,7 @@ export function useMigrations(): UseMigrationsResult {
         return
       }
 
-      // Récupérer les migrations
+      // Retrieve migrations
       const migrationsQuery = `
         SELECT version, statements, applied_at
         FROM supabase_migrations.schema_migrations
@@ -86,7 +86,7 @@ export function useMigrations(): UseMigrationsResult {
       setError(
         err instanceof Error
           ? err.message
-          : "Erreur lors de la récupération des migrations"
+          : "Error retrieving migrations"
       )
     }
   }

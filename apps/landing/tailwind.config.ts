@@ -57,6 +57,29 @@ const config: Config = {
           "4": "hsl(var(--chart-4))",
           "5": "hsl(var(--chart-5))",
         },
+        brand: {
+          DEFAULT: "hsl(var(--brand-default))",
+          link: "hsl(var(--brand-link))",
+          600: "hsl(var(--brand-600))",
+          500: "hsl(var(--brand-500))",
+          400: "hsl(var(--brand-400))",
+          300: "hsl(var(--brand-300))",
+          200: "hsl(var(--brand-200))",
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning-default))",
+          600: "hsl(var(--warning-600))",
+          500: "hsl(var(--warning-500))",
+          400: "hsl(var(--warning-400))",
+          300: "hsl(var(--warning-300))",
+        },
+        code: {
+          1: "hsl(var(--code-block-1))",
+          2: "hsl(var(--code-block-2))",
+          3: "hsl(var(--code-block-3))",
+          4: "hsl(var(--code-block-4))",
+          5: "hsl(var(--code-block-5))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -80,10 +103,44 @@ const config: Config = {
             height: "0",
           },
         },
+        "gradient-x": {
+          "0%, 100%": {
+            "background-size": "200% 200%",
+            "background-position": "left center",
+          },
+          "50%": {
+            "background-size": "200% 200%",
+            "background-position": "right center",
+          },
+        },
+        shimmer: {
+          from: {
+            "background-position": "0 0",
+          },
+          to: {
+            "background-position": "-200% 0",
+          },
+        },
+        beam: {
+          "0%": {
+            top: "-50%",
+            opacity: "0",
+          },
+          "50%": {
+            opacity: "1",
+          },
+          "100%": {
+            top: "100%",
+            opacity: "0",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "gradient-x": "gradient-x 15s ease infinite",
+        "shimmer": "shimmer 8s infinite",
+        "beam": "beam 3s ease-in-out infinite",
       },
     },
   },

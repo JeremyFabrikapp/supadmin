@@ -9,13 +9,13 @@ interface LandingLayoutProps {
 export function LandingLayout({ children }: LandingLayoutProps) {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground">
-      <header className="border-b sticky top-0 bg-background/95 backdrop-blur z-50">
+      <header className="border-b border-brand/5 sticky top-0 bg-background/80 backdrop-blur-xl z-50">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2 font-bold text-xl">
-            <span className="text-primary">Sup</span>Admin
+            <span className="text-brand">Sup</span>Admin
           </div>
 
-          <nav className="flex items-center gap-3">
+          <nav className="flex items-center gap-4">
             <a
               href={LINKS.DOCS}
               className="hidden md:inline-flex text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"

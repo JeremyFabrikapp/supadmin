@@ -13,7 +13,7 @@ import { RpcFunctionGenerator } from "./panels/generator"
  */
 
 /**
- * Génère les métadonnées RPC pour un panel si nécessaire
+ * Generates RPC metadata for a panel if necessary
  */
 function generatePanelMetadata(id: string, query: string) {
   const analysis = PanelQueryAnalyzer.analyzeQuery(query)
@@ -48,8 +48,8 @@ ORDER BY day ASC`
 
     return {
       id,
-      title: "Inscriptions (30 derniers jours)",
-      description: "Évolution quotidienne des nouvelles inscriptions",
+      title: "Registrations (last 30 days)",
+      description: "Daily evolution of new registrations",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -78,8 +78,8 @@ AND status = 'completed'`
 
     return {
       id,
-      title: "Revenus (7 derniers jours)",
-      description: "Montant total des paiements reçus cette semaine",
+      title: "Revenue (last 7 days)",
+      description: "Total amount of payments received this week",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -104,8 +104,8 @@ WHERE created_at >= now() - interval '7 days'`
 
     return {
       id,
-      title: "Nouveaux abonnés (7 jours)",
-      description: "Nombre de nouveaux abonnements cette semaine",
+      title: "New subscribers (7 days)",
+      description: "Number of new subscriptions this week",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -131,8 +131,8 @@ AND plan_id = 'simone_plus'`
 
     return {
       id,
-      title: "Nouveaux Simone Plus (7 jours)",
-      description: "Nouveaux abonnés au plan Simone Plus cette semaine",
+      title: "New Simone Plus (7 days)",
+      description: "New subscribers to the Simone Plus plan this week",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -146,7 +146,7 @@ AND plan_id = 'simone_plus'`
     }
   })(),
 
-  // Panel 1: Total active users (Metric) - Nécessite RPC (agrégation COUNT)
+  // Panel 1: Total active users (Metric) - Requires RPC (COUNT aggregation)
   (() => {
     const id = "demo-total-users"
     const query = `SELECT
@@ -157,8 +157,8 @@ WHERE is_active = true`
 
     return {
       id,
-      title: "Total d'utilisateurs actifs",
-      description: "Nombre total d'utilisateurs avec compte actif",
+      title: "Total active users",
+      description: "Total number of users with an active account",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -172,7 +172,7 @@ WHERE is_active = true`
     }
   })(),
 
-  // Panel 2: Total completed payments amount (Metric) - Nécessite RPC (agrégation SUM)
+  // Panel 2: Total completed payments amount (Metric) - Requires RPC (SUM aggregation)
   (() => {
     const id = "demo-total-payments"
     const query = `SELECT
@@ -183,8 +183,8 @@ WHERE status = 'completed'`
 
     return {
       id,
-      title: "Total des paiements complétés",
-      description: "Montant total des paiements avec statut 'completed'",
+      title: "Total completed payments",
+      description: "Total amount of payments with 'completed' status",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -198,7 +198,7 @@ WHERE status = 'completed'`
     }
   })(),
 
-  // Panel 3: Active subscriptions count (Metric) - Nécessite RPC (agrégation COUNT)
+  // Panel 3: Active subscriptions count (Metric) - Requires RPC (COUNT aggregation)
   (() => {
     const id = "demo-active-subscriptions"
     const query = `SELECT
@@ -209,8 +209,8 @@ WHERE status = 'active'`
 
     return {
       id,
-      title: "Abonnements actifs",
-      description: "Nombre total d'abonnements avec statut actif",
+      title: "Active subscriptions",
+      description: "Total number of subscriptions with active status",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -224,7 +224,7 @@ WHERE status = 'active'`
     }
   })(),
 
-  // Panel 4: Subscription distribution by plan (Pie Chart) - Nécessite RPC (GROUP BY + COUNT)
+  // Panel 4: Subscription distribution by plan (Pie Chart) - Requires RPC (GROUP BY + COUNT)
   (() => {
     const id = "demo-subscription-distribution"
     const query = `SELECT
@@ -237,8 +237,8 @@ GROUP BY plan_id`
 
     return {
       id,
-      title: "Distribution des abonnements par plan",
-      description: "Répartition des abonnements actifs par type de plan",
+      title: "Subscription distribution by plan",
+      description: "Distribution of active subscriptions by plan type",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -254,7 +254,7 @@ GROUP BY plan_id`
     }
   })(),
 
-  // Panel 5: Payments by status (Bar Chart) - Nécessite RPC (GROUP BY + COUNT)
+  // Panel 5: Payments by status (Bar Chart) - Requires RPC (GROUP BY + COUNT)
   (() => {
     const id = "demo-payments-by-status"
     const query = `SELECT
@@ -266,8 +266,8 @@ GROUP BY status`
 
     return {
       id,
-      title: "Paiements par statut",
-      description: "Distribution des paiements selon leur statut",
+      title: "Payments by status",
+      description: "Distribution of payments according to their status",
       sourceType: "query" as const,
       sourceName: "",
       query,
@@ -284,7 +284,7 @@ GROUP BY status`
     }
   })(),
 
-  // Panel 6: User account status (Table) - Nécessite RPC (GROUP BY + COUNT)
+  // Panel 6: User account status (Table) - Requires RPC (GROUP BY + COUNT)
   (() => {
     const id = "demo-user-status-table"
     const query = `SELECT
@@ -296,8 +296,8 @@ GROUP BY account_status`
 
     return {
       id,
-      title: "Statistiques des comptes utilisateurs",
-      description: "Répartition des utilisateurs par statut de compte",
+      title: "User account statistics",
+      description: "Distribution of users by account status",
       sourceType: "query" as const,
       sourceName: "",
       query,

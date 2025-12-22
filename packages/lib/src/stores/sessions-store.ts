@@ -10,13 +10,13 @@ import type {
   SupabaseCredentials,
 } from "@supadmin/types"
 
-// Clé pour le localStorage
+// Key for localStorage
 const SESSIONS_STORAGE_KEY = "supabase_saved_sessions"
-// Nombre maximum de sessions sauvegardées
+// Maximum number of saved sessions
 const MAX_SESSIONS = 10
 
 /**
- * Encode les données en base64 (sécurité basique)
+ * Encodes data in base64 (basic security)
  */
 function encodeData(data: SavedSession[]): string {
   try {
@@ -27,7 +27,7 @@ function encodeData(data: SavedSession[]): string {
 }
 
 /**
- * Decode les données depuis base64
+ * Decodes data from base64
  */
 function decodeData(encoded: string): SavedSession[] | null {
   try {
@@ -38,7 +38,7 @@ function decodeData(encoded: string): SavedSession[] | null {
 }
 
 /**
- * Charge les sessions depuis le localStorage
+ * Loads sessions from localStorage
  */
 function loadSessionsFromStorage(): SavedSession[] {
   if (typeof window === "undefined") {
@@ -56,16 +56,16 @@ function loadSessionsFromStorage(): SavedSession[] {
       return []
     }
 
-    // Trier par date de dernière utilisation (plus récent en premier)
+    // Sort by last used date (most recent first)
     return sessions.sort((a, b) => b.lastUsed - a.lastUsed)
   } catch (error) {
-    console.error("Erreur lors du chargement des sessions:", error)
+    console.error("Error loading sessions:", error)
     return []
   }
 }
 
 /**
- * Sauvegarde les sessions dans le localStorage
+ * Saves sessions to localStorage
  */
 function saveSessionsToStorage(sessions: SavedSession[]): void {
   if (typeof window === "undefined") {
@@ -73,36 +73,36 @@ function saveSessionsToStorage(sessions: SavedSession[]): void {
   }
 
   try {
-    // Limiter le nombre de sessions sauvegardées
+    // Limit the number of saved sessions
     const limitedSessions = sessions.slice(0, MAX_SESSIONS)
     localStorage.setItem(SESSIONS_STORAGE_KEY, encodeData(limitedSessions))
   } catch (error) {
-    console.error("Erreur lors de la sauvegarde des sessions:", error)
+    console.error("Error saving sessions:", error)
   }
 }
 
 /**
- * Génère un identifiant unique pour une session
+ * Generates a unique identifier for a session
  */
 function generateSessionId(): string {
   return `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
 }
 
 /**
- * Crée un nom par défaut basé sur l'URL Supabase
+ * Creates a default name based on the Supabase URL
  */
 function generateDefaultName(url: string): string {
   try {
     const urlObj = new URL(url)
     const projectRef = urlObj.hostname.split(".")[0]
-    return `Projet ${projectRef}`
+    return `Project ${projectRef}`
   } catch {
-    return "Nouvelle connexion"
+    return "New connection"
   }
 }
 
 /**
- * Store Zustand pour la gestion des sessions
+ * Zustand store for session management
  */
 export const useSessionsStore = create<SessionsStore>((set, get) => ({
   sessions: [],
@@ -110,7 +110,7 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
   error: null,
 
   /**
-   * Charge les sessions depuis le localStorage
+   * Loads sessions from localStorage
    */
   loadSessions: () => {
     set({ isLoading: true, error: null })
@@ -123,14 +123,14 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
         error:
           error instanceof Error
             ? error.message
-            : "Erreur lors du chargement des sessions",
+            : "Error loading sessions",
         isLoading: false,
       })
     }
   },
 
   /**
-   * Sauvegarde une nouvelle session
+   * Saves a new session
    */
   saveSession: (name: string, credentials: SupabaseCredentials) => {
     set({ isLoading: true, error: null })
@@ -138,7 +138,7 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
     try {
       const { sessions } = get()
 
-      // Vérifier si une session avec cette URL et apiKey existe déjà
+      // Check if a session with this URL and apiKey already exists
       const existingIndex = sessions.findIndex(
         s => s.url === credentials.url && s.apiKey === credentials.apiKey
       )
@@ -146,7 +146,7 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
       let updatedSessions: SavedSession[]
 
       if (existingIndex !== -1) {
-        // Mettre à jour la session existante
+        // Update existing session
         updatedSessions = [...sessions]
         const existingSession = updatedSessions[existingIndex]
         if (existingSession) {
@@ -161,7 +161,7 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
           }
         }
       } else {
-        // Créer une nouvelle session
+        // Create a new session
         const newSession: SavedSession = {
           id: generateSessionId(),
           name: name || generateDefaultName(credentials.url),
@@ -175,10 +175,10 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
         updatedSessions = [newSession, ...sessions]
       }
 
-      // Trier par date de dernière utilisation
+      // Sort by last used date
       updatedSessions.sort((a, b) => b.lastUsed - a.lastUsed)
 
-      // Sauvegarder dans le localStorage
+      // Save to localStorage
       saveSessionsToStorage(updatedSessions)
 
       set({ sessions: updatedSessions, isLoading: false })
@@ -187,14 +187,14 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
         error:
           error instanceof Error
             ? error.message
-            : "Erreur lors de la sauvegarde de la session",
+            : "Error saving session",
         isLoading: false,
       })
     }
   },
 
   /**
-   * Supprime une session
+   * Deletes a session
    */
   deleteSession: (sessionId: string) => {
     set({ isLoading: true, error: null })
@@ -210,14 +210,14 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
         error:
           error instanceof Error
             ? error.message
-            : "Erreur lors de la suppression de la session",
+            : "Error deleting session",
         isLoading: false,
       })
     }
   },
 
   /**
-   * Met à jour le nom d'une session
+   * Updates a session name
    */
   updateSessionName: (sessionId: string, newName: string) => {
     set({ isLoading: true, error: null })
@@ -235,14 +235,14 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
         error:
           error instanceof Error
             ? error.message
-            : "Erreur lors de la mise à jour du nom",
+            : "Error updating name",
         isLoading: false,
       })
     }
   },
 
   /**
-   * Supprime toutes les sessions
+   * Deletes all sessions
    */
   clearSessions: () => {
     set({ isLoading: true, error: null })
@@ -257,14 +257,14 @@ export const useSessionsStore = create<SessionsStore>((set, get) => ({
         error:
           error instanceof Error
             ? error.message
-            : "Erreur lors de la suppression des sessions",
+            : "Error deleting sessions",
         isLoading: false,
       })
     }
   },
 
   /**
-   * Efface l'erreur actuelle
+   * Clears the current error
    */
   clearError: () => {
     set({ error: null })

@@ -1,8 +1,8 @@
 "use client"
 
 /**
- * Layout pour les pages du dashboard
- * Assure que l'utilisateur est connecté avant d'accéder aux pages
+ * Dashboard layout
+ * Ensures user is connected before accessing pages
  */
 
 import { useEffect, useState } from "react"
@@ -20,7 +20,7 @@ export default function DashboardLayout({
   const [isInitialized, setIsInitialized] = useState(false)
 
   useEffect(() => {
-    // Initialiser le store au chargement
+    // Initialize the store on load
     const init = async () => {
       await initializeFromStorage()
       setIsInitialized(true)
@@ -30,25 +30,25 @@ export default function DashboardLayout({
   }, [initializeFromStorage])
 
   useEffect(() => {
-    // Redirige vers login si non connecté (mais seulement après l'initialisation)
+    // Redirect to login if not connected (only after initialization)
     if (isInitialized && !isConnected) {
       router.push("/login")
     }
   }, [isConnected, isInitialized, router])
 
-  // Affiche un loader pendant l'initialisation
+  // Show a loader during initialization
   if (!isInitialized) {
     return (
       <div className="flex h-screen items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-          <p className="text-gray-600">Chargement...</p>
+          <p className="text-gray-600">Loading...</p>
         </div>
       </div>
     )
   }
 
-  // Affiche rien si non connecté (redirection en cours)
+  // Show nothing if not connected (redirection in progress)
   if (!isConnected) {
     return null
   }

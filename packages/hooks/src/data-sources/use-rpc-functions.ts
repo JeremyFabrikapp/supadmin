@@ -13,8 +13,8 @@ import type {
 } from "@supadmin/types"
 
 /**
- * Hook pour créer une fonction RPC
- * Utilise une mutation pour la création automatique avec password
+ * Hook to create an RPC function
+ * Uses a mutation for automatic creation with password
  */
 export function useCreateRpcFunction() {
   const { credentials } = useConnectionStore()
@@ -26,7 +26,7 @@ export function useCreateRpcFunction() {
   >({
     mutationFn: async ({ panelId, query }) => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -46,7 +46,7 @@ export function useCreateRpcFunction() {
       const data: CreateRpcFunctionResponse = await response.json()
 
       if (!data.success) {
-        throw new Error(data.error || "Échec de création de la fonction RPC")
+        throw new Error(data.error || "Failed to create RPC function")
       }
 
       return data
@@ -55,8 +55,8 @@ export function useCreateRpcFunction() {
 }
 
 /**
- * Hook pour vérifier l'existence d'une fonction RPC
- * Utilise une mutation car nécessite credentials à chaque appel
+ * Hook to verify the existence of an RPC function
+ * Uses a mutation because it requires credentials for each call
  */
 export function useVerifyRpcFunction() {
   const { credentials } = useConnectionStore()
@@ -68,7 +68,7 @@ export function useVerifyRpcFunction() {
   >({
     mutationFn: async ({ functionName }) => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -96,7 +96,7 @@ export function useVerifyRpcFunction() {
 }
 
 /**
- * Hook pour supprimer une fonction RPC
+ * Hook to delete an RPC function
  */
 export function useDeleteRpcFunction() {
   const { credentials } = useConnectionStore()
@@ -108,7 +108,7 @@ export function useDeleteRpcFunction() {
   >({
     mutationFn: async ({ functionName }) => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -127,7 +127,7 @@ export function useDeleteRpcFunction() {
       const data: DeleteRpcFunctionResponse = await response.json()
 
       if (!data.success) {
-        throw new Error(data.error || "Échec de suppression de la fonction RPC")
+        throw new Error(data.error || "Failed to delete RPC function")
       }
 
       return data
@@ -136,8 +136,8 @@ export function useDeleteRpcFunction() {
 }
 
 /**
- * Hook pour lister toutes les fonctions RPC
- * Utilise useQuery avec cache pour éviter les appels répétés
+ * Hook to list all RPC functions
+ * Uses useQuery with cache to avoid repeated calls
  */
 export function useListRpcFunctions() {
   const { credentials } = useConnectionStore()
@@ -146,7 +146,7 @@ export function useListRpcFunctions() {
     queryKey: ["rpc-functions", credentials?.url],
     queryFn: async () => {
       if (!credentials) {
-        throw new Error("Connexion non configurée")
+        throw new Error("Connection not configured")
       }
 
       const dbCredentials = convertToDatabaseCredentials(credentials)
@@ -170,14 +170,14 @@ export function useListRpcFunctions() {
       return data
     },
     enabled: !!credentials,
-    staleTime: 5 * 60 * 1000, // Cache pendant 5 minutes
+    staleTime: 5 * 60 * 1000, // Cache for 5 minutes
     retry: 1,
   })
 }
 
 /**
- * Hook composé pour vérifier le statut d'une fonction RPC
- * Vérifie si une fonction existe et retourne son statut
+ * Composite hook to check the status of an RPC function
+ * Verifies if a function exists and returns its status
  */
 export function useRpcFunctionStatus(functionName: string | undefined) {
   const { mutateAsync: verifyFunction, isPending } = useVerifyRpcFunction()
@@ -194,7 +194,7 @@ export function useRpcFunctionStatus(functionName: string | undefined) {
         status: result.exists ? ("created" as const) : ("pending" as const),
       }
     } catch (error) {
-      console.error("Erreur vérification RPC:", error)
+      console.error("Error verifying RPC:", error)
       return { exists: false, status: "pending" as const }
     }
   }

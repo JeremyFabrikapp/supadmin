@@ -35,7 +35,7 @@ export const DEMO_VIEWS: DemoView[] = [
     LEFT JOIN user_subscriptions us ON u.id = us.user_id
     GROUP BY u.id, u.email_address, u.account_status, u.is_active, u.created_at`,
     description:
-      "Vue complète des utilisateurs avec leurs statistiques de paiements et abonnements",
+      "Complete view of users with their payment and subscription statistics",
   },
 
   // View 2: Daily Revenue Metrics
@@ -57,7 +57,7 @@ export const DEMO_VIEWS: DemoView[] = [
     GROUP BY date_trunc('day', created_at)
     ORDER BY day DESC`,
     description:
-      "Métriques de revenus quotidiens avec statistiques détaillées des paiements",
+      "Daily revenue metrics with detailed payment statistics",
   },
 
   // View 3: Subscription Analytics
@@ -74,7 +74,7 @@ export const DEMO_VIEWS: DemoView[] = [
       COUNT(CASE WHEN created_at >= CURRENT_DATE - INTERVAL '7 days' THEN 1 END) as new_last_7_days
     FROM user_subscriptions
     GROUP BY plan_id, status, date_trunc('month', created_at)`,
-    description: "Analyse détaillée des abonnements par plan et statut",
+    description: "Detailed analysis of subscriptions by plan and status",
   },
 
   // View 4: Active Users Summary
@@ -91,7 +91,7 @@ export const DEMO_VIEWS: DemoView[] = [
       COUNT(CASE WHEN created_at >= CURRENT_DATE - INTERVAL '7 days' THEN 1 END) as new_users_7d,
       COUNT(CASE WHEN created_at >= CURRENT_DATE - INTERVAL '1 day' THEN 1 END) as new_users_today
     FROM users`,
-    description: "Résumé global des utilisateurs actifs et inactifs",
+    description: "Global summary of active and inactive users",
   },
 
   // View 5: Monthly Growth Metrics
@@ -129,7 +129,7 @@ export const DEMO_VIEWS: DemoView[] = [
     FULL OUTER JOIN monthly_subscriptions ms ON COALESCE(mu.month, mr.month) = ms.month
     ORDER BY month DESC`,
     description:
-      "Métriques de croissance mensuelle: nouveaux utilisateurs, revenus et abonnements",
+      "Monthly growth metrics: new users, revenue, and subscriptions",
   },
 
   // View 6: Payment Success Rate
@@ -149,7 +149,7 @@ export const DEMO_VIEWS: DemoView[] = [
     WHERE created_at >= CURRENT_DATE - INTERVAL '90 days'
     GROUP BY type`,
     description:
-      "Taux de succès des paiements par type sur les 90 derniers jours",
+      "Payment success rate by type over the last 90 days",
   },
 
   // View 7: User Lifetime Value
@@ -174,7 +174,7 @@ export const DEMO_VIEWS: DemoView[] = [
     LEFT JOIN payments p ON u.id = p.user_id AND p.status = 'completed'
     GROUP BY u.id, u.email_address, u.created_at`,
     description:
-      "Valeur vie client avec statut d'activité et métriques de transaction",
+      "Customer lifetime value with activity status and transaction metrics",
   },
 
   // View 8: Real-time Dashboard Metrics
@@ -189,6 +189,6 @@ export const DEMO_VIEWS: DemoView[] = [
       (SELECT COUNT(*) FROM user_subscriptions WHERE created_at >= CURRENT_DATE) as new_subscriptions_today,
       (SELECT COUNT(*) FROM user_subscriptions WHERE status = 'active') as active_subscriptions_total`,
     description:
-      "Métriques temps réel pour tableau de bord: utilisateurs, paiements et abonnements du jour",
+      "Real-time dashboard metrics: users, payments, and subscriptions of the day",
   },
 ]

@@ -1,5 +1,5 @@
 /**
- * Définition des erreurs d'authentification et de sécurité
+ * Definition of authentication and security errors
  */
 
 export class AuthenticationError extends Error {
@@ -10,30 +10,28 @@ export class AuthenticationError extends Error {
 }
 
 export class InvalidCredentialsError extends AuthenticationError {
-  constructor(message: string = "Credentials invalides ou expirés") {
+  constructor(message: string = "Invalid or expired credentials") {
     super(message)
     this.name = "InvalidCredentialsError"
   }
 }
 
 export class ConnectionFailedError extends AuthenticationError {
-  constructor(message: string = "Impossible de se connecter à Supabase") {
+  constructor(message: string = "Unable to connect to Supabase") {
     super(message)
     this.name = "ConnectionFailedError"
   }
 }
 
 export class SessionExpiredError extends AuthenticationError {
-  constructor(
-    message: string = "Votre session a expiré pour des raisons de sécurité"
-  ) {
+  constructor(message: string = "Your session has expired for security reasons") {
     super(message)
     this.name = "SessionExpiredError"
   }
 }
 
 export class SecurityViolationError extends AuthenticationError {
-  constructor(message: string = "Violation des règles de sécurité") {
+  constructor(message: string = "Security rules violation") {
     super(message)
     this.name = "SecurityViolationError"
   }

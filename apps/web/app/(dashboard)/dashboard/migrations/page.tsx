@@ -1,8 +1,8 @@
 "use client"
 
 /**
- * Page de gestion des migrations Supabase
- * Affiche l'historique des migrations depuis supabase_migrations.schema_migrations
+ * Supabase migration management page
+ * Displays migration history from supabase_migrations.schema_migrations
  */
 
 import { useMigrations } from "@supadmin/hooks/storage"
@@ -14,8 +14,8 @@ export default function MigrationsPage() {
   const { migrations, isLoading, error, refetch, tableExists } = useMigrations()
 
   const formatDate = (dateString: string | undefined) => {
-    if (!dateString) return "Date inconnue"
-    return new Date(dateString).toLocaleString("fr-FR", {
+    if (!dateString) return "Unknown date"
+    return new Date(dateString).toLocaleString("en-US", {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -31,22 +31,22 @@ export default function MigrationsPage() {
           <CardHeader>
             <div className="flex items-center gap-2">
               <AlertCircle className="h-5 w-5 text-yellow-600" />
-              <CardTitle className="text-yellow-900">Table de migrations non trouvée</CardTitle>
+              <CardTitle className="text-yellow-900">Migration table not found</CardTitle>
             </div>
             <CardDescription className="text-yellow-800">
-              La table <code className="bg-yellow-100 px-1 py-0.5 rounded">supabase_migrations.schema_migrations</code> n'existe pas dans cette base de données.
+              Table <code className="bg-yellow-100 px-1 py-0.5 rounded">supabase_migrations.schema_migrations</code> does not exist in this database.
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="space-y-2 text-sm text-yellow-700">
-              <p>Cela peut arriver si :</p>
+              <p>This can happen if:</p>
               <ul className="list-disc list-inside space-y-1 ml-2">
-                <li>Le projet Supabase n'utilise pas le système de migrations</li>
-                <li>Aucune migration n'a encore été appliquée</li>
-                <li>Le schéma <code className="bg-yellow-100 px-1 py-0.5 rounded">supabase_migrations</code> a été supprimé</li>
+                <li>The Supabase project does not use the migration system</li>
+                <li>No migration has been applied yet</li>
+                <li>The <code className="bg-yellow-100 px-1 py-0.5 rounded">supabase_migrations</code> schema has been deleted</li>
               </ul>
               <p className="mt-4">
-                Pour utiliser les migrations Supabase, référez-vous à la <a href="https://supabase.com/docs/guides/cli/local-development" target="_blank" rel="noopener noreferrer" className="underline font-medium">documentation officielle</a>.
+                To use Supabase migrations, refer to the <a href="https://supabase.com/docs/guides/cli/local-development" target="_blank" rel="noopener noreferrer" className="underline font-medium">official documentation</a>.
               </p>
             </div>
           </CardContent>
@@ -61,12 +61,12 @@ export default function MigrationsPage() {
         <div>
           <h1 className="text-3xl font-bold">Migrations</h1>
           <p className="text-muted-foreground mt-1">
-            Historique des migrations de la base de données
+            Database migration history
           </p>
         </div>
         <Button onClick={refetch} disabled={isLoading} variant="outline">
           <RefreshCw className={`mr-2 h-4 w-4 ${isLoading ? "animate-spin" : ""}`} />
-          Actualiser
+          Refresh
         </Button>
       </div>
 
@@ -76,7 +76,7 @@ export default function MigrationsPage() {
             <div className="flex items-start gap-2">
               <AlertCircle className="h-5 w-5 text-red-600 flex-shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-red-900">Erreur</p>
+                <p className="font-medium text-red-900">Error</p>
                 <p className="text-sm text-red-700 mt-1">{error}</p>
               </div>
             </div>
@@ -88,10 +88,10 @@ export default function MigrationsPage() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Database className="h-5 w-5" />
-            Migrations appliquées ({migrations.length})
+            Applied migrations ({migrations.length})
           </CardTitle>
           <CardDescription>
-            Liste des migrations de schéma dans l'ordre chronologique inverse
+            List of schema migrations in reverse chronological order
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -99,15 +99,15 @@ export default function MigrationsPage() {
             <div className="flex items-center justify-center py-12">
               <div className="text-center">
                 <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto mb-4"></div>
-                <p className="text-gray-600">Chargement des migrations...</p>
+                <p className="text-gray-600">Loading migrations...</p>
               </div>
             </div>
           ) : migrations.length === 0 ? (
             <div className="text-center py-12">
               <FileCode className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-              <p className="text-muted-foreground">Aucune migration trouvée</p>
+              <p className="text-muted-foreground">No migration found</p>
               <p className="text-sm text-muted-foreground mt-2">
-                Les migrations apparaîtront ici une fois appliquées
+                Migrations will appear here once applied
               </p>
             </div>
           ) : (
@@ -135,7 +135,7 @@ export default function MigrationsPage() {
                       <details className="group">
                         <summary className="cursor-pointer text-sm font-medium text-muted-foreground hover:text-foreground flex items-center gap-2">
                           <FileCode className="h-4 w-4" />
-                          Voir les instructions SQL ({migration.statements.length})
+                          View SQL statements ({migration.statements.length})
                         </summary>
                         <div className="mt-3 space-y-2">
                           {migration.statements.map((statement, idx) => (
@@ -160,10 +160,10 @@ export default function MigrationsPage() {
             <div className="flex items-start gap-2">
               <Database className="h-5 w-5 text-blue-600 flex-shrink-0 mt-0.5" />
               <div className="text-sm">
-                <p className="font-medium text-blue-900">À propos des migrations</p>
+                <p className="font-medium text-blue-900">About migrations</p>
                 <p className="text-blue-700 mt-1">
-                  Les migrations sont gérées par Supabase CLI. Pour créer une nouvelle migration, utilisez{" "}
-                  <code className="bg-blue-100 px-1 py-0.5 rounded">supabase migration new &lt;nom&gt;</code>.
+                  Migrations are managed by the Supabase CLI. To create a new migration, use{" "}
+                  <code className="bg-blue-100 px-1 py-0.5 rounded">supabase migration new <name></code>.
                 </p>
               </div>
             </div>

@@ -1,7 +1,7 @@
 "use client"
 
 /**
- * Formulaire de login pour l'authentification Supabase (mode anon key)
+ * Login form for Supabase authentication (anon key mode)
  */
 
 import { useState } from "react"
@@ -44,19 +44,19 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   }>({})
 
   /**
-   * Valide les champs du formulaire
+   * Validates form fields
    */
   const validateForm = (): boolean => {
     const errors: typeof validationErrors = {}
 
     if (!formData.email || !formData.email.trim()) {
-      errors.email = "L'email est requis"
+      errors.email = "Email is required"
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      errors.email = "Format d'email invalide"
+      errors.email = "Invalid email format"
     }
 
     if (!formData.password || !formData.password.trim()) {
-      errors.password = "Le mot de passe est requis"
+      errors.password = "Password is required"
     }
 
     setValidationErrors(errors)
@@ -64,7 +64,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   }
 
   /**
-   * Gère la soumission du formulaire
+   * Handles form submission
    */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -77,18 +77,18 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
     try {
       await login(formData.email.trim(), formData.password)
 
-      // Si la connexion réussit et qu'il y a un callback, l'appeler
+      // If login succeeds and there is a callback, call it
       if (onSuccess) {
         onSuccess()
       }
     } catch (error) {
-      // L'erreur est gérée par le store
-      console.error("Erreur d'authentification:", error)
+      // Error is handled by the store
+      console.error("Authentication error:", error)
     }
   }
 
   /**
-   * Gère le changement de valeur des champs
+   * Handles field value changes
    */
   const handleChange = (field: keyof LoginFormData, value: string) => {
     setFormData(prev => ({
@@ -96,7 +96,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       [field]: value,
     }))
 
-    // Efface l'erreur de validation pour ce champ
+    // Clear validation error for this field
     if (validationErrors[field]) {
       setValidationErrors(prev => ({
         ...prev,
@@ -104,36 +104,36 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
       }))
     }
 
-    // Efface l'erreur du store
+    // Clear store error
     if (storeError) {
       clearError()
     }
   }
 
   /**
-   * Gère la déconnexion
+   * Handles logout
    */
   const handleLogout = () => {
     logout()
     setFormData({ email: "", password: "" })
   }
 
-  // Si déjà authentifié, afficher les infos de l'utilisateur
+  // If already authenticated, show user info
   if (isAuthenticated && authCredentials?.email) {
     return (
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Authentifié</CardTitle>
-          <CardDescription>Vous êtes connecté avec RLS activé</CardDescription>
+          <CardTitle>Authenticated</CardTitle>
+          <CardDescription>You are logged in with RLS enabled</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="p-3 bg-green-50 border border-green-200 rounded-md">
             <p className="text-sm text-green-700">
-              ✓ Connecté en tant que <strong>{authCredentials.email}</strong>
+              ✓ Logged in as <strong>{authCredentials.email}</strong>
             </p>
           </div>
           <Button variant="outline" onClick={handleLogout} className="w-full">
-            Se déconnecter (garder la connexion DB)
+            Log out (keep DB connection)
           </Button>
         </CardContent>
       </Card>
@@ -143,9 +143,9 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        <CardTitle>Authentification Supabase</CardTitle>
+        <CardTitle>Supabase Authentication</CardTitle>
         <CardDescription>
-          Connectez-vous pour accéder aux données protégées par RLS
+          Log in to access data protected by RLS
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -156,7 +156,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             <Input
               id="email"
               type="email"
-              placeholder="votre@email.com"
+              placeholder="your@email.com"
               value={formData.email}
               onChange={e => handleChange("email", e.target.value)}
               disabled={isLoading}
@@ -171,7 +171,7 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
 
           {/* Password */}
           <div className="space-y-2">
-            <Label htmlFor="password">Mot de passe</Label>
+            <Label htmlFor="password">Password</Label>
             <Input
               id="password"
               type="password"
@@ -189,32 +189,30 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
             )}
           </div>
 
-          {/* Erreur d'authentification */}
+          {/* Authentication error */}
           {storeError && (
             <div className="p-3 text-sm text-red-500 bg-red-50 border border-red-200 rounded-md">
               {storeError}
             </div>
           )}
 
-          {/* Bouton de soumission */}
+          {/* Submit button */}
           <Button
             type="submit"
             className="w-full"
             disabled={isLoading || !formData.email || !formData.password}
           >
-            {isLoading ? "Connexion en cours..." : "Se connecter"}
+            {isLoading ? "Logging in..." : "Log in"}
           </Button>
 
           {/* Info */}
           <div className="pt-4 text-xs text-muted-foreground border-t">
             <p className="mb-2">
-              <strong>Mode Anon Key :</strong> L'authentification permet
-              d'accéder aux données protégées par les politiques RLS (Row Level
-              Security).
+              <strong>Anon Key Mode:</strong> Authentication allows access to
+              data protected by RLS (Row Level Security) policies.
             </p>
             <p>
-              Sans authentification, vous pouvez uniquement voir les données
-              publiques.
+              Without authentication, you can only see public data.
             </p>
           </div>
         </form>

@@ -14,10 +14,10 @@ export const validateColumnValue = (
   value: any,
   column: ColumnDefinition
 ): string | null => {
-  // 1. Gestion des NULLs
+  // 1. Handle NULLs
   if (value === null || value === undefined || value === "") {
     if (!column.isNullable) {
-      return "Cette valeur est requise"
+      return "This value is required"
     }
     return null
   }
@@ -43,12 +43,12 @@ export const validateColumnValue = (
   ) {
     const num = Number(value)
     if (isNaN(num)) {
-      return "Doit être un nombre valide"
+      return "Must be a valid number"
     }
 
     if (type.includes("int")) {
       if (!Number.isInteger(num)) {
-        return "Doit être un nombre entier"
+        return "Must be an integer"
       }
     }
     return null
@@ -56,9 +56,9 @@ export const validateColumnValue = (
 
   // Boolean
   if (["boolean", "bool"].includes(type)) {
-    // En général géré par un checkbox, mais au cas où
+    // Usually handled by a checkbox, but just in case
     if (typeof value !== "boolean" && value !== "true" && value !== "false") {
-      return "Doit être un booléen"
+      return "Must be a boolean"
     }
     return null
   }
@@ -70,7 +70,7 @@ export const validateColumnValue = (
       JSON.parse(value)
       return null
     } catch (e) {
-      return "JSON invalide"
+      return "Invalid JSON"
     }
   }
 
@@ -78,7 +78,7 @@ export const validateColumnValue = (
   if (["timestamp", "timestamptz", "date", "time", "timetz"].includes(type)) {
     const date = new Date(value)
     if (isNaN(date.getTime())) {
-      return "Date invalide"
+      return "Invalid date"
     }
     return null
   }
@@ -88,7 +88,7 @@ export const validateColumnValue = (
     const uuidRegex =
       /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
     if (!uuidRegex.test(String(value))) {
-      return "UUID invalide"
+      return "Invalid UUID"
     }
     return null
   }
@@ -138,9 +138,8 @@ export const formatColumnValue = (value: any, type: string): string => {
 }
 
 /**
- * Prépare la valeur pour l'envoi à l'API (parsing)
- */
-/**
+>>>>+++ REPLACE
+
  * Parses a string input (from form/grid) into the correct JavaScript type for the API.
  *
  * @param value - The raw string input

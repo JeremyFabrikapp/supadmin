@@ -1,5 +1,5 @@
 /**
- * Page de connexion au dashboard Supabase
+ * Supabase Dashboard login page
  */
 
 import { ConnectionForm } from "../../../components/connection-form"
@@ -14,26 +14,26 @@ export default function LoginPage() {
             SupAdmin
           </h1>
           <p className="mt-2 text-gray-600">
-            Explorez et gérez votre base de données Supabase
+            Explore and manage your Supabase database
           </p>
         </div>
 
-        {/* Liste des sessions récentes */}
+        {/* Recent sessions list */}
         <RecentSessionsList />
 
-        {/* Séparateur */}
+        {/* Separator */}
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-gray-300"></div>
           </div>
           <div className="relative flex justify-center text-sm">
             <span className="px-2 bg-gradient-to-br from-gray-50 to-gray-100 text-gray-500">
-              Ou connectez-vous avec de nouveaux identifiants
+              Or connect with new credentials
             </span>
           </div>
         </div>
 
-        {/* Formulaire de connexion */}
+        {/* Connection form */}
         <ConnectionForm />
       </div>
     </div>
