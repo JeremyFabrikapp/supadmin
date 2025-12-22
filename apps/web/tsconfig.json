@@ -1,0 +1,30 @@
+{
+  "extends": "@supadmin/config/typescript/nextjs.json",
+  "compilerOptions": {
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "paths": {
+      "@/*": ["./*"],
+      "@supadmin/lib": ["../../packages/lib/src"],
+      "@supadmin/types": ["../../packages/types/src"],
+      "@supadmin/hooks": ["../../packages/hooks/src"],
+      "@supadmin/ui": ["../../packages/ui/src"]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "next-env.d.ts",
+    "next.config.ts",
+    ".next/types/**/*.ts"
+  ],
+  "exclude": ["node_modules"],
+  "references": [
+    { "path": "../../packages/types" },
+    { "path": "../../packages/lib" },
+    { "path": "../../packages/hooks" }
+  ]
+}

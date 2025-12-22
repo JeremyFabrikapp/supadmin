@@ -1,0 +1,204 @@
+"use client"
+
+/**
+ * Component to display the list of recent sessions
+ * Allows fast 1-click connection
+ */
+
+import { useEffect, useState } from "react"
+import { useRouter } from "next/navigation"
+import { Clock, Trash2, Key, Shield } from "lucide-react"
+import { Button } from "@supadmin/ui/button"
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@supadmin/ui/card"
+import { useSessionsStore } from "@supadmin/lib/stores"
+import { useConnectionStore } from "@supadmin/lib/stores"
+import type { SavedSession } from "@supadmin/types"
+
+interface RecentSessionsListProps {
+  onSessionSelect?: () => void
+}
+
+export function RecentSessionsList({
+  onSessionSelect,
+}: RecentSessionsListProps) {
+  const router = useRouter()
+  const {
+    sessions,
+    loadSessions,
+    deleteSession,
+    error: sessionsError,
+  } = useSessionsStore()
+  const { setCredentials } = useConnectionStore()
+  const [connectingSessionId, setConnectingSessionId] = useState<string | null>(
+    null
+  )
+
+  // Load sessions on mount
+  useEffect(() => {
+    loadSessions()
+  }, [loadSessions])
+
+  /**
+   * Handle quick connection to a session
+   */
+  const handleQuickConnect = async (session: SavedSession) => {
+    setConnectingSessionId(session.id)
+
+    try {
+      await setCredentials({
+        url: session.url,
+        apiKey: session.apiKey,
+        keyType: session.keyType,
+        rememberMe: true, // Always enable rememberMe for saved sessions
+      })
+
+      // If connection succeeds, update lastUsed
+      const { saveSession } = useSessionsStore.getState()
+      saveSession(session.name, {
+        url: session.url,
+        apiKey: session.apiKey,
+        keyType: session.keyType,
+        rememberMe: true,
+      })
+
+      // Optional callback
+      if (onSessionSelect) {
+        onSessionSelect()
+      }
+
+      // Redirect to dashboard
+      router.push("/dashboard")
+    } catch (error) {
+      console.error("Error during quick connect:", error)
+    } finally {
+      setConnectingSessionId(null)
+    }
+  }
+
+  /**
+   * Handle session deletion
+   */
+  const handleDeleteSession = (e: React.MouseEvent, sessionId: string) => {
+    e.stopPropagation() // Prevent connection when clicking delete
+
+    if (confirm("Are you sure you want to delete this session?")) {
+      deleteSession(sessionId)
+    }
+  }
+
+  /**
+   * Format last used date
+   */
+  const formatLastUsed = (timestamp: number): string => {
+    const now = Date.now()
+    const diff = now - timestamp
+    const minutes = Math.floor(diff / 60000)
+    const hours = Math.floor(diff / 3600000)
+    const days = Math.floor(diff / 86400000)
+
+    if (minutes < 1) return "Just now"
+    if (minutes < 60) return `${minutes} min ago`
+    if (hours < 24) return `${hours}h ago`
+    if (days === 1) return "Yesterday"
+    if (days < 7) return `${days} days ago`
+
+    return new Date(timestamp).toLocaleDateString("en-US", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    })
+  }
+
+  // If no sessions, render nothing
+  if (sessions.length === 0) {
+    return null
+  }
+
+  return (
+    <Card className="w-full max-w-md">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Clock className="h-5 w-5" />
+          Recent sessions
+        </CardTitle>
+        <CardDescription>
+          Reconnect in one click to your Supabase projects
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        {sessionsError && (
+          <div className="p-3 text-sm text-red-500 bg-red-50 border border-red-200 rounded-md mb-3">
+            {sessionsError}
+          </div>
+        )}
+
+        {sessions.map(session => {
+          const isConnectingToThis = connectingSessionId === session.id
+          const keyTypeIcon = session.keyType === "service_role" ? Shield : Key
+          const keyTypeColor =
+            session.keyType === "service_role"
+              ? "text-red-600"
+              : "text-blue-600"
+          const KeyIcon = keyTypeIcon
+
+          return (
+            <div
+              key={session.id}
+              className="group relative flex items-center justify-between p-3 border rounded-lg hover:bg-accent hover:border-primary transition-colors cursor-pointer"
+              onClick={() => handleQuickConnect(session)}
+            >
+              {/* Session info */}
+              <div className="flex-1 min-w-0 pr-4">
+                <div className="flex items-center gap-2 mb-1">
+                  <KeyIcon
+                    className={`h-4 w-4 ${keyTypeColor} flex-shrink-0`}
+                  />
+                  <p className="font-medium text-sm truncate">{session.name}</p>
+                </div>
+                <div className="space-y-0.5">
+                  <p className="text-xs text-muted-foreground truncate">
+                    {new URL(session.url).hostname}
+                  </p>
+                  <p className="text-xs text-muted-foreground flex items-center gap-1">
+                    <Clock className="h-3 w-3" />
+                    {formatLastUsed(session.lastUsed)}
+                  </p>
+                </div>
+              </div>
+
+              {/* Actions */}
+              <div className="flex items-center gap-2 flex-shrink-0">
+                {isConnectingToThis ? (
+                  <div className="px-4 py-1.5 text-xs text-primary">
+                    Connecting...
+                  </div>
+                ) : (
+                  <>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-8 px-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                      onClick={e => handleDeleteSession(e, session.id)}
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
+                  </>
+                )}
+              </div>
+            </div>
+          )
+        })}
+
+        <div className="pt-2 text-xs text-muted-foreground text-center">
+          Your credentials are stored locally and encrypted
+        </div>
+      </CardContent>
+    </Card>
+  )
+}

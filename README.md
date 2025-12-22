@@ -8,6 +8,20 @@
 
 > 🚀 **SupAdmin** is a modern, interactive dashboard for exploring and managing your Supabase databases with support for multiple authentication modes and AI-powered assistance.
 
+## 📁 Monorepo Structure
+
+```
+supadmin/
+├── apps/
+│   ├── web/        # Dashboard app (localhost:3030)
+│   ├── landing/    # Marketing site (localhost:3000)
+│   └── docs/       # Documentation (localhost:3001)
+└── packages/
+    ├── lib/        # Shared utilities
+    ├── hooks/      # React hooks
+    └── types/      # TypeScript types
+```
+
 ## ✨ Features
 
 - 🔐 **Flexible Authentication** - Supports both anon key and service_role key modes
@@ -33,17 +47,25 @@
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/supadmin.git
+git clone https://github.com/JeremyFabrikapp/supadmin.git
 cd supadmin
 
 # Install dependencies
 pnpm install
 
-# Start development server
+# Start all apps (dashboard, landing, docs)
 pnpm dev
+
+# Or start specific app
+pnpm dev:web      # Dashboard only (port 3030)
+pnpm dev:landing  # Landing page only (port 3000)
+pnpm dev:docs     # Documentation only (port 3001)
 ```
 
-Open [http://localhost:3030](http://localhost:3030) to view the dashboard.
+Access points:
+- **Dashboard**: [http://localhost:3030](http://localhost:3030)
+- **Landing**: [http://localhost:3000](http://localhost:3000)
+- **Docs**: [http://localhost:3001](http://localhost:3001)
 
 ## 🔑 Authentication Modes
 
@@ -51,14 +73,16 @@ Open [http://localhost:3030](http://localhost:3030) to view the dashboard.
 
 > ⚠️ **IMPORTANT**: This mode should ONLY be used for local development!
 
-- **Key**: Service Role Key
+- **Key**: Service Role Key (JWT format `eyJ...` or with JWT Secret for `sb_secret_*`)
 - **Authentication**: Not required
 - **Access**: FULL (bypasses RLS)
 - **Security**: ⚠️ NEVER expose this key in production
 
+**New Supabase Projects**: If you have `sb_secret_*` keys (which don't work in browsers), provide your JWT Secret to generate a compatible token. [See configuration docs](http://localhost:3001/configuration) for details.
+
 ### Mode 2: Anon Key + User Auth (Production Ready)
 
-- **Key**: Anon Public Key
+- **Key**: Anon Public Key (`eyJ...` or `sb_publishable_*`)
 - **Authentication**: Email/Password required
 - **Access**: Based on RLS policies
 - **Security**: ✅ Safe for production deployment
@@ -162,19 +186,77 @@ No environment variables required for local development! Credentials are provide
 
 ## 🔒 Security
 
-### Service Role Mode (Development Only)
+### Local-First Security Model
 
-- ❌ NEVER use in production
-- ❌ NEVER commit service_role keys
-- ✅ Use only on localhost
-- ✅ Add to .gitignore
+SupAdmin stores credentials in your browser's `localStorage` (with base64 encoding). This is a **zero-knowledge, local-first architecture** - your keys never leave your machine except to connect to your Supabase instance.
 
-### Anon + Auth Mode (Production)
+#### Understanding the Risk: XSS = Total Database Compromise
 
-- ✅ Anon key is public by design
-- ✅ RLS policies protect data
-- ✅ User-scoped access
-- ✅ Managed by Supabase Auth
+The primary security concern with localStorage is **XSS (Cross-Site Scripting) attacks**. Here's the critical threat model:
+
+**The Attack Chain:**
+1. **XSS Injection**: Malicious JavaScript executes in your browser (via compromised dependency, CDN hijack, or browser extension)
+2. **Credential Theft**: The attacker's script reads your Service Role key from `localStorage`
+3. **"God Mode" Access**: With your Service Role key, the attacker gains **complete, unrestricted database access**
+
+**The Consequences:**
+- ✅ Read ALL data from ALL tables (bypasses Row Level Security)
+- ✅ Modify or delete ANY data in your database
+- ✅ Drop tables, alter schema, change permissions
+- ✅ Execute any database function with admin privileges
+- ✅ Exfiltrate your entire database or wipe it permanently
+
+**This is total compromise** - one XSS vulnerability on a public domain = your entire database is compromised.
+
+**Common XSS Vectors:**
+- Compromised npm packages in your dependencies
+- Malicious browser extensions
+- Injected scripts on a compromised domain
+- CDN compromise or supply chain attacks
+
+#### Security by Environment
+
+**✅ Localhost/Local Development (SAFE)**
+
+- Service Role key is **safe and recommended** for local admin tools
+- You control all code running in your browser
+- No untrusted JavaScript can execute
+- This is the **intended use case** for SupAdmin
+
+**⚠️ Public/Hosted Domain (REQUIRES CAUTION)**
+
+If you deploy SupAdmin to a public domain:
+
+- Only use **Anon Key + User Authentication** mode
+- Never use Service Role key on public domains
+- Ensure your domain is secure and trusted
+- Review all dependencies and third-party scripts
+- Consider the XSS attack surface
+
+### Authentication Modes
+
+#### Mode 1: Service Role Key (Admin - Local Use)
+
+- **Recommended for**: Local development and trusted environments
+- **Access**: Full database access (bypasses RLS)
+- **Security**: ✅ Safe on localhost, ⚠️ Never on public domains
+- **Best for**: Database administration and development
+
+#### Mode 2: Anon Key + User Auth (Multi-User Ready)
+
+- **Recommended for**: Hosted deployments and production use
+- **Access**: RLS-protected, user-scoped data
+- **Security**: ✅ Safe for public deployment
+- **Best for**: End-user applications and multi-tenant systems
+
+### Security Best Practices
+
+- ✅ Use Service Role locally for full admin capabilities
+- ❌ Never commit API keys to version control
+- ❌ Never deploy Service Role keys to public domains
+- ✅ Use environment-appropriate authentication modes
+- ✅ Regularly rotate your API keys
+- ✅ Monitor your Supabase project for unusual activity
 
 ## 🤝 Contributing
 
@@ -223,25 +305,36 @@ We love contributions! Please read our [Contributing Guide](CONTRIBUTING.md) for
    - Verify Supabase project status
    - Validate API keys
 
-For more troubleshooting, check our [Wiki](https://github.com/your-username/supadmin/wiki).
+For more troubleshooting, check our [Wiki](https://github.com/JeremyFabrikapp/supadmin/wiki).
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Elastic License 2.0.
+
+You are free to use, modify, and distribute this software for personal and internal business use. However, you may not provide the software as a hosted or managed service to third parties.
+
+See the [LICENSE](LICENSE) file for full terms.
 
 ## 🙏 Acknowledgments
 
 - [Supabase](https://supabase.com) for the amazing database platform
 - [Vercel](https://vercel.com) for the hosting and deployment platform
+- [Vercel AI SDK](https://sdk.vercel.ai) for the AI integration toolkit
 - [shadcn/ui](https://ui.shadcn.com) for the beautiful UI components
+- [Radix UI](https://www.radix-ui.com) for the accessible UI primitives
 - [Tailwind CSS](https://tailwindcss.com) for the utility-first CSS framework
+- [Assistant UI](https://www.assistant-ui.com/) for the AI chat interface components
+- [TanStack Query](https://tanstack.com/query) for powerful data synchronization
+- [Zustand](https://github.com/pmndrs/zustand) for simple state management
+- [Recharts](https://recharts.org) for beautiful data visualizations
+- [Lucide](https://lucide.dev) for the icon library
 
 ## 📞 Support
 
-- 📖 [Documentation](https://github.com/your-username/supadmin/wiki)
-- 🐛 [Report Issues](https://github.com/your-username/supadmin/issues)
-- 💬 [Discussions](https://github.com/your-username/supadmin/discussions)
-- 📧 [Email Support](mailto:support@supadmin.dev)
+- 📖 [Documentation](https://github.com/JeremyFabrikapp/supadmin/wiki)
+- 🐛 [Report Issues](https://github.com/JeremyFabrikapp/supadmin/issues)
+- 💬 [Discussions](https://github.com/JeremyFabrikapp/supadmin/discussions)
+- 📧 [Email Support](mailto:support@supadmin.co)
 
 ---
 

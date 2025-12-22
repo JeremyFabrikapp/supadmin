@@ -1,0 +1,25 @@
+{
+  "name": "@supadmin/types",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./connection": "./src/connection.types.ts",
+    "./data": "./src/data.types.ts",
+    "./schema": "./src/schema.types.ts",
+    "./panel": "./src/panel.ts",
+    "./query": "./src/query.types.ts",
+    "./rpc": "./src/rpc-api.ts",
+    "./views": "./src/views-api.ts"
+  },
+  "scripts": {
+    "lint": "echo 'lint types'",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

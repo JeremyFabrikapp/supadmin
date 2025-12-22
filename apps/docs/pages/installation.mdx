@@ -1,0 +1,94 @@
+# Installation
+
+## Prerequisites
+
+- Node.js 18.17 or later
+- pnpm 8.0 or later
+- A Supabase project
+
+## Getting Your Supabase Keys
+
+Before installing SupAdmin, gather your Supabase credentials:
+
+1. Go to your Supabase project dashboard
+2. Navigate to **Settings → API**
+3. Copy your **Project URL**
+4. Choose your key based on use case:
+   - **Service Role Key** (JWT `eyJ...` or `sb_secret_*` with JWT Secret) - For local admin access
+   - **Anon Key** (`eyJ...` or `sb_publishable_*`) - For production/user access
+
+### New API Key Format (`sb_secret_*` / `sb_publishable_*`)
+
+If your project uses the new Supabase API key format:
+- **`sb_publishable_*`** - Works in browsers ✅
+- **`sb_secret_*`** - Only works server-side ❌
+
+For admin access with `sb_secret_*` keys, you'll also need:
+- **JWT Secret** (found in Settings → API → JWT Secret)
+- SupAdmin will generate a compatible token server-side
+
+See [Configuration](./configuration) for detailed setup options.
+
+## Local Supabase Development
+
+If you're developing with local Supabase (`supabase start`):
+
+```bash
+# Start local Supabase
+supabase start
+
+# Note the output:
+# API URL: http://localhost:54321
+# anon key: eyJhbGci...
+# service_role key: eyJhbGci...
+```
+
+Use these credentials in SupAdmin:
+- **URL**: `http://localhost:54321`
+- **API Key**: The `service_role` key from output
+
+For custom JWT signing keys, see [Configuration → Local Supabase Development](./configuration#local-supabase-development).
+
+## Install from Source
+
+```bash
+git clone https://github.com/JeremyFabrikapp/supadmin
+cd supadmin
+pnpm install
+```
+
+## Environment Setup
+
+Create a `.env.local` file in `apps/web`:
+
+```bash
+# No environment variables needed for local development
+# All credentials are stored client-side
+```
+
+## Development
+
+Start the development server:
+
+```bash
+pnpm dev
+```
+
+This starts:
+- Dashboard: `http://localhost:3030`
+- Landing: `http://localhost:3000`
+- Docs: `http://localhost:3001`
+
+## Production Build
+
+```bash
+pnpm build
+pnpm start
+```
+
+## Docker Deployment
+
+```bash
+docker build -f deploy/Dockerfile -t supadmin .
+docker run -p 3030:3030 supadmin
+```

@@ -1,0 +1,81 @@
+steps:
+  # Step 1: Build with turbo prune and pnpm
+  - name: "node:24.5.0-alpine"
+    entrypoint: "sh"
+    args:
+      - "-c"
+      - |
+        set -e
+        apk add --no-cache libc6-compat python3 make g++ pkgconf cairo-dev pango-dev pixman-dev
+        corepack enable
+        corepack prepare pnpm@latest --activate
+        npm install -g turbo
+
+        echo "--- Pruning workspace ---"
+        turbo prune ${_PACKAGE_NAME} --docker
+
+        echo "--- Installing dependencies and building ---"
+        cd out/full
+        pnpm install --ignore-scripts
+        pnpm build --filter="${_PACKAGE_NAME}"
+        cd ../..
+
+        echo "--- Copying build output ---"
+        cp -r out/full/. /workspace/build-output/
+
+        echo "--- Verifying .next directory ---"
+        ls -la /workspace/build-output/${_APP_PATH}/
+
+        echo "--- Checking for standalone build and server.js ---"
+        if [ -d "/workspace/build-output/${_APP_PATH}/.next/standalone" ]; then
+          echo "Standalone directory exists:"
+          ls -la /workspace/build-output/${_APP_PATH}/.next/standalone/
+          find /workspace/build-output/${_APP_PATH}/.next/standalone -name "server.js" -type f
+        else
+          echo "WARNING: No standalone directory found!"
+          echo "Searching for server.js in .next:"
+          find /workspace/build-output/${_APP_PATH}/.next -name "server.js" -type f || echo "No server.js found"
+        fi
+    volumes:
+      - name: "build-output"
+        path: "/workspace/build-output"
+
+  # Step 2: Build Docker image with built files
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "build"
+      - "--platform=linux/amd64"
+      - "--build-arg"
+      - "APP_PATH=${_APP_PATH}"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/${_SERVICE_NAME}:${_IMAGE_TAG}"
+      - "-f"
+      - "deploy/Dockerfile"
+      - "/workspace/build-output"
+    env:
+      - "DOCKER_BUILDKIT=1"
+    volumes:
+      - name: "build-output"
+        path: "/workspace/build-output"
+
+  # Step 3: Push image to Artifact Registry
+  - name: "gcr.io/cloud-builders/docker"
+    args:
+      - "push"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_REPO_NAME}/${_SERVICE_NAME}:${_IMAGE_TAG}"
+
+substitutions:
+  _REGION: "europe-west1"
+  _REPO_NAME: "supadmin"
+  _SERVICE_NAME: "web"
+  _PACKAGE_NAME: "@supadmin/web"
+  _APP_PATH: "apps/web"
+  _IMAGE_TAG: "latest"
+  _WORKER_POOL: "BuilderPool"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  pool:
+    name: "projects/${PROJECT_ID}/locations/${_REGION}/workerPools/${_WORKER_POOL}"
+
+timeout: "1800s"

@@ -1,0 +1,20 @@
+# GCP Deployment Configuration
+# Copy this file to .envrc and fill in your values
+# Install direnv: https://direnv.net/
+
+# GCP Project Configuration
+export GCP_PROJECT_ID="your-project-id"
+export GCP_REGION="europe-west1"
+export GCP_REPO_NAME="supadmin"
+export GCP_WORKER_POOL="BuilderPool"
+
+# VPC Configuration (optional)
+export GCP_VPC_CONNECTOR_NAME="your-vpc-connector"
+
+# Service Configuration
+export MIN_INSTANCES="0"
+export MAX_INSTANCES="10"
+export CPU_LIMIT="1"
+export MEMORY_LIMIT="2Gi"
+export CONCURRENCY="80"
+export TIMEOUT="600"
