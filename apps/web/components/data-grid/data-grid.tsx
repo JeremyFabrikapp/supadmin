@@ -6,8 +6,8 @@ import { CellEditor } from "./cell-editor"
 import { RowActions } from "./row-actions"
 import { EntityFormSheet } from "./entity-form-sheet"
 import { DataGridToolbar } from "./data-grid-toolbar"
-import { formatColumnValue } from "@supadmin/lib/validation"
-import { Plus } from "lucide-react"
+import { getFormattedValueInfo } from "@supadmin/lib/validation"
+import { Plus, Copy, Check } from "lucide-react"
 import {
   Loader2,
   ChevronLeft,
@@ -35,10 +35,10 @@ export function DataGrid({ table }: DataGridProps) {
     column: string
   } | null>(null)
 
-  // État pour la sheet d'édition
   const [activeRow, setActiveRow] = useState<any | null>(null)
   const [isSheetOpen, setIsSheetOpen] = useState(false)
   const [sheetMode, setSheetMode] = useState<"edit" | "view">("edit")
+  const [copiedCell, setCopiedCell] = useState<string | null>(null)
 
   const {
     data,
@@ -135,6 +135,15 @@ export function DataGrid({ table }: DataGridProps) {
     return row[pk]
   }
 
+  const copyToClipboard = async (value: string, cellKey: string) => {
+    await navigator.clipboard.writeText(value)
+    setCopiedCell(cellKey)
+    setTimeout(() => setCopiedCell(null), 1500)
+  }
+
+  // Determine numeric column types for right-alignment
+  const numericTypes = ["integer", "bigint", "smallint", "int4", "int8", "decimal", "numeric", "real", "double precision", "float4", "float8"]
+
   if (error) {
     return (
       <div className="p-8 text-center text-red-500 bg-red-50 rounded-lg">
@@ -210,50 +219,46 @@ export function DataGrid({ table }: DataGridProps) {
           </div>
         )}
 
-        <table className="w-full text-sm border-collapse">
-          <thead className="bg-muted sticky top-0 z-20 shadow-sm">
-            <tr>
-              <th className="w-10 border-b bg-muted p-2 sticky left-0 z-30 border-r"></th>
+        <table className="w-full text-sm border-collapse table-fixed">
+          <thead className="bg-muted/50 sticky top-0 z-20">
+            <tr className="border-b border-border/50">
+              <th className="w-12 p-2 bg-muted/50 sticky left-0 z-30 border-r border-border/30"></th>
               {table.columns.map(col => (
                 <th
                   key={col.name}
-                  className="h-10 border-b px-4 text-left align-middle font-medium text-muted-foreground min-w-[150px] select-none cursor-pointer hover:bg-muted/80 transition-colors"
+                  className={`h-9 px-3 text-left align-middle font-medium text-muted-foreground select-none cursor-pointer hover:bg-muted/80 transition-colors border-r border-border/30 last:border-r-0 ${
+                    numericTypes.includes(col.type) ? "text-right" : ""
+                  }`}
+                  style={{ width: col.type === "uuid" ? "120px" : col.type === "boolean" || col.type === "bool" ? "80px" : "150px" }}
                   onClick={() => handleSort(col.name)}
+                  title={`${col.name} (${col.type})${col.isPrimaryKey ? " - Primary Key" : ""}${col.isNullable ? "" : " - Required"}`}
                 >
-                  <div className="flex items-center gap-2 justify-between">
-                    <div className="flex items-center gap-2">
+                  <div className={`flex items-center gap-1.5 ${numericTypes.includes(col.type) ? "justify-end" : "justify-between"}`}>
+                    <div className="flex items-center gap-1.5 min-w-0">
                       {col.isPrimaryKey && (
-                        <span
-                          className="text-[10px] font-medium text-yellow-600 bg-yellow-50 px-1 rounded border border-yellow-200"
-                          title="Primary Key"
-                        >
+                        <span className="text-[9px] font-semibold text-amber-600 bg-amber-100 px-1 py-0.5 rounded" title="Primary Key">
                           PK
                         </span>
                       )}
-                      <span className="font-medium text-foreground">
+                      <span className="font-semibold text-foreground/90 truncate text-xs">
                         {col.name}
                       </span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-normal text-muted-foreground/50 font-mono">
-                        {col.type}
-                      </span>
-                      {sort?.column === col.name ? (
-                        sort.direction === "asc" ? (
-                          <ArrowUp className="w-3 h-3 text-primary" />
-                        ) : (
-                          <ArrowDown className="w-3 h-3 text-primary" />
-                        )
+                    {sort?.column === col.name ? (
+                      sort.direction === "asc" ? (
+                        <ArrowUp className="w-3 h-3 text-primary flex-shrink-0" />
                       ) : (
-                        <ArrowUpDown className="w-3 h-3 opacity-0 group-hover:opacity-50" />
-                      )}
-                    </div>
+                        <ArrowDown className="w-3 h-3 text-primary flex-shrink-0" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3 h-3 opacity-30 flex-shrink-0" />
+                    )}
                   </div>
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="divide-y divide-border/30">
             {data.length === 0 && !isLoading ? (
               <tr>
                 <td
@@ -269,9 +274,11 @@ export function DataGrid({ table }: DataGridProps) {
                 return (
                   <tr
                     key={rowId || rowIndex}
-                    className="hover:bg-muted/30 group"
+                    className={`group transition-colors hover:bg-primary/5 ${
+                      rowIndex % 2 === 0 ? "bg-background" : "bg-muted/20"
+                    }`}
                   >
-                    <td className="p-1 border-b border-r text-center bg-background sticky left-0 z-10">
+                    <td className="p-1 text-center bg-inherit sticky left-0 z-10 border-r border-border/30">
                       <RowActions
                         onDelete={() => handleDeleteRow(rowId)}
                         onEdit={() => {
@@ -292,16 +299,17 @@ export function DataGrid({ table }: DataGridProps) {
                         editingCell?.rowId === rowId &&
                         editingCell?.column === col.name
                       const cellValue = row[col.name]
+                      const cellKey = `${rowId}-${col.name}`
+                      const formatted = getFormattedValueInfo(cellValue, col.type)
 
                       return (
                         <td
-                          key={`${rowId}-${col.name}`}
-                          className={`p-2 border-b border-r last:border-r-0 relative min-w-[150px] max-w-[300px] ${
-                            isEditing ? "overflow-visible" : ""
-                          }`}
+                          key={cellKey}
+                          className={`px-3 py-2 border-r border-border/30 last:border-r-0 relative ${
+                            isEditing ? "overflow-visible" : "overflow-hidden"
+                          } ${formatted.align === "right" ? "text-right" : ""}`}
+                          style={{ width: col.type === "uuid" ? "120px" : col.type === "boolean" || col.type === "bool" ? "80px" : "150px" }}
                           onDoubleClick={() => {
-                            // Empêcher l'édition des PKs pour l'instant pour simplifier
-                            // if (col.isPrimaryKey) return;
                             setEditingCell({ rowId, column: col.name })
                           }}
                         >
@@ -315,10 +323,42 @@ export function DataGrid({ table }: DataGridProps) {
                             />
                           ) : (
                             <div
-                              className="w-full h-full cursor-text truncate"
-                              title={String(cellValue)}
+                              className={`flex items-center gap-1 h-full ${
+                                formatted.align === "right" ? "justify-end" : ""
+                              }`}
                             >
-                              {formatColumnValue(cellValue, col.type)}
+                              <span
+                                className={`truncate ${
+                                  formatted.isNull
+                                    ? "text-muted-foreground/40 italic text-xs"
+                                    : formatted.fontStyle === "mono"
+                                    ? "font-mono text-xs text-muted-foreground"
+                                    : col.type === "boolean" || col.type === "bool"
+                                    ? cellValue
+                                      ? "text-emerald-600"
+                                      : "text-red-400"
+                                    : "text-foreground/90"
+                                }`}
+                                title={formatted.fullValue || undefined}
+                              >
+                                {formatted.display}
+                              </span>
+                              {formatted.isTruncated && !formatted.isNull && (
+                                <button
+                                  onClick={(e) => {
+                                    e.stopPropagation()
+                                    copyToClipboard(formatted.fullValue, cellKey)
+                                  }}
+                                  className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 hover:bg-muted rounded flex-shrink-0"
+                                  title="Copy full value"
+                                >
+                                  {copiedCell === cellKey ? (
+                                    <Check className="w-3 h-3 text-emerald-500" />
+                                  ) : (
+                                    <Copy className="w-3 h-3 text-muted-foreground" />
+                                  )}
+                                </button>
+                              )}
                             </div>
                           )}
                         </td>
