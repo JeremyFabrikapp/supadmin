@@ -54,18 +54,18 @@ export function SchemaExplorer() {
           </CardTitle>
         </CardHeader>
         <CardContent className="flex-1 overflow-y-auto p-2">
-          <div className="space-y-1">
-            {schema.tables.map(table => (
+          <div className="space-y-0.5">
+            {[...schema.tables].sort((a, b) => a.name.localeCompare(b.name)).map(table => (
               <button
                 key={table.name}
                 onClick={() => setSelectedTable(table.name)}
-                className={`w-full text-left px-3 py-2 rounded-md text-sm flex items-center gap-2 transition-colors ${
+                className={`w-full text-left px-2 py-1.5 rounded text-xs flex items-center gap-2 transition-colors ${
                   selectedTable === table.name
-                    ? "bg-primary text-primary-foreground"
-                    : "hover:bg-muted"
+                    ? "bg-primary text-primary-foreground font-medium"
+                    : "hover:bg-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Table className="w-4 h-4" />
+                <Table className="w-3 h-3 flex-shrink-0" />
                 <span className="truncate">{table.name}</span>
               </button>
             ))}
