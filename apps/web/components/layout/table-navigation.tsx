@@ -24,9 +24,11 @@ export function TableNavigation() {
   if (!isDashboardRoot) return null
 
   const filteredTables =
-    schema?.tables.filter(table =>
-      table.name.toLowerCase().includes(search.toLowerCase())
-    ) || []
+    schema?.tables
+      .filter(table =>
+        table.name.toLowerCase().includes(search.toLowerCase())
+      )
+      .sort((a, b) => a.name.localeCompare(b.name)) || []
 
   const isActive = (tableName: string) => currentTable === tableName
 

@@ -102,7 +102,7 @@ export const validateColumnValue = (
 /**
  * Formats a relative time string (e.g., "2 hours ago", "in 3 days")
  */
-const formatRelativeTime = (date: Date): string => {
+export const formatRelativeTime = (date: Date): string => {
   const now = new Date()
   const diffMs = now.getTime() - date.getTime()
   const diffSec = Math.floor(diffMs / 1000)
